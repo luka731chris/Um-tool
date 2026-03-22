@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — UM Transformation Product Management Journey (v5)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#003963;--blue:#008DD1;--green:#0CB161;--shade:#006D41;
+  --swoosh:#00A2E2;--mist:#9CD5BA;--coral:#F7987D;
+  --bg:#EDF3F8;--surface:#fff;--s2:#E4EDF5;--s3:#F5F8FC;
+  --border:rgba(0,57,99,.11);--bm:rgba(0,57,99,.20);
+  --text:#002A4A;--t2:#2D5470;--t3:#7A9BB5;
+  --font:'Nunito',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+  --danger:#DC2626;--warn:#B45309;--success:#065F46;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;font-size:13px}
+
+/* ── HEADER ── */
+.hdr{background:var(--navy);border-bottom:3px solid var(--warn);padding:0 20px;display:flex;align-items:stretch;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:52px}
+.hdr-l{display:flex;align-items:center;gap:10px}
+.hm-mark{width:32px;height:32px;border-radius:4px;background:var(--warn);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0;letter-spacing:-.5px}
+.hdr-title{font-size:13px;font-weight:700;color:#fff}
+.hdr-sub{font-size:10px;color:rgba(255,255,255,.5);margin-top:1px}
+.hdr-r{display:flex;gap:6px;align-items:center;padding:8px 0;flex-wrap:wrap}
+.hbtn{padding:5px 13px;font-size:11px;font-weight:600;border-radius:3px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);color:rgba(255,255,255,.8);cursor:pointer;font-family:var(--font);transition:all .15s;white-space:nowrap}
+.hbtn:hover{background:rgba(255,255,255,.18);color:#fff}
+.hbtn.warn{background:var(--warn);border-color:#D97706;color:#FEF3C7;font-weight:700}
+.hbtn.warn:hover{background:#D97706}
+.hbtn.success{background:var(--green);border-color:var(--shade);color:#fff;font-weight:700}
+.hbtn.success:hover{background:var(--shade)}
+.hbtn.danger{background:var(--danger);border-color:#991B1B;color:#fff;font-weight:700}
+.hbtn.danger:hover{background:#B91C1C}
+
+/* ── LAYOUT ── */
+.layout{display:flex;height:calc(100vh - 52px);overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{width:220px;background:var(--navy);flex-shrink:0;overflow-y:auto;display:flex;flex-direction:column}
+.sb-section{padding:14px 0 6px}
+.sb-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.35);padding:0 16px;margin-bottom:4px}
+.sb-item{display:flex;align-items:center;gap:8px;padding:8px 16px;cursor:pointer;transition:all .15s;color:rgba(255,255,255,.65);font-size:12px;font-weight:500;border-left:3px solid transparent}
+.sb-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.sb-item.active{background:rgba(255,255,255,.1);color:#fff;border-left-color:var(--warn);font-weight:700}
+.sb-item-icon{font-size:14px;width:18px;flex-shrink:0;text-align:center}
+.sb-count{background:rgba(255,255,255,.15);color:rgba(255,255,255,.7);font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px;margin-left:auto}
+.sb-divider{border:none;border-top:1px solid rgba(255,255,255,.08);margin:6px 0}
+
+/* ── MAIN AREA ── */
+.main{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.main-inner{flex:1;overflow-y:auto;padding:20px 24px}
+
+/* ── PANEL HEADER ── */
+.panel-hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.ph-title{font-size:18px;font-weight:700;color:var(--navy)}
+.ph-sub{font-size:11px;color:var(--t3);margin-top:2px}
+
+/* ── TAB VIEW ── */
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* ── STEPS EDITOR ── */
+.phase-block{background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:12px;overflow:hidden}
+.phase-hdr{background:var(--s2);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;border-bottom:1px solid var(--border)}
+.phase-hdr:hover{background:var(--s2)}
+.phase-name-input{font-size:13px;font-weight:700;color:var(--navy);background:transparent;border:none;border-bottom:2px solid transparent;padding:2px 4px;font-family:var(--font);flex:1;min-width:0}
+.phase-name-input:focus{outline:none;border-bottom-color:var(--blue);background:rgba(0,141,209,.05)}
+.phase-toggle{font-size:14px;color:var(--t3);transition:transform .2s;flex-shrink:0}
+.phase-hdr.open .phase-toggle{transform:rotate(180deg)}
+.phase-steps{padding:12px;display:flex;flex-direction:column;gap:8px}
+.step-card{background:var(--s3);border:1px solid var(--border);border-radius:6px;padding:12px;position:relative;transition:box-shadow .15s}
+.step-card:hover{box-shadow:0 2px 8px rgba(0,57,99,.10)}
+.step-card.dragging{opacity:.5;border:2px dashed var(--blue)}
+.sc-top{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px}
+.sc-drag{cursor:grab;color:var(--t3);font-size:16px;flex-shrink:0;margin-top:2px;user-select:none;padding:0 2px}
+.sc-drag:active{cursor:grabbing}
+.sc-id{font-family:var(--mono);font-size:9px;color:var(--t3);background:var(--s2);border-radius:2px;padding:1px 6px;flex-shrink:0;margin-top:3px}
+.sc-type-sel{font-size:10px;font-family:var(--font);border:1px solid var(--border);border-radius:3px;padding:2px 5px;background:var(--surface);color:var(--text);flex-shrink:0}
+.sc-col-sel{font-size:10px;font-family:var(--font);border:1px solid var(--border);border-radius:3px;padding:2px 5px;background:var(--surface);color:var(--text);flex-shrink:0;width:80px}
+.sc-del{background:none;border:none;color:var(--t3);cursor:pointer;font-size:16px;padding:0;margin-left:auto;flex-shrink:0;line-height:1}
+.sc-del:hover{color:var(--danger)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.fr{display:flex;flex-direction:column;gap:3px}
+.fr label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--t3)}
+.fr input,.fr textarea,.fr select{padding:6px 9px;font-size:12px;font-family:var(--font);border:1px solid var(--bm);border-radius:3px;background:var(--surface);color:var(--text);transition:border-color .15s}
+.fr input:focus,.fr textarea:focus,.fr select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px rgba(0,141,209,.15)}
+.fr textarea{min-height:64px;resize:vertical;line-height:1.5}
+.fr textarea.short{min-height:44px}
+.tags-input{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:5px 7px;border:1px solid var(--bm);border-radius:3px;background:var(--surface);min-height:34px;cursor:text}
+.tags-input:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px rgba(0,141,209,.15)}
+.tag-pill{display:inline-flex;align-items:center;gap:4px;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:2px 8px;font-size:10px;font-weight:600;color:var(--t2)}
+.tag-pill button{background:none;border:none;cursor:pointer;color:var(--t3);font-size:12px;padding:0;line-height:1;margin-left:1px}
+.tag-pill button:hover{color:var(--danger)}
+.tag-add{border:none;background:none;font-size:11px;color:var(--t3);outline:none;min-width:80px;font-family:var(--font);padding:2px 4px}
+.vendor-checks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 0}
+.vchk{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--t2);cursor:pointer;background:var(--s2);border:1px solid var(--border);border-radius:3px;padding:3px 8px;user-select:none;transition:all .15s}
+.vchk:hover{border-color:var(--blue)}
+.vchk input{width:12px;height:12px;cursor:pointer}
+.vchk.checked{background:var(--s2);border-color:var(--blue);color:var(--navy);font-weight:600}
+.add-step-btn{width:100%;padding:8px;font-size:11px;font-weight:600;border:1px dashed var(--bm);border-radius:4px;background:transparent;color:var(--t3);cursor:pointer;font-family:var(--font);transition:all .15s;text-align:center;margin-top:4px}
+.add-step-btn:hover{border-color:var(--blue);color:var(--blue);background:rgba(0,141,209,.05)}
+.add-phase-btn{width:100%;padding:10px;font-size:12px;font-weight:600;border:1px dashed var(--bm);border-radius:6px;background:var(--surface);color:var(--t3);cursor:pointer;font-family:var(--font);transition:all .15s;text-align:center;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:6px}
+.add-phase-btn:hover{border-color:var(--blue);color:var(--blue)}
+
+/* ── LEVER EDITOR ── */
+.lever-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.lever-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px;border-top:3px solid var(--blue)}
+.lever-card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.lever-key{font-family:var(--mono);font-size:10px;color:var(--t3);background:var(--s2);padding:2px 8px;border-radius:2px}
+.color-preview{width:28px;height:28px;border-radius:4px;border:1px solid var(--border);cursor:pointer}
+.color-row{display:flex;gap:8px;align-items:center;margin-top:6px}
+.color-inp{padding:4px 6px;font-size:11px;font-family:var(--mono);border:1px solid var(--bm);border-radius:3px;background:var(--surface);color:var(--text);width:100px}
+
+/* ── MERMAID EDITOR ── */
+.mmaid-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px;margin-bottom:10px}
+.mmaid-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mmaid-key{font-family:var(--mono);font-size:10px;color:var(--t3);background:var(--s2);padding:2px 8px;border-radius:2px}
+.mmaid-ta{width:100%;min-height:120px;font-family:var(--mono);font-size:11px;border:1px solid var(--bm);border-radius:3px;padding:9px;background:var(--navy);color:var(--mist);resize:vertical;line-height:1.5}
+.mmaid-ta:focus{outline:none;border-color:var(--swoosh)}
+
+/* ── VENDOR META EDITOR ── */
+.vendor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.vendor-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px}
+.vendor-card-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.vendor-badge{font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 8px;border-radius:2px;background:var(--s2);color:var(--navy)}
+
+/* ── STATUS BAR ── */
+.status-bar{background:var(--navy);padding:6px 20px;font-size:11px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.status-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.status-dot.ok{background:var(--green)}
+.status-dot.warn{background:#F59E0B}
+.status-dot.err{background:var(--danger)}
+.status-msg{flex:1}
+.unsaved-badge{background:var(--warn);color:#FEF3C7;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.06em;margin-left:auto}
+
+/* ── TOASTS ── */
+#toast{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:6px}
+.toast{background:var(--navy);color:#fff;padding:10px 16px;border-radius:6px;font-size:12px;font-weight:600;border-left:3px solid var(--green);box-shadow:0 4px 16px rgba(0,57,99,.3);animation:slideIn .2s ease;display:flex;align-items:center;gap:8px}
+.toast.err{border-left-color:var(--danger)}
+.toast.warn{border-left-color:var(--warn)}
+@keyframes slideIn{from{transform:translateX(20px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* ── UTILITY ── */
+.btn{padding:5px 12px;font-size:11px;font-weight:600;border-radius:3px;border:1px solid var(--bm);background:var(--surface);color:var(--t2);cursor:pointer;font-family:var(--font);transition:all .15s}
+.btn:hover{background:var(--s2)}
+.btn.blue{background:var(--blue);color:#fff;border-color:var(--swoosh);font-weight:700}
+.btn.blue:hover{background:var(--swoosh)}
+.btn.danger{background:var(--danger);color:#fff;border-color:#991B1B;font-weight:700}
+.btn.danger:hover{background:#B91C1C}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+.empty-state{text-align:center;padding:48px 24px;color:var(--t3)}
+.empty-state h3{font-size:15px;font-weight:700;margin-bottom:6px;color:var(--t2)}
+.empty-state p{font-size:12px;line-height:1.6}
+.tip-box{background:rgba(0,141,209,.07);border:1px solid rgba(0,141,209,.2);border-radius:5px;padding:10px 13px;font-size:11px;color:var(--t2);line-height:1.55;margin-bottom:14px}
+.tip-box strong{color:var(--navy)}
+.section-actions{display:flex;gap:6px;margin-top:12px}
+
+/* ── DIFF PREVIEW ── */
+.diff-wrap{background:var(--navy);border-radius:6px;padding:14px;font-family:var(--mono);font-size:10px;color:var(--mist);max-height:200px;overflow-y:auto;margin-top:10px;line-height:1.6}
+
+/* ── MOBILE ── */
+@media(max-width:768px){.sidebar{width:180px}.form-grid,.form-grid-3{grid-template-columns:1fr}}
+@media(max-width:560px){.layout{flex-direction:column}.sidebar{width:100%;flex-direction:row;overflow-x:auto;max-height:48px;min-height:48px}.sb-section{padding:0}.sb-label{display:none}.sb-item{padding:12px;border-left:none;border-bottom:3px solid transparent;white-space:nowrap}.sb-item.active{border-bottom-color:var(--warn);background:rgba(255,255,255,.08)}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-l">
+    <div class="hm-mark">ADM</div>
+    <div>
+      <div class="hdr-title">UM Transformation Product Management Journey — Admin Panel</div>
+      <div class="hdr-sub">Predictal UM · Highmark Health · Edit without touching code</div>
+    </div>
+  </div>
+  <div class="hdr-r">
+    <label class="hbtn" style="cursor:pointer" title="Load your predictal_pa_journey.html to edit">
+      📂 Load tool file
+      <input type="file" id="file-input" accept=".html" style="display:none" onchange="AdminApp.loadFile(this)">
+    </label>
+    <button class="hbtn warn" onclick="AdminApp.exportUpdatedTool()" title="Download updated predictal_pa_journey.html with all edits compiled in">⬇ Export updated tool</button>
+    <button class="hbtn" onclick="AdminApp.resetToDefaults()" title="Discard all edits and reload from file">↺ Reset</button>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-section">
+      <div class="sb-label">Journey content</div>
+      <div class="sb-item active" onclick="AdminApp.showTab('steps')" id="nav-steps">
+        <span class="sb-item-icon">🗺</span>Journey steps
+        <span class="sb-count" id="nav-steps-count">—</span>
+      </div>
+      <div class="sb-item" onclick="AdminApp.showTab('levers')" id="nav-levers">
+        <span class="sb-item-icon">💰</span>Financial levers
+        <span class="sb-count" id="nav-levers-count">—</span>
+      </div>
+      <div class="sb-item" onclick="AdminApp.showTab('vendors')" id="nav-vendors">
+        <span class="sb-item-icon">🏷</span>Vendor metadata
+        <span class="sb-count" id="nav-vendors-count">—</span>
+      </div>
+    </div>
+    <hr class="sb-divider">
+    <div class="sb-section">
+      <div class="sb-label">Diagrams & tools</div>
+      <div class="sb-item" onclick="AdminApp.showTab('mermaid')" id="nav-mermaid">
+        <span class="sb-item-icon">📊</span>Mermaid presets
+        <span class="sb-count" id="nav-mermaid-count">—</span>
+      </div>
+    </div>
+    <hr class="sb-divider">
+    <div class="sb-section">
+      <div class="sb-label">Export</div>
+      <div class="sb-item" onclick="AdminApp.showTab('export')" id="nav-export">
+        <span class="sb-item-icon">📦</span>Preview & export
+      </div>
+    </div>
+    <div style="flex:1"></div>
+    <div style="padding:14px 16px;font-size:9px;color:rgba(255,255,255,.25);line-height:1.5">
+      Edits are held in memory.<br>Export to save permanently.
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <div class="main-inner" id="main-content">
+
+      <!-- LOAD PROMPT -->
+      <div id="load-prompt">
+        <div class="empty-state" style="padding:80px 24px">
+          <div style="font-size:48px;margin-bottom:16px">📂</div>
+          <h3>Load your tool file to begin</h3>
+          <p style="max-width:400px;margin:0 auto 20px">Click <strong>Load tool file</strong> in the header and select your <code>predictal_pa_journey.html</code>. The admin panel will read the embedded data and let you edit everything through this interface.</p>
+          <label class="btn blue" style="cursor:pointer;padding:10px 24px;font-size:13px">
+            📂 Load predictal_pa_journey.html
+            <input type="file" accept=".html" style="display:none" onchange="AdminApp.loadFile(this)">
+          </label>
+          <div style="margin-top:16px;font-size:11px;color:var(--t3)">Or continue with the built-in defaults to preview the editor interface.</div>
+          <button class="btn" style="margin-top:8px" onclick="AdminApp.loadDefaults()">Use built-in defaults</button>
+        </div>
+      </div>
+
+      <!-- STEPS TAB -->
+      <div class="tab-panel" id="tab-steps">
+        <div class="panel-hdr">
+          <div><div class="ph-title">Journey steps</div><div class="ph-sub">Edit step labels, descriptions, UM context, lane assignment, and vendor marks. Drag to reorder within a phase.</div></div>
+          <div class="row">
+            <button class="btn blue" onclick="AdminApp.addPhase()">+ Add phase</button>
+          </div>
+        </div>
+        <div class="tip-box">
+          <strong>How to use:</strong> Click a phase header to expand it. Edit any field directly. Drag the ⠿ handle to reorder steps within a phase. Changes are held in memory — click <strong>Export updated tool</strong> in the header when done.
+        </div>
+        <div id="steps-editor"></div>
+        <button class="add-phase-btn" onclick="AdminApp.addPhase()">+ Add new phase</button>
+      </div>
+
+      <!-- LEVERS TAB -->
+      <div class="tab-panel" id="tab-levers">
+        <div class="panel-hdr">
+          <div><div class="ph-title">Financial levers</div><div class="ph-sub">Edit lever labels, descriptions, and color systems. These drive filter chips, portfolio groupings, and PPT slide sections.</div></div>
+          <button class="btn blue" onclick="AdminApp.addLever()">+ Add lever</button>
+        </div>
+        <div class="tip-box">
+          <strong>Color codes:</strong> Use hex values without the # sign for the fill background, stroke (border), and text colors. Keep fill light for readability. Stroke is the border color. Text should have strong contrast against fill.
+        </div>
+        <div class="lever-grid" id="levers-editor"></div>
+      </div>
+
+      <!-- VENDORS TAB -->
+      <div class="tab-panel" id="tab-vendors">
+        <div class="panel-hdr">
+          <div><div class="ph-title">Vendor metadata</div><div class="ph-sub">Edit the vendor name and description that appears in the detail panel card when a step is selected.</div></div>
+          <button class="btn blue" onclick="AdminApp.addVendor()">+ Add vendor</button>
+        </div>
+        <div class="tip-box">
+          <strong>Vendor keys</strong> must match the keys used in the step's vendor assignment. The key is the internal identifier (e.g. <code>engen</code>, <code>availity</code>). Vendor marks (SVG brand graphics) require a code edit and cannot be changed via this panel.
+        </div>
+        <div class="vendor-grid" id="vendors-editor"></div>
+      </div>
+
+      <!-- MERMAID TAB -->
+      <div class="tab-panel" id="tab-mermaid">
+        <div class="panel-hdr">
+          <div><div class="ph-title">Mermaid diagram presets</div><div class="ph-sub">Edit the five built-in diagram templates. Changes affect the preset dropdown in the tool's diagram generator.</div></div>
+        </div>
+        <div class="tip-box">
+          <strong>Syntax:</strong> Each preset is a valid Mermaid diagram. Use <code>flowchart TD</code>, <code>flowchart LR</code>, or <code>sequenceDiagram</code>. The <code>initiatives</code> key is auto-generated from loaded data — editing it here sets the fallback when no initiatives are loaded.
+        </div>
+        <div id="mermaid-editor"></div>
+      </div>
+
+      <!-- EXPORT TAB -->
+      <div class="tab-panel" id="tab-export">
+        <div class="panel-hdr">
+          <div><div class="ph-title">Preview &amp; export</div><div class="ph-sub">Review a summary of your changes, then export an updated predictal_pa_journey.html with all edits compiled in.</div></div>
+        </div>
+        <div id="export-preview"></div>
+      </div>
+
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+      <div class="status-dot" id="status-dot"></div>
+      <span class="status-msg" id="status-msg">Load a tool file to begin editing.</span>
+      <span class="unsaved-badge" id="unsaved-badge" style="display:none">Unsaved changes</span>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   BUILT-IN DEFAULT DATA
+   Used when "Use built-in defaults" is clicked or as
+   the baseline before a file is loaded.
+═══════════════════════════════════════════════════════ */
+const DEFAULT_STEPS = [
+  {phase:'Intake & triage',rows:[
+    {id:'availity-submit',label:'Availity Essentials',sub:'Portal / EDI 278 / API',type:'prov',col:1,routing:null,desc:'Provider submissions via Availity Essentials: EDI 278 transactions, portal requests, and API calls. Availity validates eligibility, checks the PAL, auto-responds for exempt codes, and normalizes 278 transactions before passing to Predictal.',context:'Availity auth automation is the first deflection layer. Requests exempt under the PAL resolve here without consuming Predictal capacity.',tags:['intake','availity']},
+    {id:'availity-automation',label:'Availity auth automation',sub:'PAL, eligibility, auto-response',type:'pred',col:2,routing:null,desc:'Pre-adjudication processing: eligibility and coverage validation, PAL lookup, duplicate auth check, auto-responses for exempt codes, EDI 278 normalization and routing to Predictal.',context:'Resolves administrative and rules-based simple cases at the Availity network layer before touching Predictal.',tags:['intake','availity','automation']},
+    {id:'crd',label:'CMS 0057-F: CRD',sub:'Coverage requirements at order entry',type:'cms',col:3,routing:null,desc:'Coverage Requirements Discovery fires inside the EHR at order entry, before the clinician signs. Returns whether PA is required, not required, or an alternative is suggested.',context:'CRD intercepts the ordering workflow to prevent unnecessary submissions.',tags:['intake','cms','fhir','crd']},
+  ]},
+  {phase:'Case creation',rows:[
+    {id:'case-create',label:'Predictal case creation',sub:'Case type, priority, SLA, work queue',type:'pred key',col:2,routing:null,desc:'Predictal opens the PA case, assigns case type, sets the SLA timer, and routes to the work queue.',context:'All downstream decisions attach to this case ID.',tags:['case-creation','predictal']},
+    {id:'dtr',label:'CMS 0057-F: DTR',sub:'Documentation templates returned to EHR',type:'cms',col:3,routing:null,desc:'Documentation Templates and Rules fires after CRD confirms PA is required.',context:'DTR reduces the documentation burden that drives most RTI events.',tags:['case-creation','cms','fhir','dtr']},
+  ]},
+  {phase:'Completeness check',rows:[
+    {id:'completeness',label:'Completeness validation',sub:'Required fields, code alignment',type:'pred',col:2,routing:null,desc:'Predictal rules engine validates required fields and code set integrity.',context:'Code mismatches between diagnosis and procedure are the most common completeness failure.',tags:['completeness','predictal']},
+    {id:'rti',label:'RTI issued',sub:'Provider corrects and resubmits',type:'prov',col:1,routing:null,desc:'Return to Information request sent when required fields are absent.',context:'RTI rate is a key UM efficiency metric.',tags:['completeness','rti','provider']},
+  ]},
+  {phase:'AutoAuth engine',rows:[
+    {id:'autoauth',label:'Predictal autoauth engine',sub:'MCG + custom policy rules',type:'pred key',col:2,routing:null,desc:"Predictal's rules engine applies MCG clinical criteria, custom payer policy rules, and the PA-exempt list. Cases meeting criteria are auto-approved. All others route to clinical review. No automated denials.",context:'Near-threshold cases carry the highest misrouting risk.',tags:['autoauth','mcg','predictal']},
+    {id:'pas',label:'CMS 0057-F: PAS',sub:'FHIR submission + real-time response',type:'cms',col:3,routing:null,desc:'Prior Authorization Support API. The EHR submits a FHIR ClaimRequest to Predictal. Required for MA and Medicaid from 2026.',context:'PAS creates an auditable FHIR transaction record.',tags:['autoauth','cms','fhir','pas']},
+    {id:'delegate',label:'Delegated vendor routing',sub:'By service type, LOB, contract',type:'vend',col:3,routing:null,desc:'Predictal routes PA to a delegated UM vendor when contract terms apply.',context:'A Predictal case shell is always created for audit purposes.',tags:['autoauth','delegate','vendor']},
+  ]},
+  {phase:'Nurse review',rows:[
+    {id:'nurse-queue',label:'Nurse review queue',sub:'Standard complexity clinical screen',type:'nurse',col:3,routing:{type:'nurse',criteria:'Standard PA requests within RN clinical scope'},desc:'Standard-complexity cases route to the RN review queue in Predictal.',context:'Nurse review handles the majority of clinical review volume.',tags:['clinical-review','nurse','mcg']},
+    {id:'p2p',label:'Peer-to-peer request',sub:'Provider requests P2P with medical director',type:'prov',col:1,routing:null,desc:"Provider requests a peer-to-peer call between their physician and the plan's medical director.",context:'P2P is a significant appeals deflection mechanism.',tags:['clinical-review','p2p','provider']},
+  ]},
+  {phase:'MD / physician review',rows:[
+    {id:'md-queue',label:'MD / physician review',sub:'Complex, high-acuity, escalated cases',type:'md',col:3,routing:{type:'md',criteria:'High-acuity or complex cases; all inpatient concurrent review'},desc:'Complex and escalated cases route to the physician review queue.',context:'Turnaround here directly affects inpatient LOS and discharge planning.',tags:['clinical-review','md','physician']},
+    {id:'clinical-escalation',label:'Escalation routing',sub:'Nurse to MD to Medical Director',type:'md',col:2,routing:{type:'md',criteria:'Cases where nurse review reveals complexity beyond RN scope'},desc:'When a nurse reviewer determines a case exceeds scope, Predictal routes it to MD review.',context:'No case is auto-denied — every case receives a human clinical decision.',tags:['decision','escalation','md']},
+  ]},
+  {phase:'Criteria & decision',rows:[
+    {id:'mcg-applied',label:'MCG + payer policy applied',sub:'Criteria scored against clinical docs',type:'pred',col:2,routing:null,desc:'The reviewer applies MCG clinical criteria and custom payer policy to submitted documentation.',context:'MCG criteria versioning is a compliance requirement.',tags:['criteria','mcg','predictal']},
+    {id:'appeals',label:'Appeals pathway',sub:'Internal appeal, IRO, ERISA',type:'prov',col:1,routing:null,desc:'Members and providers have rights to internal appeal and external independent review.',context:'Appeal and overturn rates are key UM quality metrics.',tags:['decision','appeals','provider']},
+  ]},
+  {phase:'Decision outcomes',rows:[
+    {id:'approved',label:'Authorization issued',sub:'Auth # via Predictal / PAS response',type:'appr',col:3,routing:null,desc:'Predictal issues the authorization number and communicates approval to the provider and member.',context:'Authorization issuance stops the regulatory clock.',tags:['decision','approval','auth']},
+  ]},
+  {phase:'Care delivery',rows:[
+    {id:'scheduling',label:'Service scheduling',sub:'Appointment or admit booked',type:'care',col:3,routing:null,desc:'Provider schedules the authorized service.',context:'Auth-to-service interval is a member experience metric.',tags:['care-delivery','scheduling']},
+    {id:'care-delivery',label:'Care delivered',sub:'Procedure or admit occurs',type:'care',col:3,routing:null,desc:'The authorized service is performed.',context:'Post-service, the authorization is matched against the incoming 837 claim.',tags:['care-delivery','service']},
+  ]},
+  {phase:'Claim & close',rows:[
+    {id:'claim-adj',label:'Claim adjudication',sub:'Auth matched to 837 claim',type:'pred',col:2,routing:null,desc:'Predictal matches the authorization number to the incoming 837 claim.',context:'Auth-to-claim matching is a downstream revenue integrity control.',tags:['claim','adjudication','predictal']},
+    {id:'eob',label:'EOB / remittance',sub:'Member and provider notified',type:'prov',col:1,routing:null,desc:'Explanation of Benefits issued to the member; remittance advice to the provider.',context:'EOB clarity is a member experience driver.',tags:['claim','eob','provider']},
+    {id:'case-close',label:'Case closed in Predictal',sub:'Audit log finalized',type:'neut',col:2,routing:null,desc:'Predictal closes the PA case and finalizes the audit log.',context:'The complete audit trail supports URAC/NCQA accreditation and CMS audits.',tags:['claim','close','audit']},
+  ]},
+];
+
+const DEFAULT_LEVERS = {
+  c2v:{label:'C2V — Customer Value',fullLabel:'Creating customer value',description:'Medical cost savings initiatives that create measurable value for Highmark\'s customers — members, clients (employers/plan sponsors), and providers. Includes any initiative that reduces unnecessary utilization, improves care appropriateness, accelerates access, or lowers total cost of care.',fill:'DBEAFE',stroke:'1E40AF',text:'1E3A8A'},
+  admin:{label:'Admin savings',fullLabel:'Admin cost savings',description:'Direct administrative cost reduction through automation or process elimination',fill:'D1FAE5',stroke:'065F46',text:'064E3B'},
+  mbr:{label:'Member exp.',fullLabel:'Member experience',description:'Member experience improvements — reducing wait time, friction, and harm',fill:'FEF3C7',stroke:'B45309',text:'78350F'},
+  prv:{label:'Provider exp.',fullLabel:'Provider experience',description:'Provider experience improvements — reducing administrative burden on submitting practices',fill:'EDE9FE',stroke:'5B21B6',text:'3B0764'},
+  aso:{label:'ASO buyup',fullLabel:'ASO buyup revenue',description:'Administrative Services Only employer revenue driven by platform capabilities',fill:'FCE7F3',stroke:'9D174D',text:'831843'},
+};
+
+const DEFAULT_VENDOR_META = {
+  engen:{name:'enGen',desc:'Wholly owned healthtech subsidiary of Highmark Health. Platform for Predictal, Providius, intelliGen.'},
+  pega:{name:'Pega (Pegasystems)',desc:"Low-code CRM/BPM platform powering Predictal's case management and rules engine."},
+  availity:{name:'Availity',desc:'National healthcare intelligence network. Handles EDI 278, PAL lookup, and auth automation.'},
+  fhir:{name:'HL7 Da Vinci FHIR',desc:'CRD, DTR, and PAS implementation guides for CMS 0057-F compliance. FHIR R4.'},
+  mcg:{name:'MCG Health (Hearst)',desc:'Evidence-based clinical criteria used for autoauth scoring and clinical review.'},
+  cms:{name:'Centers for Medicare & Medicaid',desc:'CMS 0057-F Interoperability and Prior Authorization Final Rule (2026).'},
+};
+
+const DEFAULT_STEP_VENDORS = {
+  'availity-submit':['availity'],'availity-automation':['availity'],
+  'crd':['fhir','cms'],'dtr':['fhir','cms'],'pas':['fhir','cms'],
+  'case-create':['engen','pega'],'completeness':['engen'],'autoauth':['engen','mcg'],
+  'nurse-queue':['engen'],'md-queue':['engen'],'clinical-escalation':['engen'],
+  'mcg-applied':['mcg','engen'],'approved':['engen'],'claim-adj':['engen'],'case-close':['engen'],
+};
+
+const DEFAULT_MERMAID = {
+  'pa-flow':'flowchart TD\n  A([Provider submits PA\nAvaility Essentials]) --> B[Availity auth automation]\n  B --> C{PA required?}\n  C -- No --> Z1([Authorization granted])\n  C -- Yes --> D[Predictal case creation]\n  D --> E[Completeness validation]\n  E -- Fails --> F([RTI issued])\n  E -- Passes --> G[AutoAuth engine]\n  G -- Auto-approved --> Z1\n  G -- Needs review --> H{Complexity?}\n  H -- Standard --> I[Nurse review]\n  H -- Complex --> J[MD review]\n  I -- Escalate --> J\n  J --> K[Authorization issued]',
+  'autoauth':'flowchart LR\n  A[Service classification] --> B[MCG criteria]\n  A --> C[Custom payer policy]\n  A --> D[PA-exempt list]\n  B --> E[Rules engine]\n  C --> E\n  D --> E\n  E --> F{Threshold?}\n  F -- Above --> G([Auto-approve])\n  F -- Below --> H([Route to clinical review])',
+  'cms-api':'sequenceDiagram\n  participant EHR\n  participant CRD\n  participant DTR\n  participant PAS\n  participant PRED as Predictal\n  EHR->>CRD: Order entry\n  CRD->>PRED: Coverage requirements\n  PRED-->>CRD: PA required\n  EHR->>DTR: Launch DTR\n  DTR-->>EHR: Pre-populated templates\n  EHR->>PAS: Submit PA (FHIR)\n  PAS->>PRED: AutoAuth\n  PRED-->>PAS: ClaimResponse',
+  'clinical-routing':'flowchart TD\n  A[PA needs clinical review] --> B{Complexity?}\n  B -- Standard --> C[Nurse queue]\n  B -- Complex --> D[MD queue]\n  C -- Escalate --> D\n  D --> E{Decision}\n  E -- Approved --> F([Authorization issued])\n  E -- Denied --> G[Appeals]',
+  'initiatives':'// Auto-generated from loaded initiatives.\n// Select this preset after a ProdPad import.',
+};
+
+const KNOWN_VENDORS = ['engen','pega','availity','fhir','mcg','cms'];
+const STEP_TYPES = [
+  {v:'prov',l:'Provider / Patient'},{v:'pred',l:'Predictal'},{v:'pred key',l:'Predictal (key step)'},
+  {v:'cms',l:'CMS 0057-F'},{v:'vend',l:'Delegated vendor'},{v:'care',l:'Care delivery'},
+  {v:'appr',l:'Authorization issued'},{v:'nurse',l:'Nurse review'},{v:'md',l:'MD review'},{v:'neut',l:'Neutral'},
+];
+
+/* ═══════════════════════════════════════════════════════
+   APP STATE
+═══════════════════════════════════════════════════════ */
+let state = {
+  steps: [],
+  stepVendors: {},
+  levers: {},
+  vendorMeta: {},
+  mermaid: {},
+  sourceHTML: '',
+  loaded: false,
+  dirty: false,
+};
+
+/* ═══════════════════════════════════════════════════════
+   FILE LOADER — reads the tool HTML and extracts data
+═══════════════════════════════════════════════════════ */
+function extractDataFromHTML(html) {
+  // Extract STEPS array
+  const stepsMatch = html.match(/const STEPS=(\[[\s\S]+?\]);\s*\n\s*const ALL_STEPS/);
+  // Extract STEP_VENDORS
+  const svMatch = html.match(/const STEP_VENDORS = (\{[\s\S]+?\});\s*\n/);
+  // Extract VENDOR_META
+  const vmMatch = html.match(/const VENDOR_META = (\{[\s\S]+?\});\s*\n/);
+  // Extract LEVER_LABELS
+  const llMatch = html.match(/const LEVER_LABELS = (\{[^}]+\})/);
+  // Extract MERMAID_PRESETS
+  const mmMatch = html.match(/const MERMAID_PRESETS = (\{[\s\S]+?\});\s*\n\s*\/\* /);
+
+  const result = {steps:null,stepVendors:null,vendorMeta:null,leverLabels:null,mermaidPresets:null};
+
+  try { if(stepsMatch) result.steps = eval('(' + stepsMatch[1] + ')'); } catch(e){}
+  try { if(svMatch) result.stepVendors = eval('(' + svMatch[1] + ')'); } catch(e){}
+  try { if(vmMatch) result.vendorMeta = eval('(' + vmMatch[1] + ')'); } catch(e){}
+  try { if(llMatch) result.leverLabels = eval('(' + llMatch[1] + ')'); } catch(e){}
+  try { if(mmMatch) result.mermaidPresets = eval('(' + mmMatch[1] + ')'); } catch(e){}
+
+  return result;
+}
+
+/* ═══════════════════════════════════════════════════════
+   COMPILE — inject edited data back into tool HTML
+═══════════════════════════════════════════════════════ */
+function compileToHTML() {
+  if(!state.sourceHTML) return generateStandaloneHTML();
+
+  let html = state.sourceHTML;
+
+  // Replace STEPS
+  const stepsJSON = JSON.stringify(state.steps, null, 2)
+    .replace(/"([a-zA-Z_][a-zA-Z0-9_]*)"\s*:/g, '$1:')
+    .replace(/"/g, "'");
+  html = html.replace(/const STEPS=\[[\s\S]+?\];\s*\n\s*const ALL_STEPS/, `const STEPS=${stepsJSON};\nconst ALL_STEPS`);
+
+  // Replace STEP_VENDORS
+  const svEntries = Object.entries(state.stepVendors).map(([k,v])=>`  '${k}':${JSON.stringify(v)}`).join(',\n');
+  html = html.replace(/const STEP_VENDORS = \{[\s\S]+?\};/, `const STEP_VENDORS = {\n${svEntries},\n};`);
+
+  // Replace VENDOR_META
+  const vmEntries = Object.entries(state.vendorMeta).map(([k,v])=>`  ${k}:{name:${JSON.stringify(v.name)},desc:${JSON.stringify(v.desc)}}`).join(',\n');
+  html = html.replace(/const VENDOR_META = \{[\s\S]+?\};/, `const VENDOR_META = {\n${vmEntries},\n};`);
+
+  // Replace LEVER_LABELS and LEVER_COLORS
+  const ll = Object.entries(state.levers).map(([k,v])=>`${k}:${JSON.stringify(v.label)}`).join(',');
+  const lc = Object.entries(state.levers).map(([k])=>`${k}:'lev-${k}'`).join(',');
+  html = html.replace(/const LEVER_LABELS = \{[^}]+\};/, `const LEVER_LABELS = {${ll}};`);
+  html = html.replace(/const LEVER_COLORS = \{[^}]+\};/, `const LEVER_COLORS = {${lc}};`);
+
+  // Replace CSS lever variables
+  let cssVarBlock = '';
+  Object.entries(state.levers).forEach(([k,v])=>{
+    cssVarBlock += `  --lev-${k}:#${v.fill};--lev-${k}-s:#${v.stroke};--lev-${k}-t:#${v.text};\n`;
+  });
+  html = html.replace(/  --lev-c2v:[\s\S]+?--lev-aso-t:[^;]+;/, cssVarBlock.trim());
+
+  // Replace MERMAID_PRESETS
+  const mmEntries = Object.entries(state.mermaid).map(([k,v])=>`  '${k}':\`${v.replace(/`/g,"'")}\``).join(',\n\n');
+  html = html.replace(/const MERMAID_PRESETS = \{[\s\S]+?\};\s*\n\s*\/\* ═+\s*MODULE: PPTX/, `const MERMAID_PRESETS = {\n${mmEntries},\n};\n\n/* ${'═'.repeat(55)}\n   MODULE: PPTX`);
+
+  return html;
+}
+
+function generateStandaloneHTML() {
+  return `<!-- Admin panel cannot generate a standalone tool without the source file loaded. -->\n<!-- Please load predictal_pa_journey.html first, make your edits, then export. -->`;
+}
+
+/* ═══════════════════════════════════════════════════════
+   RENDER FUNCTIONS
+═══════════════════════════════════════════════════════ */
+function renderSteps() {
+  const container = document.getElementById('steps-editor');
+  container.innerHTML = state.steps.map((phase, pi) => renderPhaseBlock(phase, pi)).join('');
+  document.getElementById('nav-steps-count').textContent = state.steps.flatMap(p=>p.rows).length;
+}
+
+function renderPhaseBlock(phase, pi) {
+  const steps = phase.rows.map((step, si) => renderStepCard(step, pi, si)).join('');
+  return `<div class="phase-block" id="phase-${pi}">
+    <div class="phase-hdr open" onclick="togglePhase(${pi})">
+      <input class="phase-name-input" value="${esc(phase.phase)}" 
+        onchange="AdminApp.updatePhase(${pi},'phase',this.value)" 
+        onclick="event.stopPropagation()"
+        placeholder="Phase name">
+      <div style="display:flex;gap:6px;align-items:center">
+        <span style="font-size:10px;color:var(--t3)">${phase.rows.length} step${phase.rows.length!==1?'s':''}</span>
+        <button class="btn" style="font-size:10px;padding:3px 8px" onclick="event.stopPropagation();AdminApp.deletePhase(${pi})" title="Delete phase">✕ Phase</button>
+        <span class="phase-toggle">▾</span>
+      </div>
+    </div>
+    <div class="phase-steps" id="phase-steps-${pi}">
+      ${steps}
+      <button class="add-step-btn" onclick="AdminApp.addStep(${pi})">+ Add step to this phase</button>
+    </div>
+  </div>`;
+}
+
+function renderStepCard(step, pi, si) {
+  const vendorKeys = Object.keys(state.vendorMeta);
+  const assigned = state.stepVendors[step.id] || [];
+  const vendorCheckboxes = vendorKeys.map(vk => {
+    const checked = assigned.includes(vk);
+    return `<label class="vchk ${checked?'checked':''}" id="vchk-${pi}-${si}-${vk}">
+      <input type="checkbox" ${checked?'checked':''} 
+        onchange="AdminApp.updateVendorAssignment('${step.id}','${vk}',this.checked)">
+      ${state.vendorMeta[vk]?.name || vk}
+    </label>`;
+  }).join('');
+
+  const typeOpts = STEP_TYPES.map(t=>`<option value="${t.v}" ${step.type===t.v?'selected':''}>${t.l}</option>`).join('');
+  const colOpts = [1,2,3].map(c=>`<option value="${c}" ${step.col===c?'selected':''}>Lane ${c}${c===1?' (Provider)':c===2?' (Predictal)':' (Vendor/Clinical)'}</option>`).join('');
+
+  const tagPills = (step.tags||[]).map(t =>
+    `<span class="tag-pill">${esc(t)}<button onclick="AdminApp.removeTag(${pi},${si},'${t.replace(/'/g,"\\'")}')">×</button></span>`
+  ).join('');
+
+  const routingFields = step.routing ? `
+    <div class="fr-row form-grid" style="grid-template-columns:1fr 2fr;margin-top:6px">
+      <div class="fr">
+        <label>Routing type</label>
+        <select onchange="AdminApp.updateStepField(${pi},${si},'routing.type',this.value)">
+          <option value="nurse" ${step.routing.type==='nurse'?'selected':''}>Nurse</option>
+          <option value="md" ${step.routing.type==='md'?'selected':''}>MD</option>
+        </select>
+      </div>
+      <div class="fr">
+        <label>Routing criteria</label>
+        <input type="text" value="${esc(step.routing.criteria||'')}" onchange="AdminApp.updateStepField(${pi},${si},'routing.criteria',this.value)">
+      </div>
+    </div>` : '';
+
+  return `<div class="step-card" id="sc-${pi}-${si}" draggable="true" 
+      ondragstart="dragStart(event,${pi},${si})" ondragover="dragOver(event,${pi},${si})" ondrop="dragDrop(event,${pi},${si})" ondragleave="dragLeave(event)">
+    <div class="sc-top">
+      <span class="sc-drag" title="Drag to reorder">⠿</span>
+      <span class="sc-id">${step.id}</span>
+      <select class="sc-type-sel" onchange="AdminApp.updateStepField(${pi},${si},'type',this.value)">${typeOpts}</select>
+      <select class="sc-col-sel" onchange="AdminApp.updateStepField(${pi},${si},'col',+this.value)">${colOpts}</select>
+      <button class="sc-del" onclick="AdminApp.deleteStep(${pi},${si})" title="Delete step">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="fr">
+        <label>Step label</label>
+        <input type="text" value="${esc(step.label)}" onchange="AdminApp.updateStepField(${pi},${si},'label',this.value)" placeholder="Step label">
+      </div>
+      <div class="fr">
+        <label>Subtitle</label>
+        <input type="text" value="${esc(step.sub||'')}" onchange="AdminApp.updateStepField(${pi},${si},'sub',this.value)" placeholder="Subtitle / short description">
+      </div>
+    </div>
+    <div class="fr" style="margin-top:8px">
+      <label>What happens here (description)</label>
+      <textarea class="short" onchange="AdminApp.updateStepField(${pi},${si},'desc',this.value)">${esc(step.desc||'')}</textarea>
+    </div>
+    <div class="fr" style="margin-top:8px">
+      <label>UM context</label>
+      <textarea class="short" onchange="AdminApp.updateStepField(${pi},${si},'context',this.value)">${esc(step.context||'')}</textarea>
+    </div>
+    ${routingFields}
+    <div class="fr" style="margin-top:8px">
+      <label>Tags (for import mapping)</label>
+      <div class="tags-input" onclick="this.querySelector('.tag-add').focus()">
+        ${tagPills}
+        <input class="tag-add" placeholder="Add tag…" onkeydown="handleTagKey(event,${pi},${si})">
+      </div>
+    </div>
+    <div class="fr" style="margin-top:8px">
+      <label>Vendor marks</label>
+      <div class="vendor-checks">${vendorCheckboxes}</div>
+    </div>
+  </div>`;
+}
+
+function renderLevers() {
+  const container = document.getElementById('levers-editor');
+  container.innerHTML = Object.entries(state.levers).map(([k,v]) => `
+    <div class="lever-card" style="border-top-color:#${v.stroke}">
+      <div class="lever-card-hdr">
+        <span class="lever-key">${k}</span>
+        <div style="width:28px;height:28px;border-radius:4px;background:#${v.fill};border:2px solid #${v.stroke}"></div>
+      </div>
+      <div class="fr"><label>Short label</label><input type="text" value="${esc(v.label)}" onchange="AdminApp.updateLever('${k}','label',this.value)"></div>
+      <div class="fr" style="margin-top:6px"><label>Full label</label><input type="text" value="${esc(v.fullLabel||v.label)}" onchange="AdminApp.updateLever('${k}','fullLabel',this.value)"></div>
+      <div class="fr" style="margin-top:6px"><label>Description (shown in user manual)</label><textarea class="short" onchange="AdminApp.updateLever('${k}','description',this.value)">${esc(v.description||'')}</textarea></div>
+      <div class="color-row">
+        <div class="fr" style="flex:1"><label>Fill (background)</label><input class="color-inp" type="text" value="${v.fill}" onchange="AdminApp.updateLever('${k}','fill',this.value)" placeholder="DBEAFE"></div>
+        <div class="fr" style="flex:1"><label>Stroke (border)</label><input class="color-inp" type="text" value="${v.stroke}" onchange="AdminApp.updateLever('${k}','stroke',this.value)" placeholder="1E40AF"></div>
+        <div class="fr" style="flex:1"><label>Text color</label><input class="color-inp" type="text" value="${v.text}" onchange="AdminApp.updateLever('${k}','text',this.value)" placeholder="1E3A8A"></div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:6px">
+        <button class="btn danger" onclick="AdminApp.deleteLever('${k}')">Delete lever</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('nav-levers-count').textContent = Object.keys(state.levers).length;
+}
+
+function renderVendors() {
+  const container = document.getElementById('vendors-editor');
+  container.innerHTML = Object.entries(state.vendorMeta).map(([k,v]) => `
+    <div class="vendor-card">
+      <div class="vendor-card-top">
+        <span class="vendor-badge">${k}</span>
+        <span style="font-size:11px;color:var(--t3)">internal key</span>
+      </div>
+      <div class="fr"><label>Display name</label><input type="text" value="${esc(v.name)}" onchange="AdminApp.updateVendorMeta('${k}','name',this.value)"></div>
+      <div class="fr" style="margin-top:8px"><label>Description (shown in detail panel)</label><textarea class="short" onchange="AdminApp.updateVendorMeta('${k}','desc',this.value)">${esc(v.desc)}</textarea></div>
+      <div style="margin-top:10px">
+        <button class="btn danger" onclick="AdminApp.deleteVendor('${k}')">Delete vendor</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('nav-vendors-count').textContent = Object.keys(state.vendorMeta).length;
+}
+
+function renderMermaid() {
+  const container = document.getElementById('mermaid-editor');
+  const presetLabels = {'pa-flow':'PA end-to-end flow','autoauth':'AutoAuth decision logic','cms-api':'CMS 0057-F API sequence','clinical-routing':'Clinical routing tiers','initiatives':'Initiative portfolio map (auto)'};
+  container.innerHTML = Object.entries(state.mermaid).map(([k,v]) => `
+    <div class="mmaid-card">
+      <div class="mmaid-hdr">
+        <div>
+          <span class="mmaid-key">${k}</span>
+          <span style="font-size:12px;font-weight:600;margin-left:8px">${presetLabels[k]||k}</span>
+        </div>
+        ${!Object.keys(presetLabels).includes(k)?`<button class="btn danger" onclick="AdminApp.deleteMermaidPreset('${k}')">Delete</button>`:''}
+      </div>
+      <textarea class="mmaid-ta" onchange="AdminApp.updateMermaid('${k}',this.value)">${esc(v)}</textarea>
+    </div>`).join('');
+  document.getElementById('nav-mermaid-count').textContent = Object.keys(state.mermaid).length;
+}
+
+function renderExportPreview() {
+  const stepCount = state.steps.flatMap(p=>p.rows).length;
+  const phaseCount = state.steps.length;
+  const leverCount = Object.keys(state.levers).length;
+  const vendorCount = Object.keys(state.vendorMeta).length;
+  const mermaidCount = Object.keys(state.mermaid).length;
+  const hasSource = !!state.sourceHTML;
+
+  const compiled = hasSource ? compileToHTML() : '';
+  const previewLines = compiled ? compiled.split('\n').slice(0,8).join('\n') + '\n...' : '';
+
+  document.getElementById('export-preview').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:18px">
+      ${[['Journey steps',stepCount,'#008DD1'],['Phases',phaseCount,'#003963'],['Financial levers',leverCount,'#B45309'],['Vendor entries',vendorCount,'#0CB161'],['Mermaid presets',mermaidCount,'#5B21B6']].map(([l,c,col])=>`
+      <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:12px;border-top:3px solid ${col}">
+        <div style="font-size:22px;font-weight:800;color:${col}">${c}</div>
+        <div style="font-size:10px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">${l}</div>
+      </div>`).join('')}
+    </div>
+    ${!hasSource?`<div style="background:#FEF3C7;border:1px solid #B45309;border-radius:6px;padding:14px;color:#78350F;font-size:12px;margin-bottom:16px"><strong>⚠ No source file loaded.</strong> Load <code>predictal_pa_journey.html</code> first. Without the source file, the export cannot compile your edits into the full working tool.</div>`:''}
+    <div class="section-actions">
+      ${hasSource?`<button class="btn blue" style="font-size:13px;padding:9px 20px" onclick="AdminApp.exportUpdatedTool()">⬇ Download updated predictal_pa_journey.html</button>`:''}
+      <button class="btn" onclick="AdminApp.copyDataJSON()">Copy data as JSON</button>
+    </div>
+    ${previewLines?`<div style="margin-top:14px;font-size:10px;color:var(--t3);margin-bottom:5px">First lines of output HTML preview:</div><div class="diff-wrap">${esc(previewLines)}</div>`:''}`;
+}
+
+/* ═══════════════════════════════════════════════════════
+   DRAG & DROP FOR STEP REORDERING
+═══════════════════════════════════════════════════════ */
+let dragSrc = null;
+function dragStart(e, pi, si) { dragSrc = {pi,si}; e.currentTarget.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; }
+function dragOver(e, pi, si) { e.preventDefault(); e.dataTransfer.dropEffect='move'; return false; }
+function dragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+function dragDrop(e, pi, si) {
+  e.stopPropagation();
+  if(!dragSrc || (dragSrc.pi===pi && dragSrc.si===si)) return;
+  if(dragSrc.pi !== pi) { toast('Reorder within the same phase only','warn'); return; }
+  const rows = state.steps[pi].rows;
+  const moved = rows.splice(dragSrc.si, 1)[0];
+  rows.splice(si, 0, moved);
+  markDirty();
+  renderSteps();
+}
+
+/* ═══════════════════════════════════════════════════════
+   TAG HANDLING
+═══════════════════════════════════════════════════════ */
+function handleTagKey(e, pi, si) {
+  if(e.key === 'Enter' || e.key === ',') {
+    e.preventDefault();
+    const val = e.target.value.trim().replace(/,$/,'').toLowerCase();
+    if(!val) return;
+    const step = state.steps[pi].rows[si];
+    if(!step.tags) step.tags = [];
+    if(!step.tags.includes(val)) { step.tags.push(val); markDirty(); renderSteps(); }
+    e.target.value = '';
+  }
+}
+
+function togglePhase(pi) {
+  const hdr = document.querySelector(`#phase-${pi} .phase-hdr`);
+  const body = document.getElementById(`phase-steps-${pi}`);
+  if(hdr) hdr.classList.toggle('open');
+  if(body) body.style.display = hdr.classList.contains('open') ? '' : 'none';
+}
+
+/* ═══════════════════════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════════════════════ */
+const esc = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function toast(msg, type='ok') {
+  const t = document.createElement('div');
+  t.className = `toast ${type!=='ok'?type:''}`;
+  t.innerHTML = `<span>${type==='ok'?'✓':type==='warn'?'⚠':'✕'}</span>${msg}`;
+  document.getElementById('toast').appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+function setStatus(msg, type='ok') {
+  document.getElementById('status-msg').textContent = msg;
+  const dot = document.getElementById('status-dot');
+  dot.className = `status-dot ${type}`;
+}
+
+function markDirty() {
+  state.dirty = true;
+  document.getElementById('unsaved-badge').style.display = '';
+  setStatus('Unsaved changes — export to save permanently.', 'warn');
+}
+
+function markClean() {
+  state.dirty = false;
+  document.getElementById('unsaved-badge').style.display = 'none';
+}
+
+/* ═══════════════════════════════════════════════════════
+   AdminApp — PUBLIC API
+═══════════════════════════════════════════════════════ */
+const AdminApp = {
+  loadFile(input) {
+    const file = input.files[0]; if(!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const html = e.target.result;
+      state.sourceHTML = html;
+      const data = extractDataFromHTML(html);
+      state.steps = data.steps || JSON.parse(JSON.stringify(DEFAULT_STEPS));
+      state.stepVendors = data.stepVendors || JSON.parse(JSON.stringify(DEFAULT_STEP_VENDORS));
+      state.vendorMeta = data.vendorMeta || JSON.parse(JSON.stringify(DEFAULT_VENDOR_META));
+      state.mermaid = data.mermaidPresets || JSON.parse(JSON.stringify(DEFAULT_MERMAID));
+
+      // Build levers from extracted label data
+      if(data.leverLabels) {
+        state.levers = {};
+        Object.keys(data.leverLabels).forEach(k => {
+          state.levers[k] = DEFAULT_LEVERS[k] || {label:data.leverLabels[k],fullLabel:data.leverLabels[k],description:'',fill:'E5E7EB',stroke:'6B7280',text:'374151'};
+        });
+      } else {
+        state.levers = JSON.parse(JSON.stringify(DEFAULT_LEVERS));
+      }
+
+      state.loaded = true;
+      document.getElementById('load-prompt').style.display = 'none';
+      renderAll();
+      AdminApp.showTab('steps');
+      setStatus(`Loaded: ${file.name} — ${state.steps.flatMap(p=>p.rows).length} steps across ${state.steps.length} phases.`, 'ok');
+      markClean();
+      toast(`Loaded ${file.name}`, 'ok');
+    };
+    reader.readAsText(file);
+  },
+
+  loadDefaults() {
+    state.steps = JSON.parse(JSON.stringify(DEFAULT_STEPS));
+    state.stepVendors = JSON.parse(JSON.stringify(DEFAULT_STEP_VENDORS));
+    state.vendorMeta = JSON.parse(JSON.stringify(DEFAULT_VENDOR_META));
+    state.levers = JSON.parse(JSON.stringify(DEFAULT_LEVERS));
+    state.mermaid = JSON.parse(JSON.stringify(DEFAULT_MERMAID));
+    state.loaded = true;
+    document.getElementById('load-prompt').style.display = 'none';
+    renderAll();
+    AdminApp.showTab('steps');
+    setStatus('Using built-in defaults. Load your tool file to edit the actual content.', 'warn');
+    toast('Using built-in defaults', 'warn');
+  },
+
+  showTab(tab) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+    const panel = document.getElementById(`tab-${tab}`);
+    const nav = document.getElementById(`nav-${tab}`);
+    if(panel) panel.classList.add('active');
+    if(nav) nav.classList.add('active');
+    if(tab === 'export') renderExportPreview();
+  },
+
+  updatePhase(pi, field, val) {
+    state.steps[pi][field] = val;
+    markDirty();
+  },
+
+  updateStepField(pi, si, field, val) {
+    const step = state.steps[pi].rows[si];
+    if(field.includes('.')) {
+      const [obj, key] = field.split('.');
+      if(!step[obj]) step[obj] = {};
+      step[obj][key] = val;
+    } else {
+      step[field] = field === 'col' ? +val : val;
+    }
+    markDirty();
+  },
+
+  removeTag(pi, si, tag) {
+    const step = state.steps[pi].rows[si];
+    step.tags = (step.tags||[]).filter(t => t !== tag);
+    markDirty();
+    renderSteps();
+  },
+
+  updateVendorAssignment(stepId, vendorKey, checked) {
+    if(!state.stepVendors[stepId]) state.stepVendors[stepId] = [];
+    if(checked) {
+      if(!state.stepVendors[stepId].includes(vendorKey)) state.stepVendors[stepId].push(vendorKey);
+    } else {
+      state.stepVendors[stepId] = state.stepVendors[stepId].filter(v => v !== vendorKey);
+      if(!state.stepVendors[stepId].length) delete state.stepVendors[stepId];
+    }
+    markDirty();
+  },
+
+  addStep(pi) {
+    const id = 'step-' + Date.now();
+    state.steps[pi].rows.push({id,label:'New step',sub:'',type:'pred',col:2,routing:null,desc:'',context:'',tags:[]});
+    markDirty();
+    renderSteps();
+    setTimeout(() => {
+      const last = document.getElementById(`phase-steps-${pi}`)?.querySelectorAll('.step-card');
+      if(last && last.length) last[last.length-1].scrollIntoView({behavior:'smooth',block:'nearest'});
+    }, 100);
+    toast('Step added', 'ok');
+  },
+
+  deleteStep(pi, si) {
+    if(!confirm('Delete this step? Any initiatives attached to it will lose their home.')) return;
+    state.steps[pi].rows.splice(si, 1);
+    markDirty();
+    renderSteps();
+    toast('Step deleted', 'warn');
+  },
+
+  addPhase() {
+    state.steps.push({phase:'New phase',rows:[]});
+    markDirty();
+    renderSteps();
+    setTimeout(() => {
+      const last = document.querySelectorAll('.phase-block');
+      if(last.length) last[last.length-1].scrollIntoView({behavior:'smooth',block:'start'});
+    }, 100);
+    toast('Phase added', 'ok');
+  },
+
+  deletePhase(pi) {
+    if(!confirm(`Delete phase "${state.steps[pi].phase}" and all its steps?`)) return;
+    state.steps.splice(pi, 1);
+    markDirty();
+    renderSteps();
+    toast('Phase deleted', 'warn');
+  },
+
+  updateLever(key, field, val) {
+    if(!state.levers[key]) return;
+    state.levers[key][field] = val;
+    markDirty();
+    renderLevers();
+  },
+
+  addLever() {
+    const key = prompt('Enter a short key for the new lever (e.g. "efficiency", no spaces):');
+    if(!key || !/^[a-z0-9_]+$/.test(key.trim())) { toast('Invalid key — use lowercase letters and numbers only', 'err'); return; }
+    const k = key.trim();
+    if(state.levers[k]) { toast('A lever with that key already exists', 'err'); return; }
+    state.levers[k] = {label:'New lever',fullLabel:'New lever',description:'',fill:'E5E7EB',stroke:'6B7280',text:'374151'};
+    markDirty();
+    renderLevers();
+    toast('Lever added', 'ok');
+  },
+
+  deleteLever(key) {
+    if(!confirm(`Delete lever "${key}"? Any initiatives tagged with this lever will lose their classification.`)) return;
+    delete state.levers[key];
+    markDirty();
+    renderLevers();
+    toast('Lever deleted', 'warn');
+  },
+
+  updateVendorMeta(key, field, val) {
+    if(!state.vendorMeta[key]) return;
+    state.vendorMeta[key][field] = val;
+    markDirty();
+  },
+
+  addVendor() {
+    const key = prompt('Enter a short key for the new vendor (e.g. "optum", no spaces):');
+    if(!key || !/^[a-z0-9_]+$/.test(key.trim())) { toast('Invalid key — use lowercase letters and numbers only', 'err'); return; }
+    const k = key.trim();
+    if(state.vendorMeta[k]) { toast('A vendor with that key already exists', 'err'); return; }
+    state.vendorMeta[k] = {name:'New vendor',desc:'Description of this vendor\'s role in the PA journey.'};
+    markDirty();
+    renderVendors();
+    toast('Vendor added', 'ok');
+  },
+
+  deleteVendor(key) {
+    if(!confirm(`Delete vendor "${key}"? Remove its assignments from steps manually.`)) return;
+    delete state.vendorMeta[key];
+    markDirty();
+    renderVendors();
+    toast('Vendor deleted', 'warn');
+  },
+
+  updateMermaid(key, val) { state.mermaid[key] = val; markDirty(); },
+
+  addMermaidPreset() {
+    const key = prompt('Enter a key for the new preset (e.g. "my-diagram"):');
+    if(!key) return;
+    const k = key.trim().toLowerCase().replace(/\s+/g,'-');
+    state.mermaid[k] = 'flowchart TD\n  A[Step one] --> B[Step two]';
+    markDirty();
+    renderMermaid();
+    toast('Preset added', 'ok');
+  },
+
+  deleteMermaidPreset(key) {
+    if(!confirm(`Delete preset "${key}"?`)) return;
+    delete state.mermaid[key];
+    markDirty();
+    renderMermaid();
+    toast('Preset deleted', 'warn');
+  },
+
+  exportUpdatedTool() {
+    if(!state.sourceHTML) { toast('Load the tool file first (📂 Load tool file in header)', 'err'); AdminApp.showTab('export'); return; }
+    try {
+      const html = compileToHTML();
+      const blob = new Blob([html], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='predictal_pa_journey.html'; a.click();
+      URL.revokeObjectURL(url);
+      markClean();
+      setStatus('Exported successfully. Replace the file on SharePoint.', 'ok');
+      toast('Export complete — replace your file on SharePoint', 'ok');
+    } catch(e) {
+      toast('Export error: ' + e.message, 'err');
+    }
+  },
+
+  copyDataJSON() {
+    const data = {steps:state.steps,stepVendors:state.stepVendors,levers:state.levers,vendorMeta:state.vendorMeta,mermaid:state.mermaid};
+    navigator.clipboard.writeText(JSON.stringify(data,null,2)).then(()=>toast('Data JSON copied','ok'));
+  },
+
+  resetToDefaults() {
+    if(state.dirty && !confirm('Discard all unsaved changes?')) return;
+    if(state.sourceHTML) AdminApp.loadFile({files:[new File([state.sourceHTML],'predictal_pa_journey.html',{type:'text/html'})]});
+    else AdminApp.loadDefaults();
+  },
+};
+
+function renderAll() {
+  renderSteps();
+  renderLevers();
+  renderVendors();
+  renderMermaid();
+}
+
+// Initial state display
+setStatus('Load a tool file to begin editing.', 'ok');
+document.getElementById('status-dot').className = 'status-dot';
+</script>
+</body>
+</html>

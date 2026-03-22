@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UM Transformation Product Management Journey (v5) — Highmark Health UM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#003963;--blue:#008DD1;--green:#0CB161;--shade:#006D41;
+  --swoosh:#00A2E2;--mist:#9CD5BA;--coral:#F7987D;
+  --bg:#EDF3F8;--surface:#fff;--surface2:#E4EDF5;--surface3:#F5F8FC;
+  --border:rgba(0,57,99,.11);--border-m:rgba(0,57,99,.20);
+  --text:#002A4A;--text-2:#2D5470;--text-3:#7A9BB5;
+  --prov-f:#D8EAF6;--prov-s:#003963;--prov-t:#001F38;
+  --pred-f:#CCE8F7;--pred-s:#008DD1;--pred-t:#004F7A;
+  --cms-f:#CCF0FC;--cms-s:#00A2E2;--cms-t:#004A68;
+  --vend-f:#FFF8CC;--vend-s:#B89600;--vend-t:#4A3C00;
+  --care-f:#C8EFD9;--care-s:#0CB161;--care-t:#044D27;
+  --appr-f:#BDE5CE;--appr-s:#006D41;--appr-t:#003520;
+  --nurs-f:#FADDD8;--nurs-s:#C04A38;--nurs-t:#5C1A10;
+  --md-f:#FAE6D8;--md-s:#B05528;--md-t:#502008;
+  --neut-f:#D8EDE2;--neut-s:#4A8A68;--neut-t:#1A3D28;
+  /* Value levers */
+  --lev-c2v:#DBEAFE;--lev-c2v-s:#1E40AF;--lev-c2v-t:#1E3A8A;
+  --lev-admin:#D1FAE5;--lev-admin-s:#065F46;--lev-admin-t:#064E3B;
+  --lev-mbr:#FEF3C7;--lev-mbr-s:#B45309;--lev-mbr-t:#78350F;
+  --lev-prv:#EDE9FE;--lev-prv-s:#5B21B6;--lev-prv-t:#3B0764;
+  --lev-aso:#FCE7F3;--lev-aso-s:#9D174D;--lev-aso-t:#831843;
+  /* Horizon */
+  --hor-now:#DCFCE7;--hor-now-s:#16A34A;--hor-now-t:#14532D;
+  --hor-next:#FEF9C3;--hor-next-s:#CA8A04;--hor-next-t:#713F12;
+  --hor-later:#F1F5F9;--hor-later-s:#64748B;--hor-later-t:#1E293B;
+  --hor-done:#F8FAFC;--hor-done-s:#94A3B8;--hor-done-t:#475569;
+  /* Health */
+  --hlt-ok:#DCFCE7;--hlt-ok-s:#16A34A;
+  --hlt-risk:#FEF3C7;--hlt-risk-s:#D97706;
+  --hlt-blocked:#FEE2E2;--hlt-blocked-s:#DC2626;
+  /* ITAB stages */
+  --itab-bg:#1E1B4B;--itab-accent:#818CF8;--itab-light:#EEF2FF;
+  --its-ideation:#F1F5F9;--its-ideation-s:#64748B;--its-ideation-t:#334155;
+  --its-bc:#FEF3C7;--its-bc-s:#B45309;--its-bc-t:#78350F;
+  --its-prelim:#FEE2E2;--its-prelim-s:#DC2626;--its-prelim-t:#7F1D1D;
+  --its-exec:#EDE9FE;--its-exec-s:#5B21B6;--its-exec-t:#3B0764;
+  --its-submitted:#DCFCE7;--its-submitted-s:#16A34A;--its-submitted-t:#14532D;
+  --its-approved:#003963;--its-approved-s:#008DD1;--its-approved-t:#fff;
+  --its-not:#F8FAFC;--its-not-s:#94A3B8;--its-not-t:#64748B;
+  --font:'Nunito',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;font-size:13px}
+
+/* ── HEADER ── */
+.hdr{background:linear-gradient(180deg,#004A7C 0%,var(--navy) 100%);border-bottom:2px solid rgba(0,141,209,.4);padding:0 20px;display:flex;align-items:stretch;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:54px;box-shadow:0 2px 12px rgba(0,20,40,.35)}
+.hdr-l{display:flex;align-items:center;gap:12px}
+.hm-mark{width:34px;height:34px;border-radius:6px;background:linear-gradient(135deg,var(--blue),var(--swoosh));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(0,141,209,.4)}
+.hdr-div{width:1px;background:rgba(255,255,255,.14);margin:12px 2px;align-self:stretch}
+.hdr-title{font-size:13px;font-weight:700;color:#fff;letter-spacing:.02em;line-height:1.2}
+.hdr-sub{font-size:9px;color:rgba(255,255,255,.4);margin-top:2px;font-weight:500;letter-spacing:.03em;text-transform:uppercase}
+.hdr-r{display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding:8px 0}
+.btn{padding:5px 12px;font-size:11px;font-weight:600;border-radius:4px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);cursor:pointer;transition:all .18s;font-family:var(--font);white-space:nowrap;letter-spacing:.01em}
+.btn:hover{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3);transform:translateY(-1px)}
+.btn.blue{background:linear-gradient(135deg,var(--blue),var(--swoosh));border-color:transparent;color:#fff;font-weight:700;box-shadow:0 2px 8px rgba(0,141,209,.35)}
+.btn.blue:hover{background:linear-gradient(135deg,var(--swoosh),var(--blue));box-shadow:0 3px 12px rgba(0,141,209,.5)}
+.btn.green{background:linear-gradient(135deg,var(--green),var(--shade));border-color:transparent;color:#fff;font-weight:700}
+.btn.green:hover{background:linear-gradient(135deg,var(--shade),var(--green))}
+.btn.amber{background:linear-gradient(135deg,#B45309,#92400E);border-color:transparent;color:#FEF3C7;font-weight:700}
+.btn.amber:hover{background:linear-gradient(135deg,#D97706,#B45309)}
+.btn-grp{display:flex;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+.btn-grp .btn{border-radius:0;border:none;border-right:1px solid rgba(255,255,255,.14);font-size:10px;padding:5px 10px}
+.btn-grp .btn:last-child{border-right:none}
+
+/* ── FILTER / SORT BAR ── */
+.fbar{background:linear-gradient(180deg,#002D50,var(--navy));border-bottom:1px solid rgba(255,255,255,.07);padding:6px 16px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.fbar-label{font-size:9px;color:rgba(255,255,255,.38);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-right:2px}
+.chip{padding:2px 9px;font-size:10px;font-weight:600;border-radius:20px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:rgba(255,255,255,.58);cursor:pointer;transition:all .15s;font-family:var(--font)}
+.chip:hover{border-color:var(--blue);color:#fff;background:rgba(0,141,209,.28)}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--swoosh)}
+.fsep{width:1px;height:14px;background:rgba(255,255,255,.14);margin:0 3px}
+.sort-sel{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:3px;color:#fff;font-size:10px;font-family:var(--font);padding:2px 6px;cursor:pointer;font-weight:600}
+.sort-sel option{background:var(--navy);color:#fff}
+
+/* ── SUMMARY BAR ── */
+.sbar{background:var(--surface2);border-bottom:1px solid var(--border);padding:5px 16px;display:flex;align-items:center;gap:14px;font-size:10px;color:var(--text-3);font-weight:500;flex-wrap:wrap}
+.sbar-stat{display:flex;align-items:center;gap:4px}
+.sbar-dot{width:6px;height:6px;border-radius:50%}
+.sbar-val{display:inline-flex;align-items:center;gap:3px;background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:1px 6px;font-size:10px;font-weight:700;color:var(--text)}
+.sbar-currency{color:var(--shade);font-size:10px}
+
+/* ── LAYOUT ── */
+.main{display:flex;height:calc(100vh - 108px);overflow:hidden}
+.canvas-wrap{flex:1;overflow:auto;padding:16px}
+.canvas{min-width:820px}
+
+/* ── LANES ── */
+.lane-hdrs{display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:5px;margin-bottom:5px}
+.lane-hd{padding:6px 10px;border-radius:3px;font-size:10px;font-weight:700;text-align:center;border:1px solid;text-transform:uppercase;letter-spacing:.05em}
+.lane-hd.p{background:var(--prov-f);border-color:var(--prov-s);color:var(--prov-t)}
+.lane-hd.r{background:var(--pred-f);border-color:var(--pred-s);color:var(--pred-t)}
+.lane-hd.v{background:var(--nurs-f);border-color:var(--nurs-s);color:var(--nurs-t)}
+
+/* ── PHASES ── */
+.phase-sec{margin-bottom:3px}
+.phase-lbl{font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(0,141,209,.6);padding:9px 0 3px 155px}
+.phase-row{display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:6px;margin-bottom:5px;align-items:start}
+.phase-div{height:5px;border-left:1px solid var(--border);margin-left:calc(150px + 5px + 50%);margin-bottom:2px}
+
+/* ── NODES ── */
+.node{border-radius:8px;border:1px solid;padding:10px 11px;cursor:pointer;transition:all .2s cubic-bezier(.22,.68,0,1.2);position:relative;min-height:52px;box-shadow:0 1px 3px rgba(0,30,60,.08),inset 0 1px 0 rgba(255,255,255,.7)}
+.node:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,57,99,.15),inset 0 1px 0 rgba(255,255,255,.8)}
+.node.selected{outline:2px solid var(--blue);outline-offset:3px;box-shadow:0 0 0 4px rgba(0,141,209,.15),0 6px 20px rgba(0,57,99,.18),inset 0 1px 0 rgba(255,255,255,.8)}
+.node-title{font-weight:700;font-size:11.5px;line-height:1.3;margin-bottom:2px;letter-spacing:.01em}
+.node-sub{font-size:9px;opacity:.65;line-height:1.35;font-weight:500;letter-spacing:.02em}
+.node-badges{display:flex;flex-wrap:wrap;gap:2px;margin-top:5px}
+.node.prov{background:linear-gradient(145deg,#E4F0FB,var(--prov-f));border-color:rgba(0,57,99,.22);color:var(--prov-t)}
+.node.pred{background:linear-gradient(145deg,#D6EEF8,var(--pred-f));border-color:rgba(0,141,209,.28);color:var(--pred-t)}
+.node.pred.key{border-color:rgba(0,141,209,.5);box-shadow:0 1px 3px rgba(0,141,209,.15),0 0 0 1px rgba(0,141,209,.12),inset 0 1px 0 rgba(255,255,255,.8)}
+.node.cms{background:linear-gradient(145deg,#D2F4FF,var(--cms-f));border-color:rgba(0,162,226,.28);color:var(--cms-t)}
+.node.vend{background:linear-gradient(145deg,#FFFAD4,var(--vend-f));border-color:rgba(184,150,0,.28);color:var(--vend-t);border-style:dashed}
+.node.care{background:linear-gradient(145deg,#D2F5E0,var(--care-f));border-color:rgba(12,177,97,.28);color:var(--care-t)}
+.node.appr{background:linear-gradient(145deg,#C8EDD8,var(--appr-f));border-color:rgba(0,109,65,.28);color:var(--appr-t)}
+.node.nurse{background:linear-gradient(145deg,#FDEAE5,var(--nurs-f));border-color:rgba(192,74,56,.25);color:var(--nurs-t)}
+.node.md{background:linear-gradient(145deg,#FAEEE4,var(--md-f));border-color:rgba(176,85,40,.25);color:var(--md-t)}
+.node.neut{background:linear-gradient(145deg,#DCF0E6,var(--neut-f));border-color:rgba(74,138,104,.22);color:var(--neut-t)}
+.node.dim{opacity:.14;pointer-events:none}
+
+/* ── INITIATIVE BADGE ── */
+.ibadge{display:inline-flex;align-items:center;gap:2px;font-size:8px;font-weight:700;border-radius:2px;padding:1px 4px;border:1px solid;font-family:var(--mono);cursor:pointer;height:14px;white-space:nowrap}
+.ibadge.manual{background:var(--appr-f);border-color:var(--appr-s);color:var(--appr-t)}
+.ibadge.prodpad{background:#EAE6FF;border-color:#4F3DC0;color:#1A0E5E}
+.ibadge.planview{background:#FFF2DC;border-color:#9A5800;color:#3D2200}
+.ibadge:hover{opacity:.72}
+
+/* ── ROUTING TAG ── */
+.rtag{display:inline-block;font-size:8px;font-weight:700;padding:1px 5px;border-radius:2px;margin-top:3px;text-transform:uppercase;letter-spacing:.05em;border:1px solid}
+.rtag.nurse{background:var(--nurs-f);border-color:var(--nurs-s);color:var(--nurs-t)}
+.rtag.md{background:var(--md-f);border-color:var(--md-s);color:var(--md-t)}
+
+/* ── VALUE LEVER TAG ── */
+.lev-tag{display:inline-block;font-size:8px;font-weight:700;padding:1px 5px;border-radius:2px;border:1px solid;white-space:nowrap}
+.lev-tag.c2v{background:var(--lev-c2v);border-color:var(--lev-c2v-s);color:var(--lev-c2v-t)}
+.lev-tag.admin{background:var(--lev-admin);border-color:var(--lev-admin-s);color:var(--lev-admin-t)}
+.lev-tag.mbr{background:var(--lev-mbr);border-color:var(--lev-mbr-s);color:var(--lev-mbr-t)}
+.lev-tag.prv{background:var(--lev-prv);border-color:var(--lev-prv-s);color:var(--lev-prv-t)}
+.lev-tag.aso{background:var(--lev-aso);border-color:var(--lev-aso-s);color:var(--lev-aso-t)}
+
+/* ── HORIZON TAG ── */
+.hor-tag{display:inline-block;font-size:8px;font-weight:700;padding:1px 5px;border-radius:2px;border:1px solid;white-space:nowrap}
+.hor-tag.now{background:var(--hor-now);border-color:var(--hor-now-s);color:var(--hor-now-t)}
+.hor-tag.next{background:var(--hor-next);border-color:var(--hor-next-s);color:var(--hor-next-t)}
+.hor-tag.later{background:var(--hor-later);border-color:var(--hor-later-s);color:var(--hor-later-t)}
+.hor-tag.done{background:var(--hor-done);border-color:var(--hor-done-s);color:var(--hor-done-t);text-decoration:line-through;opacity:.7}
+
+/* ── HEALTH DOT ── */
+.hlt-dot{display:inline-flex;align-items:center;gap:3px;font-size:8px;font-weight:700;padding:1px 5px;border-radius:10px;border:1px solid;white-space:nowrap}
+.hlt-dot.ok{background:var(--hlt-ok);border-color:var(--hlt-ok-s);color:var(--hlt-ok-s)}
+.hlt-dot.risk{background:var(--hlt-risk);border-color:var(--hlt-risk-s);color:var(--hlt-risk-s)}
+.hlt-dot.blocked{background:var(--hlt-blocked);border-color:var(--hlt-blocked-s);color:var(--hlt-blocked-s)}
+.hlt-pip{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.hlt-pip.ok{background:var(--hlt-ok-s)}
+.hlt-pip.risk{background:var(--hlt-risk-s)}
+.hlt-pip.blocked{background:var(--hlt-blocked-s)}
+
+/* ── ITAB STAGE TAG ── */
+.itab-tag{display:inline-flex;align-items:center;gap:3px;font-size:8px;font-weight:700;padding:1px 6px;border-radius:2px;border:1px solid;white-space:nowrap}
+.itab-tag.ideation{background:var(--its-ideation);border-color:var(--its-ideation-s);color:var(--its-ideation-t)}
+.itab-tag.business-case{background:var(--its-bc);border-color:var(--its-bc-s);color:var(--its-bc-t)}
+.itab-tag.prelim-review{background:var(--its-prelim);border-color:var(--its-prelim-s);color:var(--its-prelim-t)}
+.itab-tag.exec-approval{background:var(--its-exec);border-color:var(--its-exec-s);color:var(--its-exec-t)}
+.itab-tag.itab-submitted{background:var(--its-submitted);border-color:var(--its-submitted-s);color:var(--its-submitted-t)}
+.itab-tag.approved{background:var(--its-approved);border-color:var(--its-approved-s);color:var(--its-approved-t)}
+.itab-tag.not-pursuing{background:var(--its-not);border-color:var(--its-not-s);color:var(--its-not-t);text-decoration:line-through;opacity:.65}
+/* ITAB target date chip */
+.itab-date{display:inline-flex;align-items:center;gap:3px;font-size:8px;font-weight:700;padding:1px 6px;border-radius:10px;background:var(--itab-light);border:1px solid var(--itab-accent);color:#1E1B4B;white-space:nowrap}
+/* ITAB roster modal */
+.itab-cycle{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:12px 14px;margin-bottom:8px}
+.itab-cycle-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.itab-cycle-name{font-size:13px;font-weight:700;color:var(--navy)}
+.itab-cycle-dates{font-size:10px;color:var(--text-3);display:flex;gap:12px;flex-wrap:wrap}
+.itab-milestone{display:flex;align-items:center;gap:6px;font-size:11px}
+.itab-ms-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.itab-ms-label{color:var(--text-3);font-size:10px;min-width:120px}
+.itab-ms-date{font-weight:600;color:var(--text);font-size:11px}
+.itab-ms-date.past{color:var(--text-3);text-decoration:line-through}
+.itab-ms-date.soon{color:#DC2626;font-weight:700}
+.itab-ms-date.upcoming{color:#B45309;font-weight:600}
+
+/* ── PRIORITY BADGE ── */
+.pri-badge{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px}
+.pri-badge.p1{background:#FEE2E2;color:#7F1D1D;border:1px solid #EF4444}
+.pri-badge.p2{background:#FEF3C7;color:#78350F;border:1px solid #F59E0B}
+.pri-badge.p3{background:#DBEAFE;color:#1E3A8A;border:1px solid #3B82F6}
+.pri-badge.p4{background:var(--surface2);color:var(--text-3);border:1px solid var(--border-m)}
+.pri-dot{width:6px;height:6px;border-radius:50%}
+.pri-dot.p1{background:#EF4444}.pri-dot.p2{background:#F59E0B}.pri-dot.p3{background:#3B82F6}.pri-dot.p4{background:var(--text-3)}
+
+/* ── VALUE RANGE BADGE ── */
+.val-badge{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:700;background:var(--appr-f);border:1px solid var(--appr-s);color:var(--appr-t);border-radius:3px;padding:1px 6px}
+
+/* ── SIDE PANEL ── */
+.panel{width:400px;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;transition:width .22s cubic-bezier(.22,.68,0,1.2);overflow:hidden;box-shadow:-4px 0 16px rgba(0,30,60,.06)}
+.panel.closed{width:0}
+.pnl-hdr{padding:14px 16px 10px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-shrink:0;background:linear-gradient(180deg,#004A7C,var(--navy))}
+.pnl-title{font-size:14px;font-weight:700;color:#fff;line-height:1.35;letter-spacing:.01em}
+.pnl-type{display:inline-block;font-size:8.5px;font-weight:700;padding:2px 8px;border-radius:3px;margin-top:4px;text-transform:uppercase;letter-spacing:.07em}
+.pnl-close{background:none;border:none;color:rgba(255,255,255,.35);cursor:pointer;font-size:20px;line-height:1;padding:0;flex-shrink:0;transition:color .15s}
+.pnl-close:hover{color:#fff}
+.pnl-body{flex:1;overflow-y:auto;padding:14px 16px}
+.ps{margin-bottom:16px}
+.ps-lbl{font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:6px}
+.ps-txt{font-size:11px;color:var(--text-2);line-height:1.65}
+
+/* ── CHANGE LOG ── */
+.changelog{margin-top:14px}
+.cl-entry{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--border)}
+.cl-entry:last-child{border-bottom:none}
+.cl-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:4px}
+.cl-dot.del{background:#DC2626}
+.cl-dot.edit{background:#B45309}
+.cl-dot.add{background:var(--green)}
+.cl-body{font-size:10px;color:var(--text-2);line-height:1.45;flex:1}
+.cl-time{font-size:9px;color:var(--text-3);margin-top:1px}
+
+/* ── ROUTING BOX ── */
+.rbox{background:var(--surface2);border-radius:3px;padding:9px 11px;border-left:3px solid var(--blue);border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:8px}
+.rbox-row{display:flex;align-items:flex-start;gap:7px;font-size:11px;color:var(--text-2);margin-bottom:2px}
+.rdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.rdot.nurse{background:var(--nurs-s)}.rdot.md{background:var(--md-s)}
+
+/* ── VENDOR CARD ── */
+.vcard{background:linear-gradient(145deg,var(--s3,#F5F8FC),var(--surface));border-radius:6px;padding:9px 12px;border:1px solid var(--border);margin-bottom:6px;box-shadow:0 1px 3px rgba(0,30,60,.05),inset 0 1px 0 rgba(255,255,255,.8)}
+.vcard-info{font-size:11px;color:var(--text-2);line-height:1.45}
+.vcard-name{font-weight:700;font-size:12px;color:var(--text);margin-bottom:2px;letter-spacing:.01em}
+
+/* ── INITIATIVE ITEMS ── */
+.ilist{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.iitem{background:var(--surface);border-radius:7px;padding:10px 12px;border-left:3px solid var(--border-m);border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,30,60,.06),inset 0 1px 0 rgba(255,255,255,.9);transition:box-shadow .15s}
+.iitem:hover{box-shadow:0 3px 10px rgba(0,57,99,.10),inset 0 1px 0 rgba(255,255,255,.9)}
+.iitem.manual{border-left:3px solid var(--appr-s)}
+.iitem.prodpad{border-left:3px solid #4F3DC0}
+.iitem.planview{border-left:3px solid #9A5800}
+.iitem-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:4px}
+.iitem-name{font-size:12px;font-weight:700;color:var(--text);line-height:1.35;letter-spacing:.005em}
+.iitem-meta{display:flex;align-items:center;gap:4px;flex-shrink:0;flex-wrap:wrap}
+.iitem-actions{display:flex;gap:3px;align-items:center;flex-shrink:0}
+.iitem-owner{font-size:9.5px;color:var(--text-3);margin-bottom:3px;font-weight:500}
+.iitem-desc{font-size:10.5px;color:var(--text-2);line-height:1.55;margin-bottom:5px}
+.iitem-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.iedit{background:none;border:1px solid var(--border);border-radius:3px;color:var(--text-3);cursor:pointer;font-size:10px;padding:1px 6px;line-height:1.4;font-family:var(--font);transition:all .15s}
+.iedit:hover{border-color:var(--blue);color:var(--blue);background:var(--pred-f)}
+.stag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:2px}
+.stag.manual{background:var(--appr-f);color:var(--appr-t)}
+.stag.prodpad{background:#EAE6FF;color:#1A0E5E}
+.stag.planview{background:#FFF2DC;color:#3D2200}
+.spill{font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;text-transform:uppercase;letter-spacing:.04em;flex-shrink:0}
+.spill.planned{background:var(--pred-f);color:var(--pred-t)}
+.spill.active{background:var(--care-f);color:var(--care-t)}
+.spill.review{background:var(--vend-f);color:var(--vend-t)}
+.spill.complete{background:var(--neut-f);color:var(--neut-t)}
+.idel{background:none;border:none;color:var(--text-3);cursor:pointer;font-size:14px;padding:0 1px;line-height:1}
+.idel:hover{color:#8B1A0A}
+
+/* ── ADD FORM ── */
+.add-btn{width:100%;padding:7px 10px;font-size:11px;font-weight:600;border:1.5px dashed rgba(0,141,209,.3);border-radius:6px;background:transparent;color:var(--text-3);cursor:pointer;font-family:var(--font);transition:all .18s;text-align:left;letter-spacing:.01em}
+.add-btn:hover{border-color:var(--blue);color:var(--blue);background:rgba(0,141,209,.05);transform:translateY(-1px)}
+.aform{display:none;margin-top:8px;background:var(--surface);border-radius:7px;padding:12px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,30,60,.06)}
+.aform.open{display:block}
+.aform-title{font-size:11px;font-weight:700;color:var(--navy);margin-bottom:8px;letter-spacing:.01em}
+.fr{margin-bottom:6px}
+.fr label{display:block;font-size:9px;color:var(--text-3);margin-bottom:2px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.fr input,.fr textarea,.fr select{width:100%;padding:6px 8px;font-size:11px;font-family:var(--font);border:1px solid var(--border-m);border-radius:3px;background:var(--surface);color:var(--text)}
+.fr input:focus,.fr textarea:focus,.fr select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px rgba(0,141,209,.15)}
+.fr textarea{min-height:48px;resize:vertical}
+.fr-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fr-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.fa{display:flex;gap:5px;margin-top:8px}
+.fa .btn{flex:1;text-align:center;border-radius:3px;border:1px solid var(--border-m);background:var(--surface);color:var(--text-2);font-size:11px;padding:6px}
+.fa .btn:hover{background:var(--surface2)}
+.fa .btn.save{background:var(--blue);color:#fff;border-color:var(--swoosh);font-weight:700}
+.fa .btn.save:hover{background:var(--swoosh)}
+
+/* ── LEGEND ── */
+.legend{padding:7px 16px;background:var(--navy);border-top:1px solid rgba(255,255,255,.08);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.leg-item{display:flex;align-items:center;gap:4px;font-size:9px;color:rgba(255,255,255,.55);font-weight:500}
+.leg-sw{width:10px;height:10px;border-radius:2px;border:1px solid;flex-shrink:0}
+.leg-sep{width:1px;height:12px;background:rgba(255,255,255,.12);margin:0 2px}
+
+/* ── PANEL WELCOME ── */
+.welcome{padding:24px 14px;text-align:center}
+.w-icon{width:38px;height:38px;border-radius:4px;background:var(--navy);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--blue)}
+.welcome h3{font-size:13px;font-weight:700;margin-bottom:6px}
+.welcome p{font-size:11px;color:var(--text-2);line-height:1.6}
+
+/* ── MODALS ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,20,45,.6);z-index:200;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:6px;max-width:580px;width:100%;border:1px solid var(--border-m);max-height:90vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,57,99,.25);display:flex;flex-direction:column}
+.modal.wide{max-width:820px}
+.modal.full{max-width:1100px;height:90vh}
+.mhdr{background:var(--navy);padding:16px 20px 12px;border-radius:6px 6px 0 0;flex-shrink:0}
+.mhdr h3{font-size:14px;font-weight:700;color:#fff;margin-bottom:2px}
+.mhdr p{font-size:11px;color:rgba(255,255,255,.5);line-height:1.45}
+.mbody{padding:16px 20px 18px;overflow-y:auto;flex:1}
+.mtabs{display:flex;border-radius:3px;overflow:hidden;border:1px solid var(--border-m);margin-bottom:12px}
+.mtab{flex:1;padding:6px 9px;font-size:11px;font-weight:600;border:none;background:var(--surface2);color:var(--text-2);cursor:pointer;font-family:var(--font);transition:all .15s}
+.mtab.on{background:var(--navy);color:#fff;font-weight:700}
+.mpanel{display:none}
+.mpanel.on{display:block}
+.codeblk{background:var(--navy);border:1px solid rgba(0,162,226,.3);border-radius:3px;padding:9px;font-family:var(--mono);font-size:10px;color:var(--mist);word-break:break-all;max-height:90px;overflow-y:auto;margin-bottom:10px}
+.prev{background:var(--surface2);border-radius:3px;padding:9px;font-size:11px;color:var(--text-2);margin-bottom:9px;max-height:200px;overflow-y:auto;border:1px solid var(--border)}
+.prev-item{padding:4px 0;border-bottom:1px solid var(--border);line-height:1.5}
+.prev-item:last-child{border-bottom:none}
+.step-pick{width:100%;padding:5px 8px;font-size:11px;font-family:var(--font);border:1px solid var(--border-m);border-radius:3px;background:var(--surface);color:var(--text);margin-top:2px}
+.mlog{font-size:11px;color:var(--shade);margin-top:7px;font-style:italic;min-height:14px;font-weight:600}
+.mlog.err{color:#8B1A0A}
+.mact{display:flex;gap:7px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.mb{padding:5px 13px;font-size:11px;font-weight:600;border-radius:3px;font-family:var(--font);cursor:pointer;border:1px solid var(--border-m);background:var(--surface);color:var(--text-2)}
+.mb:hover{background:var(--surface2)}
+.mb.blue{background:var(--blue);color:#fff;border-color:var(--swoosh);font-weight:700}
+.mb.blue:hover{background:var(--swoosh)}
+.mb.green{background:var(--green);color:#fff;border-color:var(--shade);font-weight:700}
+.mb.green:hover{background:var(--shade)}
+.mb.amber{background:#B45309;color:#FEF3C7;border-color:#92400E;font-weight:700}
+.mb.amber:hover{background:#D97706}
+.mb.red{background:#DC2626;color:#fff;border-color:#991B1B;font-weight:700}
+.mb.red:hover{background:#B91C1C}
+
+/* ── MERMAID VIEW ── */
+.mm-shell{display:grid;grid-template-columns:320px 1fr;gap:0;height:calc(90vh - 140px);min-height:480px;overflow:hidden}
+.mm-sidebar{background:var(--navy);padding:16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;border-right:1px solid rgba(255,255,255,.08)}
+.mm-sidebar-lbl{font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.38)}
+.mm-preset-btn{display:block;width:100%;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:5px;padding:8px 11px;color:rgba(255,255,255,.8);font-size:11px;font-weight:600;font-family:var(--font);cursor:pointer;transition:all .15s;line-height:1.3}
+.mm-preset-btn:hover{background:rgba(0,141,209,.3);border-color:var(--blue);color:#fff}
+.mm-preset-btn.active{background:var(--blue);border-color:var(--swoosh);color:#fff}
+.mm-preset-sub{font-size:9px;color:rgba(255,255,255,.4);font-weight:400;margin-top:2px}
+.mm-preset-btn.active .mm-preset-sub{color:rgba(255,255,255,.65)}
+.mm-divider{height:1px;background:rgba(255,255,255,.08);margin:4px 0}
+#mermaid-code{width:100%;flex:1;font-family:var(--mono);font-size:10.5px;line-height:1.6;background:rgba(0,20,40,.6);color:#93C5FD;border:1px solid rgba(0,162,226,.2);border-radius:5px;padding:11px;resize:none;tab-size:2;outline:none;transition:border-color .15s}
+#mermaid-code:focus{border-color:rgba(0,141,209,.6);box-shadow:0 0 0 2px rgba(0,141,209,.12)}
+.mm-main{display:flex;flex-direction:column;background:#F8FAFC;overflow:hidden}
+.mm-toolbar{background:var(--surface);border-bottom:1px solid var(--border);padding:8px 14px;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.mm-toolbar-title{font-size:11px;font-weight:700;color:var(--navy);flex:1;letter-spacing:.01em}
+.mm-theme-sel{font-size:10px;font-family:var(--font);border:1px solid var(--border);border-radius:4px;padding:4px 8px;background:var(--surface);color:var(--text);cursor:pointer}
+.mm-btn{padding:5px 13px;font-size:10.5px;font-weight:600;border-radius:4px;border:1px solid var(--border);background:var(--surface);color:var(--t2);cursor:pointer;font-family:var(--font);transition:all .15s;white-space:nowrap}
+.mm-btn:hover{border-color:var(--blue);color:var(--navy);background:var(--pred-f)}
+.mm-btn.primary{background:linear-gradient(135deg,var(--blue),var(--swoosh));color:#fff;border-color:transparent;font-weight:700;box-shadow:0 2px 6px rgba(0,141,209,.3)}
+.mm-btn.primary:hover{box-shadow:0 3px 10px rgba(0,141,209,.4);transform:translateY(-1px)}
+.mm-preview-wrap{flex:1;overflow:auto;padding:24px;display:flex;align-items:flex-start;justify-content:center;background:linear-gradient(135deg,#F5F9FC 0%,#EDF3F8 100%)}
+.mm-canvas{background:#fff;border-radius:10px;box-shadow:0 4px 24px rgba(0,57,99,.12),0 1px 4px rgba(0,57,99,.06);padding:28px 32px;max-width:100%;min-width:320px;overflow-x:auto}
+.mm-canvas svg{display:block;max-width:100%;height:auto;font-family:'Nunito',sans-serif!important}
+.mm-status{padding:7px 14px;background:var(--surface);border-top:1px solid var(--border);font-size:10px;color:var(--t3);display:flex;align-items:center;gap:6px;flex-shrink:0;min-height:30px}
+.mm-status.ok{color:var(--shade)}
+.mm-status.err{color:#DC2626}
+.mm-export-bar{padding:8px 14px;background:var(--s2);border-top:1px solid var(--border);display:flex;align-items:center;gap:6px;flex-shrink:0;flex-wrap:wrap}
+.mm-export-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);margin-right:4px}
+.mm-exp-btn{padding:5px 12px;font-size:10px;font-weight:700;border-radius:4px;border:1px solid var(--border);background:var(--surface);color:var(--t2);cursor:pointer;font-family:var(--font);transition:all .15s;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.mm-exp-btn:hover{border-color:var(--navy);color:var(--navy);background:#fff;transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,57,99,.1)}
+.mm-exp-btn.svg{border-color:#5B21B6;color:#5B21B6}.mm-exp-btn.svg:hover{background:#EDE9FE}
+.mm-exp-btn.png{border-color:#065F46;color:#065F46}.mm-exp-btn.png:hover{background:#D1FAE5}
+.mm-exp-btn.pdf{border-color:#DC2626;color:#DC2626}.mm-exp-btn.pdf:hover{background:#FEE2E2}
+.mm-exp-btn.ppt{border-color:#B45309;color:#B45309}.mm-exp-btn.ppt:hover{background:#FEF3C7}
+.mm-exp-btn.copy{border-color:var(--blue);color:var(--blue)}.mm-exp-btn.copy:hover{background:var(--pred-f)}
+@media(max-width:768px){.mm-shell{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
+
+/* ── PPT PREVIEW ── */
+.ppt-slide-prev{background:#fff;border:1px solid var(--border-m);border-radius:4px;aspect-ratio:16/9;position:relative;overflow:hidden;margin-bottom:8px;box-shadow:0 2px 8px rgba(0,57,99,.12)}
+.ppt-slide-prev .slide-bg{position:absolute;inset:0;background:linear-gradient(135deg,#003963 0%,#005A8A 100%)}
+.ppt-slide-prev .slide-content{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+
+/* ── PORTFOLIO VIEW ── */
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:10px}
+.pf-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:12px;border-top:3px solid var(--blue)}
+.pf-card.c2v{border-top-color:#1E40AF}
+.pf-card.admin{border-top-color:#065F46}
+.pf-card.mbr{border-top-color:#B45309}
+.pf-card.prv{border-top-color:#5B21B6}
+.pf-card.aso{border-top-color:#9D174D}
+.pf-title{font-size:12px;font-weight:700;margin-bottom:3px}
+.pf-step{font-size:10px;color:var(--text-3);margin-bottom:6px}
+.pf-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .main{flex-direction:column;height:auto}
+  .canvas-wrap{height:60vh;min-height:300px}
+  .panel{width:100%;border-left:none;border-top:1px solid var(--border-m);height:40vh}
+  .panel.closed{height:0;width:100%}
+  .lane-hdrs,.phase-row{grid-template-columns:100px 1fr 1fr 1fr}
+  .phase-lbl{padding-left:105px}
+  .phase-div{margin-left:calc(100px + 5px + 50%)}
+}
+@media(max-width:480px){
+  .lane-hdrs,.phase-row{grid-template-columns:80px 1fr 1fr}
+  .phase-lbl{padding-left:85px}
+}
+
+/* == MOBILE RESPONSIVE == */
+@media(max-width:768px){
+  .main{flex-direction:column;height:auto;overflow:visible}
+  .canvas-wrap{height:55vh;min-height:260px;overflow:auto;-webkit-overflow-scrolling:touch}
+  .panel{width:100%;border-left:none;border-top:1px solid var(--border-m);height:45vh;min-height:200px}
+  .panel.closed{height:0;width:100%}
+  .lane-hdrs,.phase-row{grid-template-columns:100px 1fr 1fr 1fr}
+  .phase-lbl{padding-left:105px}
+  .phase-div{margin-left:calc(100px + 5px + 50%)}
+  .fbar{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+  .modal,.modal.wide,.modal.full{max-width:100%;margin:0;border-radius:0;max-height:100vh}
+  .overlay{padding:0}
+}
+@media(max-width:480px){
+  .main{flex-direction:column;height:auto;overflow:visible}
+  .canvas-wrap{height:50vh;min-height:220px;padding:8px;overflow:auto;-webkit-overflow-scrolling:touch}
+  .panel{width:100%;height:50vh;min-height:200px}
+  .panel.closed{height:0}
+  .lane-hdrs,.phase-row{grid-template-columns:64px 1fr 1fr 1fr;gap:3px}
+  .phase-lbl{padding-left:67px;font-size:7px}
+  .node{min-height:44px;padding:7px 8px}
+  .node-title{font-size:10px}
+  .node-sub{font-size:8px}
+  .hdr{padding:0 8px;flex-wrap:wrap;gap:6px;padding-bottom:6px}
+  .hdr-r{gap:2px;flex-wrap:wrap;padding:4px 0}
+  .btn{padding:5px 7px;font-size:10px}
+  .fbar{overflow-x:auto;flex-wrap:nowrap;padding:5px 8px;-webkit-overflow-scrolling:touch}
+  .fbar-label{display:none}
+  .fsep{display:none}
+  .chip{font-size:9px;padding:3px 7px;white-space:nowrap}
+  .sbar{padding:4px 8px;font-size:9px;gap:8px}
+  .pnl-body{padding:10px 12px}
+  .fr input,.fr textarea,.fr select{font-size:16px}
+  .fr-row,.fr-3{grid-template-columns:1fr}
+  .lane-hd{font-size:8px;padding:4px 5px}
+  .legend{display:none}
+  .modal,.modal.wide,.modal.full{max-width:100%;border-radius:0;max-height:100vh}
+  .overlay{padding:0}
+  .mm-shell{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+}
+@media(hover:none) and (pointer:coarse){
+  .node{min-height:44px}
+  .btn,.chip,.mb{min-height:36px}
+}
+</style>
+</head>
+<body>
+<noscript>
+<div style="position:fixed;inset:0;background:rgba(0,57,99,0.97);z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px">
+  <div style="background:#fff;border-radius:12px;padding:28px 24px;max-width:340px;text-align:center;font-family:sans-serif">
+    <div style="width:48px;height:48px;background:#003963;border-radius:8px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff">H</div>
+    <h2 style="color:#003963;font-size:18px;margin:0 0 12px">Open in Safari to use this tool</h2>
+    <p style="color:#444;font-size:14px;line-height:1.6;margin:0 0 20px">The Files app preview does not run JavaScript. You need to open this file in Safari.</p>
+    <div style="background:#EDF3F8;border-radius:8px;padding:14px;text-align:left;font-size:13px;color:#003963;line-height:1.8">
+      <b>Steps:</b><br>
+      1. Tap the <b>Share</b> button (box with arrow)<br>
+      2. Scroll down and tap <b>Share...</b> or look for <b>Safari</b> in the share sheet<br>
+      3. If no Safari option: copy the file to iCloud Drive, then open Safari and navigate to the file
+    </div>
+    <p style="color:#888;font-size:12px;margin:16px 0 0">UM Transformation PM Journey v5.1</p>
+  </div>
+</div>
+</noscript>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-l">
+    <div class="hm-mark">H</div>
+    <div class="hdr-div"></div>
+    <div>
+      <div class="hdr-title">UM Transformation Product Management Journey</div>
+      <div class="hdr-sub">Utilization Management · Highmark Health · v5.1</div>
+    </div>
+  </div>
+  <div class="hdr-r">
+    <div class="btn-grp">
+      <button class="btn" onclick="App.openImport('prodpad')">&#8679; ProdPad</button>
+      <button class="btn" onclick="App.openImport('planview')">&#8679; Planview</button>
+    </div>
+    <button class="btn" onclick="App.openPortfolio()">Portfolio view</button>
+    <button class="btn" onclick="App.openItabRoster()" style="background:rgba(99,102,241,.2);border-color:#818CF8;color:#EEF2FF" title="View and edit the ITAB cycle roster and milestone dates">📅 ITAB roster</button>
+    <a class="btn" href="connectivity_guide.html" style="text-decoration:none;background:rgba(12,177,97,.15);border-color:#6EE7B7;color:#A7F3D0" title="EMR and vendor connectivity guide">🔗 Connectivity</a>
+    <button class="btn amber" onclick="App.openMermaid()">Diagram</button>
+    <button class="btn" onclick="App.showExport()">Export JSON</button>
+    <button class="btn" onclick="App.exportPPT()">Export PPT</button>
+    <button class="btn blue" id="share-btn" onclick="App.copyLink()">Copy share link</button>
+  </div>
+</div>
+
+<!-- FILTER / SORT BAR -->
+<div class="fbar">
+  <span class="fbar-label">Filter</span>
+  <button class="chip" onclick="App.setFilter('provider',this)">Provider</button>
+  <button class="chip" onclick="App.setFilter('predictal',this)">Predictal</button>
+  <button class="chip" onclick="App.setFilter('cms',this)">CMS 0057-F</button>
+  <button class="chip" onclick="App.setFilter('vendor',this)">Vendor</button>
+  <button class="chip" onclick="App.setFilter('nurse',this)">Nurse</button>
+  <button class="chip" onclick="App.setFilter('md',this)">MD</button>
+  <div class="fsep"></div>
+  <button class="chip" onclick="App.setFilter('has-init',this)">Has initiatives</button>
+  <button class="chip" onclick="App.setFilter('prodpad',this)">ProdPad</button>
+  <button class="chip" onclick="App.setFilter('planview',this)">Planview</button>
+  <div class="fsep"></div>
+  <span class="fbar-label">Lever</span>
+  <button class="chip" onclick="App.setFilter('lev-c2v',this)" style="background:rgba(30,64,175,.3);border-color:#93C5FD;color:#BFDBFE">C2V — Customer Value</button>
+  <button class="chip" onclick="App.setFilter('lev-admin',this)" style="background:rgba(6,95,70,.3);border-color:#6EE7B7;color:#A7F3D0">Admin savings</button>
+  <button class="chip" onclick="App.setFilter('lev-mbr',this)" style="background:rgba(180,83,9,.3);border-color:#FCD34D;color:#FDE68A">Member exp.</button>
+  <button class="chip" onclick="App.setFilter('lev-prv',this)" style="background:rgba(91,33,182,.3);border-color:#C4B5FD;color:#DDD6FE">Provider exp.</button>
+  <button class="chip" onclick="App.setFilter('lev-aso',this)" style="background:rgba(157,23,77,.3);border-color:#F9A8D4;color:#FBCFE8">ASO buyup</button>
+  <div class="fsep"></div>
+  <span class="fbar-label">Sort</span>
+  <select class="sort-sel" onchange="App.setSort(this.value)">
+    <option value="default">Journey order</option>
+    <option value="priority">Priority</option>
+    <option value="value-high">Value $ (high→low)</option>
+    <option value="value-low">Value $ (low→high)</option>
+    <option value="status">Status</option>
+    <option value="lever">Financial lever</option>
+    <option value="horizon">Horizon</option>
+    <option value="health">Health</option>
+    <option value="itab">ITAB target date</option>
+  </select>
+  <div class="fsep"></div>
+  <span class="fbar-label">Horizon</span>
+  <button class="chip" onclick="App.setFilter('hor-now',this)" style="background:rgba(22,163,74,.25);border-color:#86EFAC;color:#DCFCE7">Now</button>
+  <button class="chip" onclick="App.setFilter('hor-next',this)" style="background:rgba(202,138,4,.25);border-color:#FDE047;color:#FEF9C3">Next</button>
+  <button class="chip" onclick="App.setFilter('hor-later',this)" style="background:rgba(100,116,139,.2);border-color:#CBD5E1;color:#E2E8F0">Later</button>
+  <div class="fsep"></div>
+  <span class="fbar-label">Health</span>
+  <button class="chip" onclick="App.setFilter('hlt-ok',this)" style="background:rgba(22,163,74,.25);border-color:#86EFAC;color:#DCFCE7">● On track</button>
+  <button class="chip" onclick="App.setFilter('hlt-risk',this)" style="background:rgba(217,119,6,.25);border-color:#FDE047;color:#FEF9C3">● At risk</button>
+  <button class="chip" onclick="App.setFilter('hlt-blocked',this)" style="background:rgba(220,38,38,.25);border-color:#FCA5A5;color:#FEE2E2">● Blocked</button>
+  <div class="fsep"></div>
+  <span class="fbar-label">ITAB</span>
+  <button class="chip" onclick="App.setFilter('itab-active',this)" style="background:rgba(99,102,241,.3);border-color:#A5B4FC;color:#E0E7FF">In pipeline</button>
+  <button class="chip" onclick="App.setFilter('itab-bc',this)" style="background:rgba(180,83,9,.25);border-color:#FCD34D;color:#FEF3C7">Business case</button>
+  <button class="chip" onclick="App.setFilter('itab-prelim',this)" style="background:rgba(220,38,38,.2);border-color:#FCA5A5;color:#FEE2E2">Prelim review</button>
+  <button class="chip" onclick="App.setFilter('itab-exec',this)" style="background:rgba(91,33,182,.2);border-color:#C4B5FD;color:#EDE9FE">Exec approval</button>
+  <button class="chip" onclick="App.setFilter('itab-submitted',this)" style="background:rgba(22,163,74,.2);border-color:#86EFAC;color:#DCFCE7">Submitted</button>
+  <button class="chip" onclick="App.setFilter('itab-approved',this)" style="background:rgba(0,57,99,.4);border-color:#60A5FA;color:#DBEAFE">Approved</button>
+</div>
+
+<!-- SUMMARY BAR -->
+<div class="sbar" id="sbar"><span>Loading…</span></div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="canvas-wrap">
+    <div class="canvas">
+      <div class="lane-hdrs">
+        <div></div>
+        <div class="lane-hd p">Provider / Patient</div>
+        <div class="lane-hd r">Predictal UM Platform</div>
+        <div class="lane-hd v">Vendors / APIs / Clinical</div>
+      </div>
+      <div id="flow-rows"></div>
+    </div>
+  </div>
+  <div class="panel closed" id="panel">
+    <div id="panel-inner">
+      <div class="pnl-hdr" style="border-radius:0"><div><div class="pnl-title">UM Transformation Product Management Journey</div></div></div>
+      <div class="welcome">
+        <div class="w-icon">H</div>
+        <h3>Select a journey step</h3>
+        <p>Click any step to view UM context, vendor platform details, and attach or review product initiatives — with priority, value, and financial lever tagging.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="leg-item"><div class="leg-sw" style="background:#D8EAF6;border-color:#003963"></div>Provider</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#CCE8F7;border-color:#008DD1"></div>Predictal</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#CCF0FC;border-color:#00A2E2"></div>CMS 0057-F</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#FFF8CC;border-color:#B89600;border-style:dashed"></div>Delegated vendor</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#FADDD8;border-color:#C04A38"></div>Nurse review</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#FAE6D8;border-color:#B05528"></div>MD review</div>
+  <div class="leg-sep"></div>
+  <div class="leg-item"><div class="leg-sw" style="background:#CCF0FC;border-color:#00A2E2"></div>Epic Payer Platform</div>
+  <div class="leg-sep"></div>
+  <div class="leg-item"><div class="leg-sw" style="background:#DBEAFE;border-color:#1E40AF"></div>C2V — Customer Value</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#D1FAE5;border-color:#065F46"></div>Admin savings</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#FEF3C7;border-color:#B45309"></div>Member exp.</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#EDE9FE;border-color:#5B21B6"></div>Provider exp.</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#FCE7F3;border-color:#9D174D"></div>ASO buyup</div>
+  <div class="leg-sep"></div>
+  <div class="leg-item"><div class="leg-sw" style="background:#DCFCE7;border-color:#16A34A"></div>Now</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#FEF9C3;border-color:#CA8A04"></div>Next</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#F1F5F9;border-color:#64748B"></div>Later</div>
+  <div class="leg-sep"></div>
+  <div class="leg-item"><span style="width:8px;height:8px;border-radius:50%;background:#16A34A;display:inline-block;margin-right:3px;flex-shrink:0"></span>On track</div>
+  <div class="leg-item"><span style="width:8px;height:8px;border-radius:50%;background:#D97706;display:inline-block;margin-right:3px;flex-shrink:0"></span>At risk</div>
+  <div class="leg-item"><span style="width:8px;height:8px;border-radius:50%;background:#DC2626;display:inline-block;margin-right:3px;flex-shrink:0"></span>Blocked</div>
+  <div class="leg-sep"></div>
+  <div class="leg-item"><div class="leg-sw" style="background:#FEF3C7;border-color:#B45309"></div>Business case</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#FEE2E2;border-color:#DC2626"></div>Prelim review</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#EDE9FE;border-color:#5B21B6"></div>Exec approval</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#DCFCE7;border-color:#16A34A"></div>ITAB submitted</div>
+  <div class="leg-item"><div class="leg-sw" style="background:#003963;border-color:#008DD1"></div><span style="color:#fff;font-size:8px;background:#003963;padding:0 3px;border-radius:2px">Approved</span></div>
+</div>
+
+<!-- ITAB ROSTER MODAL -->
+<div class="overlay" id="modal-itab">
+  <div class="modal wide">
+    <div class="mhdr">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>
+          <h3>📅 ITAB Roster &amp; Milestone Calendar</h3>
+          <p>Investment Technology Advisory Board — monthly funding cycles. Set target cycle and milestone dates here; they drive ITAB filter chips and the readiness view across the journey map. <strong>Changes save automatically to this browser.</strong></p>
+        </div>
+        <button class="mb" onclick="App.closeModal('modal-itab')">Close</button>
+      </div>
+    </div>
+    <div class="mbody">
+      <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+        <button class="mb blue" onclick="App.addItabCycle()">+ Add ITAB cycle</button>
+        <button class="mb" onclick="App.resetItabToDefaults()">Reset to defaults</button>
+        <div style="flex:1;min-width:160px">
+          <div style="font-size:10px;color:var(--text-3);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Milestone legend</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--text-3)">
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#64748B;margin-right:3px"></span>Business case due</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#B45309;margin-right:3px"></span>Prelim review</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#5B21B6;margin-right:3px"></span>Exec sponsor approval</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#16A34A;margin-right:3px"></span>ITAB submission deadline</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#003963;margin-right:3px"></span>ITAB meeting date</span>
+          </div>
+        </div>
+      </div>
+      <div id="itab-cycles-container"></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+        <div style="font-size:11px;font-weight:700;color:var(--navy);margin-bottom:6px">Initiatives in ITAB pipeline</div>
+        <div id="itab-pipeline-list" style="font-size:11px;color:var(--text-2)"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPORT MODAL -->
+<div class="overlay" id="modal-export">
+  <div class="modal">
+    <div class="mhdr"><h3>Export initiative data</h3><p>Copy JSON to save or restore all initiatives including value, priority, lever, horizon, and health data.</p></div>
+    <div class="mbody">
+      <div class="codeblk" id="export-code"></div>
+      <div class="mact">
+        <button class="mb" onclick="App.closeModal('modal-export')">Close</button>
+        <button class="mb blue" onclick="App.copyJson()">Copy JSON</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODPAD MODAL -->
+<div class="overlay" id="modal-prodpad">
+  <div class="modal">
+    <div class="mhdr"><h3>Import from ProdPad</h3><p>Paste ProdPad JSON or CSV export. Items auto-map via tags.</p></div>
+    <div class="mbody">
+      <div class="mtabs">
+        <button class="mtab on" onclick="App.switchTab(event,'prodpad','json')">JSON export</button>
+        <button class="mtab" onclick="App.switchTab(event,'prodpad','csv')">CSV export</button>
+        <button class="mtab" onclick="App.switchTab(event,'prodpad','help')">Tag guide</button>
+      </div>
+      <div id="prodpad-tab-json" class="mpanel on">
+        <div class="fr"><label>Paste ProdPad JSON</label>
+          <textarea id="pp-json" rows="5" placeholder='[{"name":"Availity PAL lookup","status":"planned","tags":["availity","intake"],"priority":"P1","horizon":"now","health":"ok","itabStage":"business-case","itabTarget":"Apr 2026","valueLow":50000,"valueHigh":200000,"lever":"admin","description":"...","owner":"PM name"}]'></textarea>
+        </div>
+      </div>
+      <div id="prodpad-tab-csv" class="mpanel">
+        <div class="fr"><label>Paste ProdPad CSV</label>
+          <textarea id="pp-csv" rows="5" placeholder="Name,Status,Tags,Priority,ValueLow,ValueHigh,Lever,Description,Owner&#10;Availity PAL lookup,planned,availity|intake,P1,50000,200000,admin,Reduce manual review,PM name"></textarea>
+        </div>
+      </div>
+      <div id="prodpad-tab-help" class="mpanel">
+        <div style="font-size:11px;color:var(--text-2);line-height:1.9;background:var(--surface2);border-radius:3px;padding:10px;border:1px solid var(--border)">
+          <strong style="display:block;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);margin-bottom:5px">Journey step tags</strong>
+          <span style="font-family:var(--mono);font-size:10px">intake · phone · fax · email · portal · epic · channel · deflection<br>axway · smilecdr · mcgpath · gmm<br>availity · crd · dtr · pas · cms · fhir<br>case-creation · completeness · rfai<br>aah · mcg · delegate · vendor<br>nurse · rn · clinical-review · p2p<br>md · physician · escalation<br>criteria · policy · appeals<br>auth · approval · decision<br>scheduling · care-delivery<br>claim · adjudication · eob · audit · close</span><br>
+          <strong style="display:block;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);margin:8px 0 4px">Financial lever values for CSV/JSON</strong>
+          <span style="font-family:var(--mono);font-size:10px">c2v · admin · mbr · prv · aso</span><br>
+          <span style="color:var(--text-3);font-size:11px">c2v = creating customer value (medical cost savings for members, clients, providers)</span>
+          <strong style="display:block;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);margin:8px 0 4px">Priority values</strong>
+          <span style="font-family:var(--mono);font-size:10px">P1 · P2 · P3 · P4</span>
+          <strong style="display:block;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);margin:8px 0 4px">Horizon values</strong>
+          <span style="font-family:var(--mono);font-size:10px">now · next · later · done</span><br>
+          <span style="color:var(--text-3);font-size:11px">Also accepts: "this quarter", "next quarter", "Q1–Q4", "H2", "backlog"</span>
+          <strong style="display:block;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);margin:8px 0 4px">Health values</strong>
+          <span style="font-family:var(--mono);font-size:10px">ok · risk · blocked</span><br>
+          <span style="color:var(--text-3);font-size:11px">Also accepts: "on track", "at risk", "green", "amber", "red", "RAG status"</span>
+        </div>
+      </div>
+      <div id="pp-prev-wrap" style="display:none">
+        <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);margin:10px 0 4px">Preview</div>
+        <div class="prev" id="pp-prev"></div>
+        <div class="fr"><label>Fallback step for untagged items</label><select class="step-pick" id="pp-fb"></select></div>
+      </div>
+      <div class="mlog" id="pp-log"></div>
+      <div class="mact">
+        <button class="mb" onclick="App.closeModal('modal-prodpad')">Cancel</button>
+        <button class="mb blue" onclick="App.parsePP()">Preview</button>
+        <button class="mb green" id="pp-commit" style="display:none" onclick="App.commitPP()">Import all</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANVIEW MODAL -->
+<div class="overlay" id="modal-planview">
+  <div class="modal">
+    <div class="mhdr"><h3>Import from Planview</h3><p>Paste Planview extract as CSV or JSON. Columns auto-detected.</p></div>
+    <div class="mbody">
+      <div class="mtabs">
+        <button class="mtab on" onclick="App.switchTab(event,'planview','csv')">CSV extract</button>
+        <button class="mtab" onclick="App.switchTab(event,'planview','json')">JSON extract</button>
+      </div>
+      <div id="planview-tab-csv" class="mpanel on">
+        <div class="fr"><label>Paste Planview CSV</label>
+          <textarea id="pv-csv" rows="5" placeholder="Project Name,Status,Owner,Phase,Priority,ValueLow,ValueHigh,Lever,Description,Tags&#10;PA Completeness Enhancement,Active,John D.,completeness,P2,100000,500000,admin,Automate checks,completeness|predictal"></textarea>
+        </div>
+      </div>
+      <div id="planview-tab-json" class="mpanel">
+        <div class="fr"><label>Paste Planview JSON</label>
+          <textarea id="pv-json" rows="5" placeholder='[{"Project Name":"PA Enhancement","Status":"Active","Owner":"John D.","Phase":"completeness","Priority":"P2","ValueLow":100000,"ValueHigh":500000,"Lever":"admin","Tags":"completeness|predictal"}]'></textarea>
+        </div>
+      </div>
+      <div id="pv-prev-wrap" style="display:none">
+        <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);margin:10px 0 4px">Preview</div>
+        <div class="prev" id="pv-prev"></div>
+        <div class="fr"><label>Fallback step for untagged items</label><select class="step-pick" id="pv-fb"></select></div>
+      </div>
+      <div class="mlog" id="pv-log"></div>
+      <div class="mact">
+        <button class="mb" onclick="App.closeModal('modal-planview')">Cancel</button>
+        <button class="mb blue" onclick="App.parsePV()">Preview</button>
+        <button class="mb green" id="pv-commit" style="display:none" onclick="App.commitPV()">Import all</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MERMAID DIAGRAM MODAL -->
+<div class="overlay" id="modal-mermaid" style="padding:12px">
+  <div class="modal full" style="border-radius:10px;overflow:hidden;padding:0">
+
+    <!-- MODAL HEADER -->
+    <div class="mhdr" style="border-radius:0;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+      <div>
+        <h3 style="font-size:15px;font-weight:700">Diagram generator</h3>
+        <p style="margin-top:2px">Select a preset or write Mermaid source · Preview live · Export to SVG, PNG, PDF, or PPT</p>
+      </div>
+      <button class="pnl-close" onclick="App.closeModal('modal-mermaid')" style="font-size:22px;color:rgba(255,255,255,.5)">×</button>
+    </div>
+
+    <!-- TWO-PANEL SHELL -->
+    <div class="mm-shell">
+
+      <!-- LEFT: SIDEBAR — presets + code editor -->
+      <div class="mm-sidebar">
+        <div class="mm-sidebar-lbl">Preset diagrams</div>
+
+        <button class="mm-preset-btn active" id="mm-pre-pa-flow" onclick="App.loadMermaidPreset('pa-flow',this)">
+          PA end-to-end flow
+          <div class="mm-preset-sub">Intake → AAH → Clinical review → Auth</div>
+        </button>
+        <button class="mm-preset-btn" id="mm-pre-autoauth" onclick="App.loadMermaidPreset('autoauth',this)">
+          Auth Automation Hub (AAH)
+          <div class="mm-preset-sub">MCG Path · GMM · decisioning logic</div>
+        </button>
+        <button class="mm-preset-btn" id="mm-pre-cms-api" onclick="App.loadMermaidPreset('cms-api',this)">
+          CMS 0057-F API sequence
+          <div class="mm-preset-sub">Axway · Smile CDR · CRD · DTR · PAS</div>
+        </button>
+        <button class="mm-preset-btn" id="mm-pre-clinical-routing" onclick="App.loadMermaidPreset('clinical-routing',this)">
+          Clinical routing tiers
+          <div class="mm-preset-sub">RN backline · MD backline · escalation</div>
+        </button>
+        <button class="mm-preset-btn" id="mm-pre-initiatives" onclick="App.loadMermaidPreset('initiatives',this)">
+          Initiative portfolio map
+          <div class="mm-preset-sub">Auto-generated from loaded initiatives</div>
+        </button>
+
+        <div class="mm-divider"></div>
+        <div class="mm-sidebar-lbl">Mermaid source</div>
+        <textarea id="mermaid-code" style="flex:1;min-height:180px" placeholder="flowchart TD&#10;  A[Start] --> B[End]" oninput="App.autoRenderMermaid()"></textarea>
+      </div>
+
+      <!-- RIGHT: MAIN — toolbar, preview, status, export bar -->
+      <div class="mm-main">
+
+        <!-- TOOLBAR -->
+        <div class="mm-toolbar">
+          <span class="mm-toolbar-title" id="mm-diagram-title">PA End-to-End Flow</span>
+          <select class="mm-theme-sel" id="mm-theme-sel" onchange="App.renderMermaid()" title="Diagram theme">
+            <option value="highmark">Highmark</option>
+            <option value="neutral">Neutral</option>
+            <option value="dark">Dark</option>
+          </select>
+          <button class="mm-btn primary" onclick="App.renderMermaid()">↻ Render</button>
+          <button class="mm-btn" onclick="App.copyMermaidCode()">Copy source</button>
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="mm-preview-wrap">
+          <div class="mm-canvas" id="mermaid-preview">
+            <p style="font-size:11px;color:var(--t3);padding:40px 0;text-align:center;margin:0">Select a preset or write Mermaid source, then click Render.</p>
+          </div>
+        </div>
+
+        <!-- STATUS -->
+        <div class="mm-status" id="mermaid-log">Ready</div>
+
+        <!-- EXPORT BAR -->
+        <div class="mm-export-bar">
+          <span class="mm-export-lbl">Export</span>
+          <button class="mm-exp-btn svg" onclick="App.exportMermaid('svg')" title="Scalable vector — best for Word and web">
+            <svg width="12" height="12" viewBox="0 0 12 12"><rect width="12" height="12" rx="2" fill="#5B21B6"/><text x="6" y="9.5" font-size="6" fill="#fff" text-anchor="middle" font-weight="700">SVG</text></svg>
+            SVG
+          </button>
+          <button class="mm-exp-btn png" onclick="App.exportMermaid('png')" title="Raster image — universal, best for PowerPoint">
+            <svg width="12" height="12" viewBox="0 0 12 12"><rect width="12" height="12" rx="2" fill="#065F46"/><text x="6" y="9.5" font-size="6" fill="#fff" text-anchor="middle" font-weight="700">PNG</text></svg>
+            PNG @2×
+          </button>
+          <button class="mm-exp-btn pdf" onclick="App.exportMermaid('pdf')" title="Branded PDF — ready for print or email attachment">
+            <svg width="12" height="12" viewBox="0 0 12 12"><rect width="12" height="12" rx="2" fill="#DC2626"/><text x="6" y="9.5" font-size="6" fill="#fff" text-anchor="middle" font-weight="700">PDF</text></svg>
+            PDF
+          </button>
+          <button class="mm-exp-btn ppt" onclick="App.exportMermaid('ppt')" title="Add to PPT deck — inserts as a branded diagram slide">
+            <svg width="12" height="12" viewBox="0 0 12 12"><rect width="12" height="12" rx="2" fill="#B45309"/><text x="6" y="9.5" font-size="5" fill="#fff" text-anchor="middle" font-weight="700">PPT</text></svg>
+            PPT slide
+          </button>
+          <div style="flex:1"></div>
+          <button class="mm-exp-btn copy" onclick="App.copyMermaidCode()" title="Copy Mermaid source to clipboard">⎘ Copy source</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO VIEW MODAL -->
+<div class="overlay" id="modal-portfolio">
+  <div class="modal full">
+    <div class="mhdr">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <div><h3>Portfolio view — all initiatives</h3><p>Sorted and filtered across all journey steps.</p></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <select class="sort-sel" onchange="App.setPortfolioSort(this.value)" style="color:rgba(255,255,255,.8)">
+            <option value="default">Journey order</option>
+            <option value="priority">Priority</option>
+            <option value="value-high">Value $ high</option>
+            <option value="value-low">Value $ low</option>
+            <option value="lever">Financial lever</option>
+            <option value="status">Status</option>
+            <option value="itab">ITAB target date</option>
+          </select>
+          <button class="mb amber" onclick="App.exportPPT()">Export PPT</button>
+          <button class="mb" onclick="App.closeModal('modal-portfolio')">Close</button>
+        </div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div id="portfolio-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PPT PREVIEW MODAL -->
+<div class="overlay" id="modal-ppt">
+  <div class="modal wide">
+    <div class="mhdr"><h3>Export PowerPoint deck</h3><p>Highmark-branded slides ready for executive presentation. Download the .pptx file.</p></div>
+    <div class="mbody">
+      <div id="ppt-preview-slides"></div>
+      <div class="mlog" id="ppt-log"></div>
+      <div class="mact">
+        <button class="mb" onclick="App.closeModal('modal-ppt')">Close</button>
+        <button class="mb blue" id="ppt-download-btn" onclick="App.downloadPPTX()">Download .pptx</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+const MM_THEMES = {
+  highmark:{
+    theme:'base',
+    themeVariables:{
+      primaryColor:'#CCE8F7',
+      primaryBorderColor:'#008DD1',
+      primaryTextColor:'#002A4A',
+      secondaryColor:'#D1FAE5',
+      secondaryBorderColor:'#065F46',
+      secondaryTextColor:'#002A4A',
+      tertiaryColor:'#EDE9FE',
+      tertiaryBorderColor:'#5B21B6',
+      tertiaryTextColor:'#002A4A',
+      noteBkgColor:'#FEF9C3',
+      noteBorderColor:'#CA8A04',
+      noteTextColor:'#002A4A',
+      lineColor:'#5A8FA8',
+      background:'#FFFFFF',
+      mainBkg:'#CCE8F7',
+      nodeBorder:'#008DD1',
+      clusterBkg:'#EDF3F8',
+      clusterBorder:'#7A9BB5',
+      titleColor:'#002A4A',
+      edgeLabelBackground:'#EDF3F8',
+      actorBkg:'#003963',
+      actorBorder:'#008DD1',
+      actorTextColor:'#FFFFFF',
+      actorLineColor:'#7A9BB5',
+      signalColor:'#003963',
+      signalTextColor:'#002A4A',
+      labelBoxBkgColor:'#CCE8F7',
+      labelBoxBorderColor:'#008DD1',
+      labelTextColor:'#002A4A',
+      loopTextColor:'#002A4A',
+      activationBorderColor:'#008DD1',
+      activationBkgColor:'#EDF3F8',
+      sequenceNumberColor:'#ffffff',
+      fontFamily:"'Nunito', 'Segoe UI', sans-serif",
+      fontSize:'14px',
+    }
+  },
+  neutral:{
+    theme:'neutral',
+    themeVariables:{fontFamily:"'Nunito', 'Segoe UI', sans-serif",fontSize:'14px'}
+  },
+  dark:{
+    theme:'dark',
+    themeVariables:{fontFamily:"'Nunito', 'Segoe UI', sans-serif",fontSize:'14px',background:'#1E293B',primaryColor:'#0F3460',primaryTextColor:'#E2E8F0',lineColor:'#475569'}
+  },
+};
+
+mermaid.initialize({startOnLoad:false,...MM_THEMES.highmark});
+window.__mermaid = mermaid;
+window.MM_THEMES = MM_THEMES;
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   MODULE: VendorMarks — inline SVG brand marks
+═══════════════════════════════════════════════════════════════ */
+const VendorMarks = {
+  engen(h=15){const w=Math.round(54*h/15);return`<svg height="${h}" width="${w}" viewBox="0 0 54 15" xmlns="http://www.w3.org/2000/svg"><text y="12" font-family="'Nunito',Arial,sans-serif" font-size="12" font-weight="800" letter-spacing="-0.5" fill="#1C2B3A">en</text><text x="19" y="12" font-family="'Nunito',Arial,sans-serif" font-size="12" font-weight="800" letter-spacing="-0.5" fill="#00B09B">Gen</text></svg>`;},
+  availity(h=15){const w=Math.round(62*h/15);return`<svg height="${h}" width="${w}" viewBox="0 0 62 15" xmlns="http://www.w3.org/2000/svg"><polygon points="4,13 7,2 10,13" fill="none" stroke="#00A89D" stroke-width="2" stroke-linejoin="round"/><line x1="5.5" y1="9" x2="8.5" y2="9" stroke="#00A89D" stroke-width="1.5"/><text x="13" y="12" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#1A2F5E" letter-spacing="-0.2">availity</text></svg>`;},
+  fhir(h=15){const w=Math.round(52*h/15);return`<svg height="${h}" width="${w}" viewBox="0 0 52 15" xmlns="http://www.w3.org/2000/svg"><path d="M7,13 C3,10 2,7 4,4 C5,2 7,1 7,3 C7,1 9,0 10,2 C12,5 11,9 7,13Z" fill="#E8572A"/><path d="M7,11 C5,9 5,7 6,5 C6.5,4 7,4.5 7,6 C7,4 8,3.5 9,5 C10,7 9,9 7,11Z" fill="#F5A623"/><text x="14" y="12" font-family="Arial,sans-serif" font-size="11" font-weight="800" fill="#B91C1C" letter-spacing="0.5">FHIR</text></svg>`;},
+  mcg(h=15){const w=Math.round(40*h/15);return`<svg height="${h}" width="${w}" viewBox="0 0 40 15" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="3" height="11" rx="1" fill="#00857C"/><rect x="0" y="2" width="8" height="3" rx="1" fill="#00857C"/><rect x="0" y="10" width="8" height="3" rx="1" fill="#00857C"/><text x="11" y="12" font-family="Arial,sans-serif" font-size="12" font-weight="800" fill="#1E3A5F" letter-spacing="0.3">MCG</text></svg>`;},
+  citeautoauth(h=15){const w=Math.round(74*h/15);return'<svg height="'+h+'" width="'+w+'" viewBox="0 0 74 15" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="1" width="72" height="13" rx="2" fill="#E8F5E9" stroke="#00857C" stroke-width="1"/><text x="6" y="11" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="#00857C">Cite AutoAuth</text></svg>';},
+  carewebqi(h=15){const w=Math.round(68*h/15);return'<svg height="'+h+'" width="'+w+'" viewBox="0 0 68 15" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="1" width="66" height="13" rx="2" fill="#E3F2FD" stroke="#1565C0" stroke-width="1"/><text x="6" y="11" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="#1565C0">CareWebQI</text></svg>';},
+  citegt(h=15){const w=Math.round(44*h/15);return'<svg height="'+h+'" width="'+w+'" viewBox="0 0 44 15" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="1" width="42" height="13" rx="2" fill="#FFF8E1" stroke="#F9A825" stroke-width="1"/><text x="6" y="11" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="#B8860B">Cite GT</text></svg>';},
+  pega(h=15){const w=Math.round(40*h/15);return`<svg height="${h}" width="${w}" viewBox="0 0 40 15" xmlns="http://www.w3.org/2000/svg"><path d="M2,13 L2,2 L6,2 C9,2 10,4 10,6 C10,8 9,10 6,10 L4,10 L4,13Z" fill="#00ADEF"/><text x="13" y="12" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#003366" letter-spacing="0.2">Pega</text></svg>`;},
+  cms(h=15){const w=Math.round(36*h/15);return`<svg height="${h}" width="${w}" viewBox="0 0 36 15" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="15" rx="2" fill="#005EA2"/><text x="18" y="11" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">CMS</text></svg>`;},
+  epic(h=15){const w=Math.round(40*h/15);return`<svg height="${h}" width="${w}" viewBox="0 0 40 15" xmlns="http://www.w3.org/2000/svg"><text y="12" font-family="Arial,sans-serif" font-size="12" font-weight="900" fill="#C8102E" letter-spacing="-0.3">Epic</text></svg>`;},
+  prodpad(h=11){return`<svg height="${h}" width="${Math.round(10*h/11)}" viewBox="0 0 10 11" xmlns="http://www.w3.org/2000/svg"><rect width="10" height="10" x="0" y="1" rx="2" fill="#4842B6"/><rect width="5" height="6" x="1.5" y="3" rx="1" fill="#fff"/></svg>`;},
+  planview(h=11){return`<svg height="${h}" width="${Math.round(10*h/11)}" viewBox="0 0 10 11" xmlns="http://www.w3.org/2000/svg"><polygon points="5,1 9,10 1,10" fill="#F15A22"/></svg>`;},
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   MODULE: Data — steps, tag map, vendor assignments
+═══════════════════════════════════════════════════════════════ */
+const STEPS=[
+  {phase:'Intake & triage',rows:[
+    {id:'phone-intake',label:'Phone intake',sub:'Provider services call center',type:'prov',col:1,routing:null,
+     desc:'Provider calls the Highmark provider services line to submit a PA request verbally. Call center staff manually enter the request into Predictal. Applies to providers who cannot use digital channels, urgent or complex requests requiring real-time conversation, and high-touch relationships.',
+     context:'Phone is the highest unit-cost intake channel — each call consumes call center FTE time plus manual data entry into Predictal. Phone intake carries the highest RFAI rate of all channels because data quality depends on the call agent transcription. Channel deflection initiatives (moving providers to Availity or FHIR) generate the largest per-unit admin savings. Track phone volume by service type and provider NPI to identify deflection targets.',tags:['intake','phone','channel']},
+    {id:'fax-intake',label:'Fax intake',sub:'Clinical documentation fax, OCR processing',type:'prov',col:1,routing:null,
+     desc:'Provider submits PA request and supporting clinical documentation by fax. Received faxes are processed via OCR (optical character recognition) and/or manual data entry into Predictal. Supporting clinical documents are attached to the Predictal case.',
+     context:'Fax remains a significant intake channel at most Blues plans, particularly for services requiring large clinical documentation attachments. OCR accuracy directly affects completeness validation — poor OCR quality drives RFAI events. Fax volume reduction is a primary admin savings opportunity and is typically achieved through provider education combined with Availity portal adoption incentives.',tags:['intake','fax','channel','ocr']},
+    {id:'email-portal-intake',label:'Email / provider portal',sub:'Plan portal, secure messaging',type:'prov',col:1,routing:null,
+     desc:'Provider submits PA request via the Highmark provider portal (non-Availity), plan-specific secure messaging, or email intake workflows. These requests are reviewed and manually routed into Predictal by intake staff. Separate from Availity Essentials submissions.',
+     context:'Plan-native portal submissions represent a middle tier between phone/fax and fully automated Availity channels. Consolidating portal intake into Availity Essentials or FHIR-based channels eliminates a parallel intake queue and reduces staffing requirements.',tags:['intake','email','portal','channel']},
+    {id:'epic-payer-platform',label:'Epic Payer Platform',sub:'Epic-native PA workflow, MyChart, Order Transmit',type:'cms',col:3,routing:null,
+     desc:'Epic Payer Platform enables payer-side integration directly within Epic for participating provider organizations. Supports real-time PA initiation from Epic Order Transmit, prior auth status checks from Epic scheduling and MyChart, and automated responses back to the provider EHR. Architecturally distinct from HL7 Da Vinci CRD/DTR/PAS — Epic Payer Platform uses Epic\'s proprietary payer network and APIs, not FHIR R4 IG standards. The two coexist: a Highmark Epic configuration can support both simultaneously.',
+     context:'Epic Payer Platform and CMS 0057-F FHIR (CRD/DTR/PAS) are not the same integration and must be scoped separately. Epic Payer Platform reaches all Epic-hosted providers on the Epic network — a large share of Highmark\'s commercial and Medicare Advantage providers. Implementation requires coordination between Highmark/enGen, Epic, and the provider\'s Epic instance. Member and provider experience improvements from Epic Payer Platform are significant because PA status is visible inside the workflow where the care decision is made.',tags:['intake','epic','emr','payer-platform','channel']},
+    {id:'availity-submit',label:'Availity Essentials',sub:'Portal / EDI 278 / API',type:'prov',col:1,routing:null,
+     desc:'Provider submissions via Availity Essentials: EDI 278 transactions, portal requests, and API calls. Availity validates eligibility, checks the PAL, auto-responds for exempt codes, and normalizes 278 transactions before passing to Predictal.',
+     context:'Availity auth automation is the first deflection layer. Requests exempt under the PAL resolve here without consuming Predictal capacity.',tags:['intake','availity','channel']},
+    {id:'availity-automation',label:'Availity auth automation',sub:'PAL, eligibility, auto-response',type:'pred',col:2,routing:null,
+     desc:'Pre-adjudication processing: eligibility and coverage validation, PAL lookup, duplicate auth check, auto-responses for exempt codes, EDI 278 normalization and routing to Predictal.',
+     context:'Resolves administrative and rules-based simple cases at the Availity network layer before touching Predictal.',tags:['intake','availity','automation','channel']},
+    {id:'crd',label:'CRD — enGen CDS Service',sub:'Axway · Smile CDR · MCG Path · GMM',type:'cms',col:3,routing:null,
+     desc:'Coverage Requirements Discovery is built by enGen as a proprietary CDS service. Architecture: EHR fires CDS Hooks at order entry → Axway API gateway (security, routing, rate limiting) → Smile CDR (FHIR R4 / Da Vinci CRD IG conformance, CDS Hooks endpoint) → enGen CRD service → MCG Path (runtime criteria API) → MCG Guidelines Modification Module (GMM, policy repository). Returns a CDS card at the point of ordering: PA required / not required / alternative suggested.',
+     context:'CRD fires synchronously at order entry — latency target under 200ms. Axway enforces API security and governs the published API. Smile CDR handles FHIR conformance and CDS Hooks hosting. MCG Path is the live connectivity to GMM, where the Highmark clinical team maintains and versions all prior auth medical policies. CRD intercepts unnecessary submissions and surfaces documentation requirements before the provider submits — PA requirement logic driven entirely by GMM policies.',tags:['intake','cms','fhir','crd','channel','axway','smilecdr','mcgpath']},
+  ]},
+  {phase:'Case creation',rows:[
+    {id:'case-create',label:'Interaction Portal — case creation',sub:'Case type, priority, SLA, LOB workqueue routing',type:'pred key',col:2,routing:null,
+     desc:'Predictal\'s Interaction Portal (built on Pega) opens the PA case, assigns case type (standard, expedited, delegated), sets the SLA timer, and routes to the appropriate LOB and auth-service-type workqueue. The Interaction Portal is the primary workspace for UM operations staff — triage, case building, and all provider/member correspondence occurs here. The case shell is the system-of-record anchor for all downstream clinical and administrative activity.',
+     context:'All downstream decisions, reviews, appeals, and audit events attach to this case ID. Case creation quality directly affects SLA tracking accuracy.',tags:['case-creation','predictal']},
+    {id:'dtr',label:'CMS 0057-F: DTR',sub:'Documentation templates returned to EHR',type:'cms',col:3,routing:null,
+     desc:'Documentation Templates and Rules fires after CRD confirms PA is required. Launches a SMART on FHIR app pre-populating documentation fields from EHR data using MCG-aligned questionnaire templates.',
+     context:'DTR directly reduces the documentation burden that drives most RFAI events.',tags:['case-creation','cms','fhir','dtr']},
+  ]},
+  {phase:'Completeness check',rows:[
+    {id:'completeness',label:'Completeness validation',sub:'Required fields, code alignment',type:'pred',col:2,routing:null,
+     desc:'Predictal rules engine validates required fields, code set integrity (ICD-10 / CPT / HCPCS alignment), rendering provider NPI, and site-of-care. Cases failing validation generate an RFAI (Request for Additional Information).',
+     context:'Code mismatches between diagnosis and procedure are the most common completeness failure. High RFAI rates signal upstream intake quality problems.',tags:['completeness','predictal']},
+    {id:'rti',label:'RFAI issued',sub:'Request for Additional Information — provider corrects and resubmits',type:'prov',col:1,routing:null,
+     desc:'Request for Additional Information (RFAI) issued when required fields are absent or code alignment fails. Predictal (Interaction Portal) tracks the RFAI task, notifies the provider, and pauses the SLA clock pending resubmission.',
+     context:'RFAI rate is a key UM efficiency metric. Tracking RFAI reasons by submission channel identifies where intake improvements have the most impact. Lower RFAI rates are a leading indicator of intake channel quality and provider education effectiveness.',tags:['completeness','rfai','provider']},
+  ]},
+  {phase:'Auth Automation Hub (AAH)',rows:[
+    {id:'autoauth',label:'Auth Automation Hub (AAH)',sub:'MCG Path · GMM policies · payer policy rules',type:'pred key',col:2,routing:null,
+     desc:'The Auth Automation Hub (AAH) is the core decisioning engine within Predictal/enGen. At runtime, AAH calls MCG Path — the live API connectivity layer — which invokes Cite AutoAuth (MCG\'s real-time auto-adjudication module) and retrieves applicable prior auth medical policies from the MCG Guidelines Modification Module (GMM). The Highmark clinical team maintains and versions all PA-related medical policies in GMM. AAH also applies custom payer policy rules (site-of-care, step therapy, LOB overrides, exclusions) and the PA-exempt list. Cases meeting all criteria are auto-approved and return an authorization number. All non-approvable cases route to clinical review via the Interaction Portal. No automated denials are issued by AAH.',
+     context:'MCG Path and GMM are the authoritative source for all clinical criteria in AAH. Policy changes published in GMM propagate to MCG Path and take effect in AAH at the next policy version release — coordinate GMM release timing carefully with operational teams. Custom payer policy overlays apply on top of GMM criteria; conflicts are resolved by a defined hierarchy. Near-threshold cases carry the highest misrouting risk.',tags:['aah','mcg','mcgpath','gmm','predictal']},
+    {id:'pas',label:'CMS 0057-F: PAS',sub:'FHIR submission + real-time response',type:'cms',col:3,routing:null,
+     desc:'Prior Authorization Support (PAS) is built by enGen as part of the CMS 0057-F compliance stack. Architecture: EHR -> Axway API gateway -> Smile CDR (FHIR R4 / Da Vinci PAS IG) -> enGen PAS service -> Auth Automation Hub (AAH) -> MCG Path (invokes Cite AutoAuth) -> MCG GMM. Returns a FHIR ClaimResponse: real-time approval, pended to review, or additional information needed. Required for MA and Medicaid from January 2026.',
+     context:'PAS shares the same API stack as CRD: Axway governs API security, Smile CDR handles FHIR R4 conformance, and MCG Path invokes Cite AutoAuth at decision time. PAS creates a fully auditable FHIR transaction record. For pended cases, the PAS response directs the EHR to poll for status updates.',tags:['aah','cms','fhir','pas']},
+    {id:'delegate',label:'Delegated vendor routing',sub:'By service type, LOB, contract',type:'vend',col:3,routing:null,
+     desc:'Predictal evaluates service type, LOB, and contract terms to determine if the PA routes to a delegated UM vendor. A Predictal case shell is always created for tracking and audit. Common delegates: behavioral health, radiology, transplant, specialty Rx.',
+     context:'Delegation decisions are high-stakes. Predictal retains the audit record regardless of which entity makes the clinical decision.',tags:['aah','delegate','vendor']},
+  ]},
+  {phase:'Nurse review',rows:[
+    {id:'nurse-queue',label:'RN clinical backline — LOB workqueue',sub:'Interaction Portal workqueue · standard complexity',type:'nurse',col:3,
+     routing:{type:'nurse',criteria:'Standard PA requests routed by Interaction Portal to RN backline workqueues segmented by line of business (commercial, MA, Medicaid, CHIP) and auth service type (inpatient, outpatient, DME, pharmacy, etc.)'},
+     desc:'Standard-complexity cases route from the Auth Automation Hub to RN clinical backline workqueues in the Interaction Portal, segmented by line of business and auth service type. RN reviewers apply MCG criteria within clinical scope, verify step therapy documentation, and confirm site-of-care. CareWebQI is surfaced to RN reviewers within the Interaction Portal, displaying applicable MCG criteria and documentation gaps. Cases beyond RN scope are escalated to the MD workqueue within the Interaction Portal.',
+     context:'The RN clinical backline handles the majority of clinical review volume. Workqueue segmentation by LOB and auth service type enables specialized staffing and targeted performance management. Queue depth, age, and turnaround time by workqueue are the primary operational levers for UM efficiency.',tags:['clinical-review','nurse','mcg']},
+    {id:'p2p',label:'Peer-to-peer request',sub:'Provider requests P2P with medical director',type:'prov',col:1,routing:null,
+     desc:'Provider requests a peer-to-peer call between their physician and the plan\'s medical director. The Interaction Portal creates a scheduled P2P task, pauses the SLA clock, and routes to the MD clinical backline workqueue for scheduling.',
+     context:'P2P requests are a significant appeals deflection mechanism. Resolution at peer review is cheaper than formal appeal or external independent review.',tags:['clinical-review','p2p','provider']},
+  ]},
+  {phase:'MD / physician review',rows:[
+    {id:'md-queue',label:'MD clinical backline — LOB workqueue',sub:'Interaction Portal workqueue · complex / escalated',type:'md',col:3,
+     routing:{type:'md',criteria:'Complex, escalated, and high-acuity cases routed by Interaction Portal to MD backline workqueues segmented by LOB and auth service type. Includes inpatient concurrent review, transplant PAs, experimental/investigational services, and cases escalated from RN review.'},
+     desc:'Complex and escalated cases route from the RN backline or directly from AAH to MD clinical backline workqueues in the Interaction Portal, segmented by LOB and auth service type. MD reviewers handle inpatient concurrent review, transplant PAs, experimental/investigational services, and escalations from RN review requiring physician-level clinical judgment. CareWebQI is surfaced to MD reviewers in the Interaction Portal, displaying applicable MCG criteria and documentation gaps.',
+     context:'MD clinical backline workqueue depth and turnaround directly affect inpatient LOS and discharge planning. Workqueue performance is tracked in the 310 database, which aggregates all Interaction Portal transactions multiple times daily and drives all compliance, analytics, and auth-to-claims matching reporting.',tags:['clinical-review','md','physician','escalation']},
+    {id:'clinical-escalation',label:'Escalation routing',sub:'Nurse to MD to Medical Director',type:'md',col:2,
+     routing:{type:'md',criteria:'Cases where nurse review reveals complexity beyond RN scope, or where member harm risk warrants a second clinical opinion'},
+     desc:'When a nurse reviewer determines a case exceeds their scope, Predictal routes it upward to MD review. If the MD determines Medical Director involvement is warranted, it escalates further. No case is auto-denied.',
+     context:'This routing replaces automated denial. Every case that cannot be auto-approved receives a human clinical decision.',tags:['decision','escalation','md','routing']},
+  ]},
+  {phase:'Criteria & decision',rows:[
+    {id:'mcg-applied',label:'MCG + payer policy applied',sub:'Criteria scored against clinical docs',type:'pred',col:2,routing:null,
+     desc:'The reviewer applies MCG Path criteria and custom payer policy rules within the Interaction Portal. MCG Path invokes Cite AutoAuth and retrieves the active policy version from MCG GMM. CareWebQI is surfaced to the RN or MD reviewer, displaying applicable criteria and documentation gaps. Cite for Guideline Transparency provides any member or clinician access to the applicable policy on request.',
+     context:'MCG criteria versioning is a compliance and accreditation requirement. The GMM policy version in effect on the date of service must be applied and documented in the Interaction Portal audit record. MCG Path surfaces the active GMM version to Cite AutoAuth at decision time and to CareWebQI at clinical review time. Cite for Guideline Transparency enables any member or clinician to access the applicable policy.',tags:['criteria','mcg','predictal']},
+    {id:'appeals',label:'Appeals pathway',sub:'Internal appeal, IRO, ERISA',type:'prov',col:1,routing:null,
+     desc:'For cases where a denial is issued after clinical review, the member and provider have rights to internal appeal, and external independent review (IRO) or ERISA-based review. Predictal tracks all appeal activity.',
+     context:'NOD language must meet URAC, NCQA, and state-specific requirements. Appeal and overturn rates are key UM quality metrics.',tags:['decision','appeals','provider']},
+  ]},
+  {phase:'Decision outcomes',rows:[
+    {id:'approved',label:'Authorization issued',sub:'Auth # via Predictal / PAS response',type:'appr',col:3,routing:null,
+     desc:'Predictal issues the authorization number and communicates approval to the provider and member. For CMS 0057-F submissions, the auth is returned as a FHIR ClaimResponse via PAS.',
+     context:'Authorization issuance stops the regulatory clock. Predictal records the decision rationale, criteria version, reviewer ID, and timestamp for audit.',tags:['decision','approval','auth']},
+  ]},
+  {phase:'Care delivery',rows:[
+    {id:'scheduling',label:'Service scheduling',sub:'Appointment or admit booked',type:'care',col:3,routing:null,
+     desc:'Provider schedules the authorized service. The authorization number is referenced at scheduling and at point of service. Concurrent review may be initiated for inpatient admits.',
+     context:'Auth-to-service interval is a member experience metric.',tags:['care-delivery','scheduling']},
+    {id:'care-delivery',label:'Care delivered',sub:'Procedure or admit occurs',type:'care',col:3,routing:null,
+     desc:'The authorized service is performed. For inpatient cases, concurrent review continues. Predictal tracks the open authorization against expected service dates.',
+     context:'Post-service, the authorization is matched against the incoming 837 claim for adjudication.',tags:['care-delivery','service']},
+  ]},
+  {phase:'Claim & close',rows:[
+    {id:'claim-adj',label:'Auth-to-claim matching',sub:'837 claim matched via 310 database',type:'pred',col:2,routing:null,
+     desc:'Auth-to-claim matching runs against the 310 database — the analytics and reporting repository that receives all Predictal Interaction Portal transactions multiple times per day. The 310 database serves as the system of record for compliance reporting, analytics, and auth-to-claims matching. Incoming 837 claims are matched against authorization records in the 310 database to validate service, place of service, and provider alignment.',
+     context:'The 310 database drives all UM reporting — compliance, analytics, turnaround time, denial rates, overturn rates, and URAC/NCQA metrics. Auth-to-claim matching run against the 310 database is a downstream revenue integrity control. Mismatches between auth and claim data are surfaced through 310 database reporting workflows.',tags:['claim','adjudication','predictal']},
+    {id:'eob',label:'EOB / remittance',sub:'Member and provider notified',type:'prov',col:1,routing:null,
+     desc:'Explanation of Benefits issued to the member; remittance advice to the provider. Reflects the adjudicated claim including cost-sharing and the authorization reference.',
+     context:'EOB clarity is a member experience driver. Denied claim EOBs must reference appeal rights in a member-accessible format.',tags:['claim','eob','provider']},
+    {id:'case-close',label:'Case closed in Predictal',sub:'Audit log finalized',type:'neut',col:2,routing:null,
+     desc:'Predictal\'s Interaction Portal closes the PA case, finalizes the audit log with all decision events, criteria versions, reviewer IDs, and timestamps. The complete case record is transmitted to the 310 database — the compliance reporting and analytics repository — as part of the multiple daily transaction feeds. Case archived per retention policy.',
+     context:'The 310 database receives all Interaction Portal transactions multiple times per day and serves as the system of record for all UM reporting: URAC/NCQA accreditation metrics, CMS compliance reporting, state DOI audits, and auth-to-claims matching. The complete Interaction Portal audit trail supports litigation defense and regulatory examination response.',tags:['claim','close','audit']},
+  ]},
+];
+
+const ALL_STEPS = STEPS.flatMap(p=>p.rows);
+
+const STEP_VENDORS = {
+  'phone-intake':['engen'],'fax-intake':['engen'],'email-portal-intake':['engen'],'epic-payer-platform':['epic'],
+  'availity-submit':['availity'],'availity-automation':['availity'],
+  'crd':['axway','smilecdr','mcgpath','citeautoauth','cms'],'dtr':['smilecdr','fhir','cms'],'pas':['axway','smilecdr','mcgpath','citeautoauth','cms'],
+  'case-create':['engen','pega'],'completeness':['engen'],'autoauth':['engen','mcg','mcgpath','citeautoauth'],'aah':['engen','mcg','mcgpath','citeautoauth'],
+  'nurse-queue':['engen','carewebqi'],'md-queue':['engen','carewebqi'],'clinical-escalation':['engen'],
+  'mcg-applied':['mcg','mcgpath','citeautoauth','carewebqi','citegt','engen'],'approved':['engen'],
+  'claim-adj':['engen'],'case-close':['engen'],
+};
+
+const VENDOR_META = {
+  engen:{name:'enGen',desc:'Wholly owned healthtech subsidiary of Highmark Health. Platform for Predictal, Providius, intelliGen.'},
+  pega:{name:'Pega (Pegasystems)',desc:"Low-code CRM/BPM platform powering Predictal's case management and rules engine."},
+  availity:{name:'Availity',desc:'National healthcare intelligence network. Handles EDI 278, PAL lookup, and auth automation.'},
+  fhir:{name:'HL7 Da Vinci FHIR',desc:'CRD, DTR, and PAS implementation guides for CMS 0057-F compliance. FHIR R4.'},
+  mcg:{name:'MCG Health (Hearst)',desc:'Evidence-based clinical criteria used by the Auth Automation Hub (AAH) for decisioning and by clinical reviewers in the Interaction Portal.'},
+  cms:{name:'Centers for Medicare & Medicaid',desc:'CMS 0057-F Interoperability and Prior Authorization Final Rule (2026).'},
+  epic:{name:'Epic (Epic Systems)',desc:"Epic Payer Platform — payer-side integration within Epic EHR for real-time PA initiation, status, and response via Epic's proprietary payer network. Distinct from HL7 Da Vinci FHIR CRD/DTR/PAS."},
+  axway:{name:'Axway API Gateway',desc:'Enterprise API management — Highmark/enGen API repository. Routes, secures, and governs all CRD and PAS traffic from EHRs. Enforces OAuth2 authentication, rate limiting, and audit logging.'},
+  smilecdr:{name:'Smile CDR (Smile Digital Health)',desc:'FHIR R4 server and conformance engine backing enGen CRD and PAS. Hosts the CDS Hooks endpoint, validates FHIR resources against Da Vinci IGs, and routes validated payloads to enGen services.'},
+  mcgpath:{name:'MCG Path',desc:'Runtime API connectivity layer to MCG clinical criteria. Called by AAH and the enGen CRD and PAS services at decision time. Invokes Cite AutoAuth and retrieves active policy versions from MCG GMM.'},
+  citeautoauth:{name:'Cite AutoAuth (MCG)',desc:"MCG's real-time auto-adjudication module within MCG Path."},
+  carewebqi:{name:'CareWebQI (MCG)',desc:"MCG's clinical decision support tool surfaced to RN and MD reviewers in the Interaction Portal."},
+  citegt:{name:'Cite for Guideline Transparency (MCG)',desc:'MCG module providing access to any applicable PA policy to a member or clinician on request.'},
+  mcggmm:{name:'MCG Guidelines Modification Module (GMM)',desc:'Policy authoring and versioning repository. The Highmark/enGen clinical team maintains all prior auth medical policies here. MCG Path surfaces active GMM policy versions to AAH and Interaction Portal reviewers at runtime.'},
+};
+
+const TAG_MAP = {
+  'intake':['phone-intake','fax-intake','email-portal-intake','epic-payer-platform','availity-submit','availity-automation','crd'],
+  'phone':['phone-intake'],'fax':['fax-intake'],'channel':['phone-intake','fax-intake','email-portal-intake','epic-payer-platform','availity-submit'],
+  'email':['email-portal-intake'],'portal':['email-portal-intake'],'ocr':['fax-intake'],
+  'epic':['epic-payer-platform'],'emr':['epic-payer-platform'],'payer-platform':['epic-payer-platform'],
+  'deflection':['phone-intake','fax-intake','email-portal-intake'],
+  'availity':['availity-submit','availity-automation'],
+  'automation':['availity-automation'],'crd':['crd'],'dtr':['dtr'],'pas':['pas'],
+  'axway':['crd','pas'],'smilecdr':['crd','pas'],'mcgpath':['autoauth','crd','pas','mcg-applied'],'gmm':['mcg-applied'],'mcggmm':['mcg-applied'],
+  'cms':['crd','dtr','pas'],'fhir':['crd','dtr','pas'],
+  'case-creation':['case-create'],'case-create':['case-create'],
+  'completeness':['completeness'],'rti':['rfai'],'rfai':['rfai'],'autoauth':['aah'],
+  'mcg':['autoauth','aah','mcg-applied'],'delegate':['delegate'],'vendor':['delegate'],
+  'clinical-review':['nurse-queue','md-queue'],'nurse':['nurse-queue'],'rn':['nurse-queue'],
+  'p2p':['p2p'],'peer-to-peer':['p2p'],'md':['md-queue'],'physician':['md-queue'],
+  'escalation':['clinical-escalation'],'routing':['clinical-escalation','delegate'],
+  'criteria':['mcg-applied'],'policy':['mcg-applied'],
+  'appeals':['appeals'],'appeal':['appeals'],'decision':['approved'],
+  'approval':['approved'],'auth':['approved'],'scheduling':['scheduling'],
+  'care-delivery':['scheduling','care-delivery'],'service':['care-delivery'],
+  'claim':['claim-adj','eob'],'adjudication':['claim-adj'],'eob':['eob'],
+  'remittance':['eob'],'audit':['case-close'],'close':['case-close'],
+};
+
+const LEVER_LABELS = {c2v:'C2V — Customer Value',admin:'Admin savings',mbr:'Member exp.',prv:'Provider exp.',aso:'ASO buyup'};
+const LEVER_COLORS = {c2v:'lev-c2v',admin:'lev-admin',mbr:'lev-mbr',prv:'lev-prv',aso:'lev-aso'};
+const PRI_ORDER = {P1:1,P2:2,P3:3,P4:4,'':9};
+const HOR_ORDER = {now:1,next:2,later:3,done:4,'':9};
+const HOR_LABELS = {now:'Now (this quarter)',next:'Next quarter',later:'Later (H2+)',done:'Done'};
+const HLT_LABELS = {ok:'On track',risk:'At risk',blocked:'Blocked'};
+
+const ITAB_STAGE_ORDER = {ideation:0,'business-case':1,'prelim-review':2,'exec-approval':3,'itab-submitted':4,approved:5,'not-pursuing':9,'':9};
+const ITAB_STAGE_LABELS = {
+  ideation:'Not in pipeline',
+  'business-case':'Business case',
+  'prelim-review':'Prelim review',
+  'exec-approval':'Exec approval',
+  'itab-submitted':'Submitted',
+  approved:'Approved',
+  'not-pursuing':'Not pursuing',
+};
+const ITAB_PIPELINE_STAGES = ['business-case','prelim-review','exec-approval','itab-submitted','approved'];
+
+const DEFAULT_ITAB_CYCLES = [
+  {id:'itab-apr-2026',name:'April 2026 ITAB',meetingDate:'2026-04-17',milestones:[
+    {key:'bc-due',label:'Business case due',date:'2026-03-14',color:'#64748B'},
+    {key:'prelim',label:'Prelim review',date:'2026-03-28',color:'#B45309'},
+    {key:'exec',label:'Exec sponsor approval',date:'2026-04-04',color:'#5B21B6'},
+    {key:'submit',label:'Submission deadline',date:'2026-04-10',color:'#16A34A'},
+    {key:'meeting',label:'ITAB meeting',date:'2026-04-17',color:'#003963'},
+  ]},
+  {id:'itab-may-2026',name:'May 2026 ITAB',meetingDate:'2026-05-15',milestones:[
+    {key:'bc-due',label:'Business case due',date:'2026-04-11',color:'#64748B'},
+    {key:'prelim',label:'Prelim review',date:'2026-04-25',color:'#B45309'},
+    {key:'exec',label:'Exec sponsor approval',date:'2026-05-02',color:'#5B21B6'},
+    {key:'submit',label:'Submission deadline',date:'2026-05-08',color:'#16A34A'},
+    {key:'meeting',label:'ITAB meeting',date:'2026-05-15',color:'#003963'},
+  ]},
+  {id:'itab-jun-2026',name:'June 2026 ITAB',meetingDate:'2026-06-19',milestones:[
+    {key:'bc-due',label:'Business case due',date:'2026-05-16',color:'#64748B'},
+    {key:'prelim',label:'Prelim review',date:'2026-05-30',color:'#B45309'},
+    {key:'exec',label:'Exec sponsor approval',date:'2026-06-06',color:'#5B21B6'},
+    {key:'submit',label:'Submission deadline',date:'2026-06-12',color:'#16A34A'},
+    {key:'meeting',label:'ITAB meeting',date:'2026-06-19',color:'#003963'},
+  ]},
+];
+
+/* ═══════════════════════════════════════════════════════════════
+   MODULE: State
+═══════════════════════════════════════════════════════════════ */
+let initiatives = {};
+let changelog = [];
+let itabCycles = [];
+let activeFilter = null;
+let sortMode = 'default';
+let portfolioSort = 'default';
+let selectedStep = null;
+let ppParsed = [];
+let pvParsed = [];
+
+/* ═══════════════════════════════════════════════════════════════
+   MODULE: Helpers
+═══════════════════════════════════════════════════════════════ */
+const esc = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmtVal = (lo,hi) => {
+  if(!lo && !hi) return '';
+  const fmt = v => v>=1000000?`$${(v/1000000).toFixed(1)}M`:v>=1000?`$${(v/1000).toFixed(0)}K`:`$${v}`;
+  if(lo && hi && lo!==hi) return `${fmt(lo)}–${fmt(hi)}`;
+  return fmt(lo||hi);
+};
+const totalValue = () => {
+  let lo=0,hi=0;
+  Object.values(initiatives).flat().forEach(i=>{lo+=(+i.valueLow||0);hi+=(+i.valueHigh||0);});
+  return {lo,hi};
+};
+const stepInits = id => initiatives[id]||[];
+const allInits = () => Object.entries(initiatives).flatMap(([id,arr])=>arr.map(i=>({...i,stepId:id})));
+
+function sortInits(list,mode){
+  const copy=[...list];
+  if(mode==='priority') copy.sort((a,b)=>(PRI_ORDER[a.priority||'']||9)-(PRI_ORDER[b.priority||'']||9));
+  else if(mode==='value-high') copy.sort((a,b)=>((+b.valueHigh||+b.valueLow||0))-((+a.valueHigh||+a.valueLow||0)));
+  else if(mode==='value-low') copy.sort((a,b)=>((+a.valueLow||+a.valueHigh||0))-((+b.valueLow||+b.valueHigh||0)));
+  else if(mode==='lever') copy.sort((a,b)=>(a.lever||'').localeCompare(b.lever||''));
+  else if(mode==='horizon') copy.sort((a,b)=>(HOR_ORDER[a.horizon||'']||9)-(HOR_ORDER[b.horizon||'']||9));
+  else if(mode==='health'){const o={blocked:1,risk:2,ok:3,'':9};copy.sort((a,b)=>(o[a.health||'']||9)-(o[b.health||'']||9));}
+  else if(mode==='itab') copy.sort((a,b)=>{
+    const ao=(ITAB_STAGE_ORDER[a.itabStage||'']!==undefined?ITAB_STAGE_ORDER[a.itabStage||'']:9), bo=(ITAB_STAGE_ORDER[b.itabStage||'']!==undefined?ITAB_STAGE_ORDER[b.itabStage||'']:9);
+    if(ao!==bo) return ao-bo;
+    return (a.itabTarget||'zzz').localeCompare(b.itabTarget||'zzz');
+  });
+  else if(mode==='status'){const o={active:1,review:2,planned:3,complete:4};copy.sort((a,b)=>(o[a.status]||9)-(o[b.status]||9));}
+  return copy;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODULE: Render
+═══════════════════════════════════════════════════════════════ */
+function updateSummary(){
+  const all=allInits(), total=all.length;
+  const active=all.filter(i=>i.status==='active').length;
+  const rev=all.filter(i=>i.status==='review').length;
+  const plan=all.filter(i=>i.status==='planned').length;
+  const steps=new Set(all.map(i=>i.stepId)).size;
+  const blocked=all.filter(i=>i.health==='blocked').length;
+  const risk=all.filter(i=>i.health==='risk').length;
+  const pipeline=all.filter(i=>ITAB_PIPELINE_STAGES.includes(i.itabStage||'')).length;
+  const {lo,hi}=totalValue();
+  const valStr = lo||hi ? `<span class="sbar-stat"><span class="sbar-currency">$</span><span class="sbar-val">${fmtVal(lo,hi)} portfolio value</span></span>` : '';
+  const blockedStr = blocked ? `<span class="sbar-stat" title="${blocked} blocked initiative${blocked!==1?'s':''}"><span class="sbar-dot" style="background:#DC2626"></span>${blocked} blocked</span>` : '';
+  const riskStr = risk ? `<span class="sbar-stat" title="${risk} at-risk initiative${risk!==1?'s':''}"><span class="sbar-dot" style="background:#D97706"></span>${risk} at risk</span>` : '';
+  const itabStr = pipeline ? `<span class="sbar-stat" title="${pipeline} initiative${pipeline!==1?'s':''} in ITAB pipeline"><span class="sbar-dot" style="background:#818CF8"></span>${pipeline} ITAB pipeline</span>` : '';
+  document.getElementById('sbar').innerHTML=
+    `<span class="sbar-stat"><span class="sbar-dot" style="background:var(--text-3)"></span>${total} initiative${total!==1?'s':''} · ${steps} step${steps!==1?'s':''}</span>`+
+    (active?`<span class="sbar-stat"><span class="sbar-dot" style="background:var(--green)"></span>${active} active</span>`:'')+
+    (rev?`<span class="sbar-stat"><span class="sbar-dot" style="background:#B45309"></span>${rev} in review</span>`:'')+
+    (plan?`<span class="sbar-stat"><span class="sbar-dot" style="background:var(--blue)"></span>${plan} planned</span>`:'')+
+    blockedStr+riskStr+itabStr+valStr;
+}
+
+function renderVendorMarks(stepId){
+  const vs=STEP_VENDORS[stepId]; if(!vs||!vs.length) return '';
+  return '<div class="node-vm">'+vs.map(function(v){return VendorMarks[v]?'<span class="vm-chip">'+VendorMarks[v](13)+'</span>':'';}).join('')+'</div>';
+}
+
+function renderBadges(stepId){
+  const inits=stepInits(stepId); if(!inits.length) return '';
+  let sorted=sortMode==='default'?inits:sortInits(inits,sortMode);
+  return `<div class="node-badges">${sorted.map(ini=>{
+    const src=ini.source||'manual';
+    const srcMark=src==='prodpad'?VendorMarks.prodpad(9):src==='planview'?VendorMarks.planview(9):'';
+    return `<span class="ibadge ${src}" title="${esc(ini.name)}">${srcMark}${ini.code||'INI'}</span>`;
+  }).join('')}</div>`;
+}
+
+function matchesFilter(step){
+  const f=activeFilter; if(!f) return true;
+  if(f==='has-init') return stepInits(step.id).length>0;
+  if(f==='prodpad') return stepInits(step.id).some(i=>i.source==='prodpad');
+  if(f==='planview') return stepInits(step.id).some(i=>i.source==='planview');
+  if(f==='provider') return step.col===1;
+  if(f==='predictal') return step.type.includes('pred');
+  if(f==='cms') return step.type==='cms';
+  if(f==='vendor') return step.type==='vend';
+  if(f==='nurse') return step.type==='nurse';
+  if(f==='md') return step.type==='md';
+  if(f.startsWith('lev-')) { const lv=f.replace('lev-',''); return stepInits(step.id).some(i=>i.lever===lv); }
+  if(f.startsWith('hor-')) { const hv=f.replace('hor-',''); return stepInits(step.id).some(i=>i.horizon===hv); }
+  if(f.startsWith('hlt-')) { const hv=f.replace('hlt-',''); return stepInits(step.id).some(i=>i.health===hv); }
+  if(f==='itab-active') return stepInits(step.id).some(i=>ITAB_PIPELINE_STAGES.includes(i.itabStage||''));
+  if(f==='itab-bc') return stepInits(step.id).some(i=>i.itabStage==='business-case');
+  if(f==='itab-prelim') return stepInits(step.id).some(i=>i.itabStage==='prelim-review');
+  if(f==='itab-exec') return stepInits(step.id).some(i=>i.itabStage==='exec-approval');
+  if(f==='itab-submitted') return stepInits(step.id).some(i=>i.itabStage==='itab-submitted');
+  if(f==='itab-approved') return stepInits(step.id).some(i=>i.itabStage==='approved');
+  return true;
+}
+
+function renderFlow(){
+  document.getElementById('flow-rows').innerHTML=STEPS.map(phase=>{
+    const rows=phase.rows.map(step=>{
+      const dim=!matchesFilter(step)?' dim':'';
+      const rt=step.routing?`<span class="rtag ${step.routing.type}">${step.routing.type==='nurse'?'Nurse':'MD'}</span>`:'';
+      const vm=renderVendorMarks(step.id);
+      const bgs=renderBadges(step.id);
+      let cells=['','',''];
+      cells[step.col-1]=`<div class="node ${step.type}${dim}" id="n-${step.id}" onclick="App.selectStep('${step.id}')">`+
+        `<div class="node-title">${step.label}</div>`+
+        (step.sub?`<div class="node-sub">${step.sub}</div>`:'')+
+        rt+vm+bgs+`</div>`;
+      return '<div class="phase-row"><div></div>'+cells.map(function(c){return '<div>'+c+'</div>';}).join('')+'</div>';
+    }).join('');
+    return `<div class="phase-sec"><div class="phase-lbl">${phase.phase}</div>${rows}<div class="phase-div"></div></div>`;
+  }).join('');
+  updateSummary();
+}
+
+const TYPE_LABEL={prov:'Provider / Patient',pred:'Predictal','pred key':'Predictal · Key Step',cms:'CMS 0057-F API',vend:'Delegated Vendor',care:'Care Delivery',appr:'Authorization Issued',nurse:'Nurse Review',md:'MD / Physician Review',neut:'Case Management'};
+const TYPE_STYLE={prov:'background:#003963',pred:'background:#008DD1','pred key':'background:#008DD1',cms:'background:#00A2E2',vend:'background:#B89600',care:'background:#0CB161',appr:'background:#006D41',nurse:'background:#C04A38',md:'background:#B05528',neut:'background:#4A8A68'};
+
+function buildVendorCards(stepId){
+  const vs=STEP_VENDORS[stepId]; if(!vs||!vs.length) return '';
+  return vs.map(v=>{
+    const m=VENDOR_META[v]; if(!m) return '';
+    const fn=VendorMarks[v]; if(!fn) return '';
+    return `<div class="vcard"><div class="vcard-mark">${fn(22)}</div><div class="vcard-info"><div class="vcard-name">${m.name}</div>${m.desc}</div></div>`;
+  }).join('');
+}
+
+function priHtml(p){
+  if(!p) return '';
+  const labels={P1:'P1 — Critical',P2:'P2 — High',P3:'P3 — Medium',P4:'P4 — Low'};
+  return `<span class="pri-badge ${p.toLowerCase()}"><span class="pri-dot ${p.toLowerCase()}"></span>${labels[p]||p}</span>`;
+}
+
+function initItemHtml(ini,stepId,idx){
+  const src=ini.source||'manual';
+  const lev=ini.lever; const levHtml=lev?`<span class="lev-tag ${LEVER_COLORS[lev]||''}">${LEVER_LABELS[lev]||lev}</span>`:'';
+  const valStr=fmtVal(+ini.valueLow||0,+ini.valueHigh||0);
+  const valHtml=valStr?`<span class="val-badge">&#36; ${valStr}</span>`:'';
+  const hor=ini.horizon; const horHtml=hor?`<span class="hor-tag ${hor}">${HOR_LABELS[hor]||hor}</span>`:'';
+  const hlt=ini.health;
+  const hltHtml=hlt?`<span class="hlt-dot ${hlt}"><span class="hlt-pip ${hlt}"></span>${HLT_LABELS[hlt]||hlt}</span>`:'';
+  const its=ini.itabStage;
+  const itsHtml=its&&its!=='ideation'&&its!=='not-pursuing'?`<span class="itab-tag ${its}">📅 ${ITAB_STAGE_LABELS[its]||its}</span>`:'';
+  const itd=ini.itabTarget; const itdHtml=itd?`<span class="itab-date">ITAB: ${itd}</span>`:'';
+  return `<div class="iitem ${src}">
+    <div class="iitem-top">
+      <span class="iitem-name">${esc(ini.name)}</span>
+      <div class="iitem-meta">
+        ${priHtml(ini.priority)}
+        ${hltHtml}
+        <span class="spill ${ini.status}">${ini.status}</span>
+        <span class="iitem-actions">
+          <button class="iedit" onclick="App.editInit('${stepId}',${idx})" title="Edit initiative">Edit</button>
+          <button class="idel" onclick="App.delInit('${stepId}',${idx})" title="Remove">×</button>
+        </span>
+      </div>
+    </div>
+    ${ini.owner?`<div class="iitem-owner">${esc(ini.owner)}</div>`:''}
+    ${ini.desc?`<div class="iitem-desc">${esc(ini.desc)}</div>`:''}
+    <div class="iitem-tags">
+      <span class="stag ${src}">${src}</span>
+      ${levHtml}${horHtml}${itsHtml}${itdHtml}${valHtml}
+      ${ini.tags&&ini.tags.length?ini.tags.map(t=>`<span class="stag manual" style="font-weight:400;opacity:.7">${esc(t)}</span>`).join(''):''}
+    </div>
+  </div>`;
+}
+
+function selectStep(id){
+  selectedStep=id;
+  document.querySelectorAll('.node').forEach(n=>n.classList.remove('selected'));
+  const el=document.getElementById('n-'+id); if(el) el.classList.add('selected');
+  const step=ALL_STEPS.find(s=>s.id===id); if(!step) return;
+  document.getElementById('panel').classList.remove('closed');
+
+  const inits=stepInits(id);
+  const sorted=sortMode==='default'?inits:sortInits(inits,sortMode);
+  const initList=sorted.length?sorted.map((ini,i)=>initItemHtml(ini,id,inits.indexOf(ini))).join('')
+    :'<p style="font-size:11px;color:var(--text-3);font-style:italic;margin-bottom:6px">No initiatives attached yet.</p>';
+
+  const routingHtml=step.routing?`<div class="ps"><div class="ps-lbl">Clinical routing rule</div>
+    <div class="rbox"><div class="rbox-row"><div class="rdot ${step.routing.type}"></div><span>${step.routing.type==='nurse'?'Routes to RN clinical backline workqueue':'Routes to MD clinical backline workqueue'}</span></div>
+    <div style="font-size:11px;color:var(--text-2);margin-top:4px;margin-left:14px">${step.routing.criteria}</div></div></div>`:'';
+
+  const vCards=buildVendorCards(id);
+  const vendorSection=vCards?`<div class="ps"><div class="ps-lbl">Platform &amp; vendor</div>${vCards}</div>`:'';
+
+  document.getElementById('panel-inner').innerHTML=`
+    <div class="pnl-hdr">
+      <div>
+        <div class="pnl-title">${step.label}</div>
+        <span class="pnl-type" style="${TYPE_STYLE[step.type]||''};color:#fff"> ${TYPE_LABEL[step.type]||step.type}</span>
+      </div>
+      <button class="pnl-close" onclick="App.closePanel()">×</button>
+    </div>
+    <div class="pnl-body">
+      <div class="ps"><div class="ps-lbl">What happens here</div><div class="ps-txt">${step.desc}</div></div>
+      ${routingHtml}${vendorSection}
+      <div class="ps"><div class="ps-lbl">UM context</div><div class="ps-txt">${step.context}</div></div>
+      <div class="ps">
+        <div class="ps-lbl" style="display:flex;align-items:center;justify-content:space-between"><span>Initiatives (${inits.length})</span>${changelog.filter(e=>e.stepId===id).length?`<button onclick="App.showChangelog('${id}')" style="font-size:9px;font-weight:600;background:none;border:none;color:var(--blue);cursor:pointer;font-family:var(--font)">History</button>`:''}</div>
+        <div class="ilist">${initList}</div>
+        <button class="add-btn" onclick="App.toggleForm()">+ Add initiative</button>
+        <div class="aform" id="aform">
+          <div class="aform-title" id="aform-title">Add initiative</div>
+          <input type="hidden" id="f-edit-idx" value="">
+          <div class="fr"><label>Initiative name *</label><input id="f-name" type="text" placeholder="e.g. Availity PAL expansion"></div>
+          <div class="fr"><label>Description</label><textarea id="f-desc" placeholder="What problem does this solve at this step?"></textarea></div>
+          <div class="fr-row">
+            <div class="fr"><label>Owner / PM</label><input id="f-owner" type="text" placeholder="PM name"></div>
+            <div class="fr"><label>Short code</label><input id="f-code" type="text" placeholder="AV1" maxlength="6"></div>
+          </div>
+          <div class="fr-row">
+            <div class="fr"><label>Status</label><select id="f-status"><option value="planned">Planned</option><option value="active">Active</option><option value="review">In review</option><option value="complete">Complete</option></select></div>
+            <div class="fr"><label>Priority</label><select id="f-priority"><option value="">— none —</option><option value="P1">P1 — Critical</option><option value="P2">P2 — High</option><option value="P3">P3 — Medium</option><option value="P4">P4 — Low</option></select></div>
+          </div>
+          <div class="fr-row">
+            <div class="fr"><label>Horizon</label><select id="f-horizon"><option value="">— none —</option><option value="now">Now (this quarter)</option><option value="next">Next quarter</option><option value="later">Later (H2+)</option><option value="done">Done</option></select></div>
+            <div class="fr"><label>Health</label><select id="f-health"><option value="">— none —</option><option value="ok">✓ On track</option><option value="risk">⚠ At risk</option><option value="blocked">✕ Blocked</option></select></div>
+          </div>
+          <div class="fr-row">
+            <div class="fr"><label>ITAB stage</label><select id="f-itab-stage"><option value="">— not in pipeline —</option><option value="business-case">Business case</option><option value="prelim-review">Prelim review</option><option value="exec-approval">Exec approval</option><option value="itab-submitted">Submitted to ITAB</option><option value="approved">ITAB approved</option><option value="not-pursuing">Not pursuing</option></select></div>
+            <div class="fr"><label>ITAB target cycle</label><input id="f-itab-target" type="text" placeholder="e.g. Apr 2026" maxlength="12"></div>
+          </div>
+          <div class="fr"><label>Financial lever</label><select id="f-lever"><option value="">— none —</option><option value="c2v">C2V — Creating customer value (medical cost savings)</option><option value="admin">Admin cost savings</option><option value="mbr">Member experience</option><option value="prv">Provider experience</option><option value="aso">ASO buyup revenue</option></select></div>
+          <div class="fr-row">
+            <div class="fr"><label>Value range — low ($)</label><input id="f-vlo" type="number" placeholder="50000" min="0"></div>
+            <div class="fr"><label>Value range — high ($)</label><input id="f-vhi" type="number" placeholder="200000" min="0"></div>
+          </div>
+          <div class="fr"><label>Tags (comma-separated)</label><input id="f-tags" type="text" placeholder="aah, mcg, completeness"></div>
+          <div class="fa">
+            <button class="btn" onclick="App.toggleForm()">Cancel</button>
+            <button class="btn save" onclick="App.saveInit('${id}')">Save initiative</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODULE: Portfolio View
+═══════════════════════════════════════════════════════════════ */
+function renderPortfolio(){
+  let all=allInits();
+  all=sortMode==='default'?all:sortInits(all,portfolioSort||sortMode);
+
+  const byLever={};
+  all.forEach(i=>{ const l=i.lever||'other'; if(!byLever[l]) byLever[l]=[]; byLever[l].push(i); });
+
+  // Group by lever for cards
+  const leverOrder=['c2v','admin','mbr','prv','aso','other'];
+  let html='';
+
+  // Summary strip
+  const {lo,hi}=totalValue();
+  const valStr=fmtVal(lo,hi);
+  html+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">`;
+  leverOrder.filter(l=>byLever[l]).forEach(l=>{
+    const label=LEVER_LABELS[l]||'Other';
+    const count=byLever[l].length;
+    const lv=byLever[l].reduce((s,i)=>{return {lo:s.lo+(+i.valueLow||0),hi:s.hi+(+i.valueHigh||0)};},{lo:0,hi:0});
+    const cls=LEVER_COLORS[l]||'';
+    html+=`<div style="background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:8px 12px;border-top:2px solid ${cls==='lev-c2v'?'#1E40AF':cls==='lev-admin'?'#065F46':cls==='lev-mbr'?'#B45309':cls==='lev-prv'?'#5B21B6':cls==='lev-aso'?'#9D174D':'#7A9BB5'}">
+      <div style="font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em">${label}</div>
+      <div style="font-size:18px;font-weight:800;color:var(--text)">${count} <span style="font-size:11px;font-weight:500;color:var(--text-3)">initiatives</span></div>
+      ${lv.lo||lv.hi?`<div style="font-size:11px;color:var(--shade);font-weight:600">${fmtVal(lv.lo,lv.hi)}</div>`:''}
+    </div>`;
+  });
+  if(valStr) html+=`<div style="background:var(--navy);border-radius:5px;padding:8px 12px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em">Portfolio total</div><div style="font-size:16px;font-weight:800;color:#fff">${valStr}</div></div>`;
+  html+=`</div>`;
+
+  // ITAB pipeline summary strip
+  const pipelineInits=all.filter(i=>ITAB_PIPELINE_STAGES.includes(i.itabStage||''));
+  if(pipelineInits.length){
+    html+=`<div style="background:var(--itab-light);border:1px solid var(--itab-accent);border-radius:6px;padding:10px 14px;margin-bottom:12px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">`;
+    html+=`<div style="font-size:10px;font-weight:700;color:#1E1B4B;text-transform:uppercase;letter-spacing:.07em">📅 ITAB pipeline</div>`;
+    ITAB_PIPELINE_STAGES.forEach(s=>{
+      const cnt=pipelineInits.filter(i=>i.itabStage===s).length;
+      if(!cnt) return;
+      html+=`<div style="font-size:11px;color:#1E1B4B"><strong>${cnt}</strong> ${ITAB_STAGE_LABELS[s]}</div>`;
+    });
+    // Next milestone urgency
+    const today=new Date(); let nextMs=null; let daysUntil=999;
+    itabCycles.forEach(c=>c.milestones.forEach(m=>{if(!m.date) return; const d=new Date(m.date); const diff=Math.round((d-today)/(1000*60*60*24)); if(diff>=0&&diff<daysUntil){daysUntil=diff;nextMs={label:m.label,date:m.date,cycle:c.name};}}));
+    if(nextMs) html+=`<div style="font-size:11px;color:${daysUntil<=7?'#DC2626':daysUntil<=14?'#B45309':'#1E1B4B'};font-weight:${daysUntil<=14?700:500};margin-left:auto">⏱ Next: ${nextMs.label} — ${nextMs.date} (${nextMs.cycle})</div>`;
+    html+=`</div>`;
+  }
+
+  // Initiative cards grid
+  html+=`<div class="portfolio-grid">`;
+  all.forEach(ini=>{
+    const step=ALL_STEPS.find(s=>s.id===ini.stepId);
+    const src=ini.source||'manual';
+    const lev=ini.lever;
+    const levHtml=lev?`<span class="lev-tag ${LEVER_COLORS[lev]||''}">${LEVER_LABELS[lev]||lev}</span>`:'';
+    const valStr=fmtVal(+ini.valueLow||0,+ini.valueHigh||0);
+    const valHtml=valStr?`<span class="val-badge">&#36; ${valStr}</span>`:'';
+    const hor=ini.horizon; const horHtml=hor?`<span class="hor-tag ${hor}">${HOR_LABELS[hor]||hor}</span>`:'';
+    const hlt=ini.health; const hltHtml=hlt?`<span class="hlt-dot ${hlt}"><span class="hlt-pip ${hlt}"></span>${HLT_LABELS[hlt]||hlt}</span>`:'';
+    const leverCls=LEVER_COLORS[lev]||'';
+    const its=ini.itabStage; const itsHtml=its&&its!=='ideation'&&its!=='not-pursuing'?`<span class="itab-tag ${its}">📅 ${ITAB_STAGE_LABELS[its]||its}</span>`:'';
+    const itd=ini.itabTarget; const itdHtml=itd?`<span class="itab-date">ITAB: ${itd}</span>`:'';
+    html+=`<div class="pf-card ${leverCls}">
+      <div class="pf-title">${esc(ini.name)}</div>
+      <div class="pf-step">${step?step.label:'Unknown step'} · <span style="font-family:var(--mono);font-size:9px">${ini.code||'INI'}</span></div>
+      ${ini.desc?`<div style="font-size:11px;color:var(--text-2);line-height:1.5;margin-bottom:4px">${esc(ini.desc)}</div>`:''}
+      <div class="pf-meta">
+        ${priHtml(ini.priority)}
+        ${hltHtml}
+        <span class="spill ${ini.status}">${ini.status}</span>
+        ${levHtml}${horHtml}${itsHtml}${itdHtml}${valHtml}
+        <span class="stag ${src}">${src}</span>
+        ${ini.owner?`<span style="font-size:10px;color:var(--text-3)">${esc(ini.owner)}</span>`:''}
+      </div>
+    </div>`;
+  });
+  html+=`</div>`;
+  if(!all.length) html='<p style="font-size:13px;color:var(--text-3);text-align:center;padding:40px 0">No initiatives yet. Click any journey step to add one.</p>';
+  document.getElementById('portfolio-content').innerHTML=html;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODULE: ITAB Roster Render
+═══════════════════════════════════════════════════════════════ */
+function renderItabCycles(){
+  const container=document.getElementById('itab-cycles-container');
+  if(!container) return;
+  const today=new Date();
+  if(!itabCycles.length){
+    container.innerHTML='<p style="font-size:12px;color:var(--text-3);padding:16px 0">No ITAB cycles defined. Click "+ Add ITAB cycle" to add one.</p>';
+    return;
+  }
+  container.innerHTML=itabCycles.map(c=>{
+    const msDots=c.milestones.map(m=>{
+      const d=m.date?new Date(m.date):null;
+      const diff=d?Math.round((d-today)/(1000*60*60*24)):null;
+      const cls=diff===null?'':diff<0?'past':diff<=7?'soon':diff<=14?'upcoming':'';
+      return `<div class="itab-milestone">
+        <div class="itab-ms-dot" style="background:${m.color}"></div>
+        <span class="itab-ms-label">${m.label}</span>
+        <input type="date" class="itab-ms-date ${cls}" value="${m.date||''}"
+          onchange="App.updateItabMilestone('${c.id}','${m.key}',this.value)"
+          style="border:1px solid var(--border);border-radius:3px;padding:2px 5px;font-size:11px;font-family:var(--font);color:${diff!==null&&diff<=7?'#DC2626':diff!==null&&diff<=14?'#B45309':'var(--text)'};font-weight:${diff!==null&&diff<=14?700:400}">
+      </div>`;
+    }).join('');
+    return `<div class="itab-cycle">
+      <div class="itab-cycle-hdr">
+        <input class="itab-cycle-name" value="${esc(c.name)}"
+          onchange="App.updateItabField('${c.id}','name',this.value)"
+          style="background:transparent;border:none;border-bottom:2px solid transparent;font-size:13px;font-weight:700;color:var(--navy);font-family:var(--font);padding:2px 4px;flex:1"
+          onfocus="this.style.borderBottomColor='var(--blue)'"
+          onblur="this.style.borderBottomColor='transparent'">
+        <button onclick="App.deleteItabCycle('${c.id}')" style="background:none;border:none;color:var(--text-3);cursor:pointer;font-size:13px;padding:0 4px" title="Delete cycle">✕</button>
+      </div>
+      <div style="font-size:10px;color:var(--text-3);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Milestone dates — click to edit</div>
+      <div style="display:flex;flex-direction:column;gap:5px">${msDots}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderItabPipelineList(){
+  const el=document.getElementById('itab-pipeline-list');
+  if(!el) return;
+  const pipeline=allInits().filter(i=>ITAB_PIPELINE_STAGES.includes(i.itabStage||''));
+  if(!pipeline.length){el.innerHTML='<span style="color:var(--text-3)">No initiatives currently in ITAB pipeline. Tag initiatives with an ITAB stage to see them here.</span>';return;}
+  const sorted=sortInits(pipeline,'itab');
+  el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px;margin-top:4px">`+
+    sorted.map(i=>{
+      const step=ALL_STEPS.find(s=>s.id===i.stepId);
+      const sc={['business-case']:'#B45309',['prelim-review']:'#DC2626',['exec-approval']:'#5B21B6',['itab-submitted']:'#16A34A','approved':'#003963'}[i.itabStage]||'#818CF8';
+      return `<div style="background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:7px 10px;border-left:3px solid ${sc}">
+        <div style="font-size:11px;font-weight:700;color:var(--text)">${esc(i.name)}</div>
+        <div style="font-size:10px;color:var(--text-3);margin-top:2px">${step?step.label:''}</div>
+        <div style="display:flex;gap:5px;margin-top:4px;flex-wrap:wrap">
+          <span class="itab-tag ${i.itabStage}">📅 ${ITAB_STAGE_LABELS[i.itabStage]||i.itabStage}</span>
+          ${i.itabTarget?`<span class="itab-date">${i.itabTarget}</span>`:''}
+          ${i.priority?`<span class="pri-badge p${i.priority.slice(1)}" style="font-size:8px">${i.priority}</span>`:''}
+        </div>
+      </div>`;
+    }).join('')+`</div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODULE: Mermaid
+═══════════════════════════════════════════════════════════════ */
+const MERMAID_PRESETS = {
+  'pa-flow':`flowchart TD
+  A([Provider submits PA\nMulti-channel: Availity · Epic · FHIR · Phone · Fax]) --> B[Availity auth automation\nPAL · eligibility · auto-response]
+  B --> C{PA required?}
+  C -- No --> Z1([Authorization granted\nExempt / auto-approved])
+  C -- Yes --> D[Predictal case creation\nenGen · Pega]
+  D --> E[DTR — Smile CDR\nMCG questionnaires to EHR]
+  E --> F[Completeness validation\nPredictal rules engine]
+  F -- Fails --> G([RFAI issued\nProvider corrects & resubmits])
+  G --> F
+  F -- Passes --> H[Auth Automation Hub (AAH)\nMCG + custom policy]
+  H -- Auto-approved --> Z1
+  H -- Needs review --> I{Complexity?}
+  I -- Standard --> J[Nurse review queue\nRN scope]
+  I -- Complex/escalated --> K[MD / Physician review\nHigh-acuity cases]
+  J -- Escalate --> K
+  K --> L{Decision}
+  L -- Approved --> M([Authorization issued\nPredictal / PAS response])
+  L -- Denied --> N[Appeals pathway\nIRO / ERISA]
+  M --> O[Service scheduled\nCare delivered]
+  O --> P[Claim adjudication\n837 matched to auth]
+  P --> Q([Case closed\nAudit log finalized])`,
+
+  'autoauth':`flowchart LR
+  A[Eligibility check\nenGen] --> B[Service classification\nCPT / HCPCS mapping]
+  B --> C[MCG criteria\nEvidence-based rules]
+  B --> D[Custom payer policy\nSite-of-care · step therapy · LOB]
+  B --> E[PA-exempt list\nContract agreements]
+  C --> F[Auth Automation Hub (AAH)\nMCG Path · GMM · weighted score]
+  D --> F
+  E --> F
+  F --> G{Confidence\nthreshold}
+  G -- Above threshold --> H([Auto-approve\nAuth issued])
+  G -- Below threshold --> I([Interaction Portal\nRN backline workqueue by LOB])
+  G -- Hard exclusion --> J([Interaction Portal\nMD backline workqueue by LOB])`,
+
+  'cms-api':`sequenceDiagram
+  participant EHR as EHR System
+  participant AX as Axway Gateway
+  participant SCDR as Smile CDR
+  participant CRD as enGen CRD Service
+  participant DTR as DTR App
+  participant PAS as enGen PAS Service
+  participant AAH as Auth Automation Hub
+  participant MCGP as MCG Path
+  participant GMM as MCG GMM
+
+  Note over EHR,GMM: CRD — Coverage Requirements Discovery
+  EHR->>AX: CDS Hooks fired at order entry
+  AX->>SCDR: Route to Smile CDR FHIR endpoint
+  SCDR->>CRD: Validated CDS Hooks payload
+  CRD->>MCGP: Evaluate PA requirement
+  MCGP->>GMM: Retrieve applicable medical policy
+  GMM-->>MCGP: Active policy version
+  MCGP-->>CRD: PA required / not required
+  CRD-->>SCDR: CDS Hooks card
+  SCDR-->>AX: FHIR-conformant response
+  AX-->>EHR: CDS card at order entry
+
+  Note over EHR,DTR: DTR — Documentation Templates
+  EHR->>DTR: Launch SMART on FHIR
+  DTR->>SCDR: Request MCG questionnaire
+  SCDR-->>DTR: Prefilled templates
+  DTR-->>EHR: Documentation for provider
+
+  Note over EHR,GMM: PAS — Prior Authorization Support
+  EHR->>AX: FHIR ClaimRequest
+  AX->>SCDR: Route and validate
+  SCDR->>PAS: Da Vinci PAS IG request
+  PAS->>AAH: Evaluate via Auth Automation Hub
+  AAH->>MCGP: Criteria evaluation
+  MCGP->>GMM: Policy lookup
+  GMM-->>MCGP: Policy returned
+  MCGP-->>AAH: Decision criteria
+  AAH-->>PAS: Approved / pended / denied
+  PAS-->>SCDR: FHIR ClaimResponse
+  SCDR-->>AX: Validated response
+  AX-->>EHR: Auth number or pending status`,
+
+  'clinical-routing':`flowchart TD
+  A[PA case — needs clinical review] --> B{Complexity assessment}
+  B -- Standard complexity\nRN scope --> C[Nurse review queue\nenGen Predictal worklist]
+  B -- High acuity\nComplex comorbidities --> D[MD review queue\nPhysician worklist]
+  C -- Within RN scope --> E{Decision}
+  C -- Exceeds RN scope --> F[Escalation routing\nNurse → MD]
+  F --> D
+  D --> E
+  E -- Approved --> G([Authorization issued])
+  E -- Denied after review --> H[Appeals pathway\nNOD · IRO · ERISA]
+  G --> I[Service delivery\nConcurrent review if inpatient]`,
+
+  'initiatives':''
+};
+
+function buildInitiativesMermaid(){
+  const all=allInits(); if(!all.length) return '// No initiatives loaded yet.';
+  let code='flowchart LR\n';
+  const byStep={};
+  all.forEach(i=>{if(!byStep[i.stepId]) byStep[i.stepId]=[]; byStep[i.stepId].push(i);});
+  Object.entries(byStep).forEach(([sid,inits])=>{
+    const step=ALL_STEPS.find(s=>s.id===sid);
+    if(!step) return;
+    code+=`  ${sid.replace(/-/g,'_')}["${step.label}"]\n`;
+    inits.forEach((ini,i)=>{
+      const nid=`${sid.replace(/-/g,'_')}_i${i}`;
+      const lbl=`${ini.name.slice(0,30)}${ini.name.length>30?'…':''}${ini.lever?' · '+LEVER_LABELS[ini.lever]:''}`;
+      code+=`  ${nid}(["${lbl}"])\n`;
+      code+=`  ${sid.replace(/-/g,'_')} --> ${nid}\n`;
+    });
+  });
+  return code;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODULE: PPTX Export
+═══════════════════════════════════════════════════════════════ */
+async function generatePPTX(){
+  const all=allInits();
+  if(!all.length) return null;
+
+  const pres = new PptxGenJS();
+  pres.layout='LAYOUT_16x9';
+  pres.title='UM Transformation Product Management Journey — Initiative Portfolio';
+  pres.author='Highmark Health UM PM Team';
+
+  const NAV='003963',BLUE='008DD1',GREEN='0CB161',SHADE='006D41',LIGHT='EDF3F8',WHITE='FFFFFF';
+  const DARK='002A4A',MID='2D5470',MUTED='7A9BB5';
+
+  // ── Slide 1: Title ──
+  const s1=pres.addSlide();
+  s1.background={color:NAV};
+  s1.addShape(pres.shapes.RECTANGLE,{x:0,y:0,w:0.08,h:5.625,fill:{color:BLUE}});
+  s1.addShape(pres.shapes.RECTANGLE,{x:0,y:4.8,w:10,h:0.825,fill:{color:BLUE}});
+  s1.addText('UM TRANSFORMATION PM JOURNEY',{x:0.25,y:0.5,w:9.5,h:0.5,fontSize:10,color:MUTED,bold:true,charSpacing:4,fontFace:'Calibri'});
+  s1.addText('Initiative Portfolio',{x:0.25,y:1.1,w:9.5,h:1.1,fontSize:44,color:WHITE,bold:true,fontFace:'Calibri'});
+  s1.addText('Utilization Management Product Team',{x:0.25,y:2.3,w:9.5,h:0.5,fontSize:18,color:'9CD5BA',fontFace:'Calibri'});
+  const {lo,hi}=totalValue();
+  const valStr=fmtVal(lo,hi);
+  const metaLines=[
+    `${all.length} initiatives across ${new Set(all.map(i=>i.stepId)).size} journey steps`,
+    valStr?`Portfolio value: ${valStr}`:'',
+    `Generated: ${new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}`,
+  ].filter(Boolean);
+  s1.addText(metaLines.map((l,i)=>({text:l,options:{breakLine:i<metaLines.length-1}})),{x:0.25,y:4.85,w:9.5,h:0.7,fontSize:11,color:'rgba(255,255,255,0.7)',fontFace:'Calibri',valign:'middle'});
+
+  // ── Slide 2: Portfolio by financial lever ──
+  const s2=pres.addSlide();
+  s2.background={color:LIGHT};
+  s2.addShape(pres.shapes.RECTANGLE,{x:0,y:0,w:10,h:0.72,fill:{color:NAV}});
+  s2.addText('Portfolio by financial lever',{x:0.3,y:0,w:9.4,h:0.72,fontSize:20,color:WHITE,bold:true,fontFace:'Calibri',valign:'middle',margin:0});
+  const leverOrder=['c2v','admin','mbr','prv','aso'];
+  const levColors={c2v:'1E40AF',admin:'065F46',mbr:'B45309',prv:'5B21B6',aso:'9D174D'};
+  const levBg={c2v:'DBEAFE',admin:'D1FAE5',mbr:'FEF3C7',prv:'EDE9FE',aso:'FCE7F3'};
+  const levLabels={c2v:'C2V — Customer Value',admin:'Admin savings',mbr:'Member experience',prv:'Provider experience',aso:'ASO buyup'};
+  const levCounts={}; leverOrder.forEach(l=>{levCounts[l]=all.filter(i=>i.lever===l);});
+  leverOrder.forEach((l,i)=>{
+    const x=0.3+(i*1.88),y=1.0,w=1.72,h=1.6;
+    s2.addShape(pres.shapes.RECTANGLE,{x,y,w,h,fill:{color:levBg[l]},line:{color:levColors[l],pt:1.5}});
+    s2.addText(levLabels[l],{x,y:y+0.12,w,h:0.4,fontSize:10,color:levColors[l],bold:true,align:'center',fontFace:'Calibri'});
+    s2.addText(String(levCounts[l].length),{x,y:y+0.55,w,h:0.7,fontSize:38,color:levColors[l],bold:true,align:'center',fontFace:'Calibri'});
+    s2.addText('initiatives',{x,y:y+1.2,w,h:0.3,fontSize:9,color:levColors[l],align:'center',fontFace:'Calibri'});
+    const lv=levCounts[l].reduce((s,i)=>({lo:s.lo+(+i.valueLow||0),hi:s.hi+(+i.valueHigh||0)}),{lo:0,hi:0});
+    if(lv.lo||lv.hi) s2.addText(fmtVal(lv.lo,lv.hi),{x,y:y+1.52,w,h:0.2,fontSize:8,color:levColors[l],align:'center',fontFace:'Calibri'});
+  });
+  // Priorities breakdown
+  s2.addShape(pres.shapes.RECTANGLE,{x:0.3,y:2.85,w:9.4,h:0.4,fill:{color:NAV}});
+  s2.addText('By priority',{x:0.3,y:2.85,w:9.4,h:0.4,fontSize:11,color:WHITE,bold:true,valign:'middle',margin:{left:8},fontFace:'Calibri'});
+  ['P1','P2','P3','P4'].forEach((p,i)=>{
+    const cnt=all.filter(a=>(a.priority||'')===p).length;
+    const colors={P1:'EF4444',P2:'F59E0B',P3:'3B82F6',P4:MUTED};
+    s2.addShape(pres.shapes.RECTANGLE,{x:0.3+(i*2.4),y:3.35,w:2.2,h:0.8,fill:{color:'F8FAFC'},line:{color:colors[p],pt:1.5}});
+    s2.addText(`${p}: ${cnt} initiative${cnt!==1?'s':''}`,{x:0.3+(i*2.4),y:3.35,w:2.2,h:0.8,fontSize:12,color:colors[p],bold:true,align:'center',valign:'middle',fontFace:'Calibri'});
+  });
+  s2.addText('© Highmark Health · Utilization Management · Confidential',{x:0.3,y:5.2,w:9.4,h:0.3,fontSize:8,color:MUTED,fontFace:'Calibri'});
+
+  // ── Slide 3+: One slide per lever (if has items) ──
+  leverOrder.filter(l=>levCounts[l].length>0).forEach(l=>{
+    const levInits=sortInits(levCounts[l],'priority');
+    const s=pres.addSlide();
+    s.background={color:'F8FAFC'};
+    s.addShape(pres.shapes.RECTANGLE,{x:0,y:0,w:10,h:0.72,fill:{color:levColors[l]}});
+    s.addText(levLabels[l]+' initiatives',{x:0.3,y:0,w:9.4,h:0.72,fontSize:20,color:WHITE,bold:true,valign:'middle',margin:0,fontFace:'Calibri'});
+    const itemsPerSlide=6;
+    levInits.slice(0,itemsPerSlide).forEach((ini,i)=>{
+      const col=i%2,row=Math.floor(i/2);
+      const x=0.3+(col*4.85),y=0.9+(row*1.45),w=4.6,h=1.3;
+      s.addShape(pres.shapes.RECTANGLE,{x,y,w,h,fill:{color:WHITE},line:{color:'E2E8F0',pt:0.5}});
+      s.addShape(pres.shapes.RECTANGLE,{x,y,w:0.06,h,fill:{color:levColors[l]}});
+      const step=ALL_STEPS.find(st=>st.id===ini.stepId);
+      // Health indicator dot in top-right corner
+      const hltDotColor={ok:'16A34A',risk:'D97706',blocked:'DC2626'};
+      if(ini.health && hltDotColor[ini.health]){
+        s.addShape(pres.shapes.OVAL,{x:x+w-0.22,y:y+0.08,w:0.14,h:0.14,fill:{color:hltDotColor[ini.health]}});
+      }
+      s.addText(ini.name.slice(0,48)+(ini.name.length>48?'…':''),{x:x+0.12,y:y+0.08,w:w-0.44,h:0.38,fontSize:11,color:DARK,bold:true,fontFace:'Calibri'});
+      s.addText(step?step.label:'',{x:x+0.12,y:y+0.44,w:w-0.2,h:0.22,fontSize:9,color:MUTED,fontFace:'Calibri'});
+      const detailParts=[];
+      if(ini.priority) detailParts.push(ini.priority);
+      const v=fmtVal(+ini.valueLow||0,+ini.valueHigh||0); if(v) detailParts.push(v);
+      if(ini.horizon){const hl={now:'Now',next:'Next Qtr',later:'Later',done:'Done'};detailParts.push(hl[ini.horizon]||ini.horizon);}
+      if(ini.owner) detailParts.push(ini.owner);
+      if(detailParts.length) s.addText(detailParts.join(' · '),{x:x+0.12,y:y+0.64,w:w-0.2,h:0.22,fontSize:9,color:MID,fontFace:'Calibri'});
+      const statusColors={active:GREEN,review:'B45309',planned:BLUE,complete:SHADE};
+      const healthLabel={ok:'On track',risk:'At risk',blocked:'Blocked'};
+      const statusLine=ini.status.toUpperCase()+(ini.health?'  ·  '+healthLabel[ini.health]:'');
+      s.addText(statusLine,{x:x+0.12,y:y+0.88,w:w-0.2,h:0.22,fontSize:8,color:ini.health==='blocked'?'DC2626':ini.health==='risk'?'D97706':statusColors[ini.status]||MUTED,bold:true,fontFace:'Calibri'});
+      if(ini.desc) s.addText(ini.desc.slice(0,80)+(ini.desc.length>80?'…':''),{x:x+0.12,y:y+1.06,w:w-0.2,h:0.2,fontSize:8,color:MUTED,fontFace:'Calibri'});
+    });
+    if(levInits.length>itemsPerSlide){
+      s.addText(`+ ${levInits.length-itemsPerSlide} more ${levLabels[l]} initiatives`,{x:0.3,y:5.1,w:9.4,h:0.3,fontSize:10,color:MUTED,italic:true,fontFace:'Calibri'});
+    }
+    s.addText('© Highmark Health · Utilization Management · Confidential',{x:0.3,y:5.3,w:9.4,h:0.22,fontSize:8,color:MUTED,fontFace:'Calibri'});
+  });
+
+  // ── Health & horizon dashboard slide ──
+  const hasHealthData = all.some(i=>i.health||i.horizon);
+  if(hasHealthData){
+    const sh=pres.addSlide();
+    sh.background={color:'F8FAFC'};
+    sh.addShape(pres.shapes.RECTANGLE,{x:0,y:0,w:10,h:0.72,fill:{color:'1E293B'}});
+    sh.addText('Health & horizon dashboard',{x:0.3,y:0,w:9.4,h:0.72,fontSize:20,color:WHITE,bold:true,valign:'middle',margin:0,fontFace:'Calibri'});
+
+    // Health summary — left half
+    sh.addShape(pres.shapes.RECTANGLE,{x:0.3,y:0.88,w:4.5,h:0.36,fill:{color:'1E293B'}});
+    sh.addText('Initiative health',{x:0.3,y:0.88,w:4.5,h:0.36,fontSize:11,color:WHITE,bold:true,valign:'middle',margin:{left:8},fontFace:'Calibri'});
+    const hltGroups=[{k:'ok',label:'On track',color:'16A34A'},{k:'risk',label:'At risk',color:'D97706'},{k:'blocked',label:'Blocked',color:'DC2626'}];
+    hltGroups.forEach((hg,i)=>{
+      const cnt=all.filter(a=>a.health===hg.k).length;
+      const x=0.3+(i*1.52),y=1.34,w=1.38,h=1.2;
+      sh.addShape(pres.shapes.RECTANGLE,{x,y,w,h,fill:{color:WHITE},line:{color:hg.color,pt:2}});
+      sh.addShape(pres.shapes.OVAL,{x:x+(w/2)-0.1,y:y+0.12,w:0.2,h:0.2,fill:{color:hg.color}});
+      sh.addText(String(cnt),{x,y:y+0.38,w,h:0.5,fontSize:32,color:hg.color,bold:true,align:'center',fontFace:'Calibri'});
+      sh.addText(hg.label,{x,y:y+0.88,w,h:0.25,fontSize:9,color:hg.color,align:'center',bold:true,fontFace:'Calibri'});
+    });
+    const noHealth=all.filter(a=>!a.health).length;
+    if(noHealth){sh.addText(`${noHealth} not yet tagged`,{x:0.3,y:2.62,w:4.5,h:0.2,fontSize:8,color:MUTED,italic:true,fontFace:'Calibri'});}
+
+    // Horizon summary — right half
+    sh.addShape(pres.shapes.RECTANGLE,{x:5.2,y:0.88,w:4.5,h:0.36,fill:{color:'1E293B'}});
+    sh.addText('Initiative horizon',{x:5.2,y:0.88,w:4.5,h:0.36,fontSize:11,color:WHITE,bold:true,valign:'middle',margin:{left:8},fontFace:'Calibri'});
+    const horGroups=[{k:'now',label:'Now',color:'16A34A'},{k:'next',label:'Next Qtr',color:'CA8A04'},{k:'later',label:'Later',color:'64748B'},{k:'done',label:'Done',color:'94A3B8'}];
+    horGroups.forEach((hg,i)=>{
+      const cnt=all.filter(a=>a.horizon===hg.k).length;
+      const x=5.2+(i*1.14),y=1.34,w=1.0,h=1.2;
+      sh.addShape(pres.shapes.RECTANGLE,{x,y,w,h,fill:{color:WHITE},line:{color:hg.color,pt:2}});
+      sh.addText(String(cnt),{x,y:y+0.22,w,h:0.5,fontSize:28,color:hg.color,bold:true,align:'center',fontFace:'Calibri'});
+      sh.addText(hg.label,{x,y:y+0.82,w,h:0.3,fontSize:8,color:hg.color,align:'center',bold:true,fontFace:'Calibri'});
+    });
+    const noHorizon=all.filter(a=>!a.horizon).length;
+    if(noHorizon){sh.addText(`${noHorizon} not yet tagged`,{x:5.2,y:2.62,w:4.5,h:0.2,fontSize:8,color:MUTED,italic:true,fontFace:'Calibri'});}
+
+    // Blocked/at-risk list
+    const atRisk=all.filter(i=>i.health==='blocked'||i.health==='risk').sort((a,b)=>(a.health==='blocked'?0:1)-(b.health==='blocked'?0:1));
+    if(atRisk.length){
+      sh.addShape(pres.shapes.RECTANGLE,{x:0.3,y:2.95,w:9.4,h:0.32,fill:{color:'1E293B'}});
+      sh.addText('Initiatives needing attention',{x:0.3,y:2.95,w:9.4,h:0.32,fontSize:10,color:WHITE,bold:true,valign:'middle',margin:{left:8},fontFace:'Calibri'});
+      atRisk.slice(0,6).forEach((ini,i)=>{
+        const col=i%3, row=Math.floor(i/3);
+        const x=0.3+(col*3.15), y=3.36+(row*0.55), w=2.95;
+        const dotColor=ini.health==='blocked'?'DC2626':'D97706';
+        const step=ALL_STEPS.find(s=>s.id===ini.stepId);
+        sh.addShape(pres.shapes.OVAL,{x,y:y+0.06,w:0.1,h:0.1,fill:{color:dotColor}});
+        sh.addText(ini.name.slice(0,32)+(ini.name.length>32?'…':''),{x:x+0.16,y,w:w-0.2,h:0.22,fontSize:9,color:DARK,bold:true,fontFace:'Calibri',margin:0});
+        sh.addText((step?step.label:'')+(ini.health==='blocked'?' · Blocked':' · At risk'),{x:x+0.16,y:y+0.24,w:w-0.2,h:0.2,fontSize:8,color:dotColor,fontFace:'Calibri',margin:0});
+      });
+      if(atRisk.length>6) sh.addText(`+ ${atRisk.length-6} more`,{x:0.3,y:4.5,w:9.4,h:0.2,fontSize:8,color:MUTED,italic:true,fontFace:'Calibri'});
+    }
+    sh.addText('© Highmark Health · Utilization Management · Confidential',{x:0.3,y:5.3,w:9.4,h:0.22,fontSize:8,color:MUTED,fontFace:'Calibri'});
+  }
+
+  // ── ITAB readiness slide ──
+  const itabPipeline=all.filter(i=>ITAB_PIPELINE_STAGES.includes(i.itabStage||''));
+  if(itabPipeline.length){
+    const ITAB_COLOR='4338CA'; const ITAB_LIGHT_PPT='EEF2FF'; const ITAB_ACCENT='818CF8';
+    const stageColors={'business-case':'B45309','prelim-review':'DC2626','exec-approval':'5B21B6','itab-submitted':'16A34A','approved':'003963'};
+    const si=pres.addSlide();
+    si.background={color:ITAB_LIGHT_PPT};
+    si.addShape(pres.shapes.RECTANGLE,{x:0,y:0,w:10,h:0.72,fill:{color:ITAB_COLOR}});
+    si.addText('ITAB Readiness — Initiative Pipeline',{x:0.3,y:0,w:9.4,h:0.72,fontSize:20,color:WHITE,bold:true,valign:'middle',margin:0,fontFace:'Calibri'});
+    // Stage counts bar
+    const stageSummary=ITAB_PIPELINE_STAGES.map(s=>({s,cnt:itabPipeline.filter(i=>i.itabStage===s).length,label:ITAB_STAGE_LABELS[s]})).filter(x=>x.cnt>0);
+    stageSummary.forEach((sg,i)=>{
+      const x=0.3+(i*1.94),y=0.86,w=1.74,h=0.9;
+      si.addShape(pres.shapes.RECTANGLE,{x,y,w,h,fill:{color:WHITE},line:{color:stageColors[sg.s]||ITAB_ACCENT,pt:1.5}});
+      si.addText(String(sg.cnt),{x,y:y+0.08,w,h:0.45,fontSize:28,color:stageColors[sg.s]||ITAB_ACCENT,bold:true,align:'center',fontFace:'Calibri'});
+      si.addText(sg.label,{x,y:y+0.56,w,h:0.28,fontSize:8,color:stageColors[sg.s]||ITAB_ACCENT,align:'center',bold:true,fontFace:'Calibri'});
+    });
+    // Pipeline items by cycle
+    const byCycle={};
+    itabPipeline.forEach(i=>{const k=i.itabTarget||'No cycle set';if(!byCycle[k])byCycle[k]=[];byCycle[k].push(i);});
+    const cycleKeys=Object.keys(byCycle).sort();
+    let yPos=1.94; const maxItems=8; let itemCount=0;
+    si.addShape(pres.shapes.RECTANGLE,{x:0.3,y:yPos-0.3,w:9.4,h:0.3,fill:{color:ITAB_COLOR}});
+    si.addText('Initiatives by target cycle',{x:0.3,y:yPos-0.3,w:9.4,h:0.3,fontSize:10,color:WHITE,bold:true,valign:'middle',margin:{left:8},fontFace:'Calibri'});
+    cycleKeys.forEach(cycle=>{
+      if(itemCount>=maxItems) return;
+      si.addText(cycle,{x:0.3,y:yPos,w:2.0,h:0.22,fontSize:9,color:ITAB_COLOR,bold:true,fontFace:'Calibri'});
+      byCycle[cycle].slice(0,4).forEach((ini,j)=>{
+        if(itemCount>=maxItems) return;
+        const step=ALL_STEPS.find(s=>s.id===ini.stepId);
+        const sc=stageColors[ini.itabStage]||MUTED;
+        si.addShape(pres.shapes.OVAL,{x:2.4+(j*1.88),y:yPos+0.05,w:0.1,h:0.1,fill:{color:sc}});
+        si.addText((ini.name.slice(0,22)+(ini.name.length>22?'…':'')),{x:2.55+(j*1.88),y:yPos,w:1.7,h:0.22,fontSize:8,color:DARK,fontFace:'Calibri'});
+        itemCount++;
+      });
+      yPos+=0.32;
+    });
+    if(itabPipeline.length>maxItems) si.addText(`+ ${itabPipeline.length-maxItems} more initiatives in pipeline`,{x:0.3,y:4.9,w:9.4,h:0.2,fontSize:9,color:MUTED,italic:true,fontFace:'Calibri'});
+    // Next milestones from roster
+    const today=new Date();
+    const upcoming=[]; itabCycles.forEach(c=>c.milestones.forEach(m=>{if(!m.date)return;const d=new Date(m.date);const diff=Math.round((d-today)/(1000*60*60*24));if(diff>=0&&diff<=60)upcoming.push({...m,cycle:c.name,diff});}));
+    upcoming.sort((a,b)=>a.diff-b.diff);
+    if(upcoming.length){
+      si.addShape(pres.shapes.RECTANGLE,{x:0.3,y:4.5,w:9.4,h:0.25,fill:{color:'1E293B'}});
+      si.addText('Upcoming milestones',{x:0.3,y:4.5,w:9.4,h:0.25,fontSize:9,color:WHITE,bold:true,valign:'middle',margin:{left:8},fontFace:'Calibri'});
+      upcoming.slice(0,4).forEach((m,i)=>{
+        si.addText(`${m.date}  ${m.label} — ${m.cycle}`,{x:0.3+(i*2.4),y:4.8,w:2.3,h:0.2,fontSize:8,color:m.diff<=7?'DC2626':m.diff<=14?'B45309':DARK,bold:m.diff<=14,fontFace:'Calibri'});
+      });
+    }
+    si.addText('© Highmark Health · Utilization Management · Confidential',{x:0.3,y:5.3,w:9.4,h:0.22,fontSize:8,color:MUTED,fontFace:'Calibri'});
+  }
+
+  // ── Final slide: Journey map summary ──
+  const sf=pres.addSlide();
+  sf.background={color:NAV};
+  sf.addShape(pres.shapes.RECTANGLE,{x:0,y:0,w:0.08,h:5.625,fill:{color:BLUE}});
+  sf.addText('UM Journey Coverage',{x:0.25,y:0.4,w:9.5,h:0.8,fontSize:32,color:WHITE,bold:true,fontFace:'Calibri'});
+  sf.addText('Steps with active product initiatives',{x:0.25,y:1.2,w:9.5,h:0.4,fontSize:14,color:'9CD5BA',fontFace:'Calibri'});
+  const covSteps=ALL_STEPS.filter(s=>stepInits(s.id).length>0);
+  const colW=4.6;
+  covSteps.slice(0,10).forEach((step,i)=>{
+    const col=Math.floor(i/5), row=i%5;
+    const x=0.25+(col*(colW+0.3)), y=1.8+(row*0.6);
+    const inits=stepInits(step.id);
+    const topLev=inits.map(i=>i.lever).filter(Boolean)[0];
+    const dot=topLev?levColors[topLev]:BLUE;
+    sf.addShape(pres.shapes.OVAL,{x,y:y+0.06,w:0.14,h:0.14,fill:{color:dot}});
+    sf.addText(step.label,{x:x+0.2,y,w:colW-0.2,h:0.25,fontSize:10,color:WHITE,bold:true,fontFace:'Calibri',margin:0});
+    sf.addText(`${inits.length} initiative${inits.length!==1?'s':''}`,{x:x+0.2,y:y+0.26,w:colW-0.2,h:0.2,fontSize:8,color:'9CD5BA',fontFace:'Calibri',margin:0});
+  });
+  sf.addText('© Highmark Health · Utilization Management · Confidential',{x:0.25,y:5.25,w:9.5,h:0.25,fontSize:8,color:MUTED,fontFace:'Calibri'});
+
+  return pres;
+}
+
+function normItabStage(s){
+  if(!s) return '';
+  const v=(s+'').toLowerCase().trim().replace(/[\s_]/g,'-');
+  if(['business-case','prelim-review','exec-approval','itab-submitted','approved','not-pursuing','ideation'].includes(v)) return v;
+  if(v.includes('business')||v.includes('bc')) return 'business-case';
+  if(v.includes('prelim')||v.includes('pre-review')) return 'prelim-review';
+  if(v.includes('exec')||v.includes('sponsor')) return 'exec-approval';
+  if(v.includes('submit')||v.includes('itab-sub')) return 'itab-submitted';
+  if(v.includes('approv')||v.includes('funded')||v.includes('approved')) return 'approved';
+  if(v.includes('not')||v.includes('decline')||v.includes('cancel')) return 'not-pursuing';
+  return '';
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODULE: Persistence
+═══════════════════════════════════════════════════════════════ */
+function logChange(action,stepId,initName,detail){
+  const step=ALL_STEPS.find(s=>s.id===stepId);
+  changelog.unshift({ts:new Date().toISOString(),action,stepId,stepLabel:step?step.label:stepId,initName,detail});
+  if(changelog.length>200) changelog.length=200;
+  try{localStorage.setItem('pa_journey_v5_log',JSON.stringify(changelog));}catch(e){}
+}
+function persist(){
+  try{localStorage.setItem('pa_journey_v5',JSON.stringify(initiatives));}catch(e){}
+  try{localStorage.setItem('pa_journey_v5_itab',JSON.stringify(itabCycles));}catch(e){}
+}
+function load(){
+  try{const s=localStorage.getItem('pa_journey_v5');if(s)initiatives=JSON.parse(s);}catch(e){}
+  try{const s=localStorage.getItem('pa_journey_v5_itab');if(s)itabCycles=JSON.parse(s);else itabCycles=JSON.parse(JSON.stringify(DEFAULT_ITAB_CYCLES));}catch(e){itabCycles=JSON.parse(JSON.stringify(DEFAULT_ITAB_CYCLES));}
+  try{const s=localStorage.getItem('pa_journey_v5_log');if(s)changelog=JSON.parse(s);}catch(e){}
+  try{const d=new URL(window.location.href).searchParams.get('data');if(d){initiatives=JSON.parse(atob(d));persist();}}catch(e){}
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODULE: Import helpers
+═══════════════════════════════════════════════════════════════ */
+function resolveTag(tags){
+  if(!tags||!tags.length) return null;
+  const norm=tags.map(t=>t.toLowerCase().trim().replace(/\s+/g,'-'));
+  for(const t of norm){if(TAG_MAP[t]) return TAG_MAP[t][0];}
+  for(const t of norm){const k=Object.keys(TAG_MAP).find(k=>k.includes(t)||t.includes(k));if(k) return TAG_MAP[k][0];}
+  return null;
+}
+function normStatus(s){
+  const v=(s||'').toLowerCase().replace(/[\s_-]/g,'');
+  if(v.includes('active')||v.includes('progress')||v.includes('ongoing')) return 'active';
+  if(v.includes('review')||v.includes('hold')) return 'review';
+  if(v.includes('complet')||v.includes('done')||v.includes('closed')) return 'complete';
+  return 'planned';
+}
+function normPriority(p){
+  if(!p) return '';
+  const v=(p+'').toUpperCase().trim();
+  if(['P1','P2','P3','P4'].includes(v)) return v;
+  if(v==='CRITICAL'||v==='1') return 'P1';
+  if(v==='HIGH'||v==='2') return 'P2';
+  if(v==='MEDIUM'||v==='MED'||v==='3') return 'P3';
+  if(v==='LOW'||v==='4') return 'P4';
+  return '';
+}
+function normLever(l){
+  if(!l) return '';
+  const v=(l+'').toLowerCase().trim().replace(/[\s-]/g,'');
+  if(['c2v','admin','mbr','prv','aso'].includes(v)) return v;
+  if(v.includes('customer')&&(v.includes('value')||v.includes('creat'))) return 'c2v';
+  if(v.includes('medical')&&v.includes('cost')) return 'c2v';
+  if(v.includes('cost')&&v.includes('value')) return 'c2v';
+  if(v.includes('c2v')) return 'c2v';
+  if(v.includes('admin')||v.includes('cost')) return 'admin';
+  if(v.includes('member')) return 'mbr';
+  if(v.includes('provider')) return 'prv';
+  if(v.includes('aso')||v.includes('buyup')||v.includes('revenue')) return 'aso';
+  return '';
+}
+function normHorizon(h){
+  if(!h) return '';
+  const v=(h+'').toLowerCase().trim().replace(/[\s_-]/g,'');
+  if(v==='now'||v.includes('thisquarter')||v.includes('current')||v==='q1'||v==='q2'||v==='q3'||v==='q4') return 'now';
+  if(v==='next'||v.includes('nextquarter')||v.includes('upcoming')) return 'next';
+  if(v==='later'||v.includes('future')||v.includes('backlog')||v.includes('h2')||v.includes('fy')) return 'later';
+  if(v==='done'||v.includes('complete')||v.includes('delivered')) return 'done';
+  return '';
+}
+function normHealth(h){
+  if(!h) return '';
+  const v=(h+'').toLowerCase().trim().replace(/[\s_-]/g,'');
+  if(v==='ok'||v.includes('ontrack')||v.includes('green')||v==='good') return 'ok';
+  if(v==='risk'||v.includes('atrisk')||v.includes('yellow')||v.includes('amber')||v.includes('caution')) return 'risk';
+  if(v==='blocked'||v.includes('block')||v.includes('red')||v.includes('stop')) return 'blocked';
+  return '';
+}
+function parseCSV(txt){
+  const lines=txt.split(/\r?\n/).filter(l=>l.trim());
+  if(lines.length<2) return [];
+  const headers=splitRow(lines[0]);
+  return lines.slice(1).map(l=>{const v=splitRow(l);const o={};headers.forEach((h,i)=>o[h.trim()]=v[i]||'');return o;}).filter(o=>Object.values(o).some(v=>v.trim()));
+}
+function splitRow(row){const r=[];let c='';let q=false;for(const ch of row){if(ch==='"'){q=!q;}else if(ch===','&&!q){r.push(c.trim());c='';}else c+=ch;}r.push(c.trim());return r;}
+function buildPrev(items,src){
+  return items.map(i=>{
+    const sl=i.stepId?ALL_STEPS.find(s=>s.id===i.stepId):null;
+    const itabPart=[i.itabStage?ITAB_STAGE_LABELS[i.itabStage]:'',i.itabTarget].filter(Boolean).join(' → ');
+    const meta=[i.priority,i.lever?LEVER_LABELS[i.lever]:'',i.horizon?HOR_LABELS[i.horizon]:'',i.health?HLT_LABELS[i.health]:'',itabPart,fmtVal(+i.valueLow||0,+i.valueHigh||0)].filter(Boolean).join(' · ');
+    return `<div class="prev-item"><strong>${esc(i.name)}</strong> <span class="stag ${src}" style="margin-left:4px">${src}</span> <span class="spill ${i.status}" style="margin-left:3px">${i.status}</span><br>
+    <span style="color:var(--text-3)">→ ${sl?sl.label:i.stepId||'unassigned'}</span>${meta?` · <span style="color:var(--shade)">${meta}</span>`:''}</div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODULE: App — public API
+═══════════════════════════════════════════════════════════════ */
+const App = {
+  selectStep(id){ selectStep(id); },
+  closePanel(){ document.getElementById('panel').classList.add('closed'); selectedStep=null; document.querySelectorAll('.node').forEach(n=>n.classList.remove('selected')); },
+
+  showChangelog(stepId){
+    const step=ALL_STEPS.find(s=>s.id===stepId);
+    const entries=changelog.filter(e=>e.stepId===stepId);
+    const fmtTime=ts=>{const d=new Date(ts);return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' at '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});};
+    const aLabel={add:'Added',edit:'Edited',del:'Removed'};
+    const dotCls={add:'add',edit:'edit',del:'del'};
+    const rows=entries.length?entries.map(e=>`<div class="cl-entry"><div class="cl-dot ${dotCls[e.action]||''}"></div><div class="cl-body"><strong>${esc(e.initName)}</strong><span style="color:var(--text-3);font-size:9px;margin-left:5px;font-weight:500">${aLabel[e.action]||e.action}</span>${e.detail?`<div style="color:var(--text-3);font-size:9.5px;margin-top:2px;line-height:1.4">${esc(e.detail)}</div>`:''}<div class="cl-time">${fmtTime(e.ts)}</div></div></div>`).join(''):'<p style="font-size:11px;color:var(--text-3);padding:20px 0;text-align:center">No changes recorded yet.<br><span style="font-size:10px">Changes to initiatives on this step will appear here.</span></p>';
+    document.getElementById('panel-inner').innerHTML=`<div class="pnl-hdr" style="border-radius:0"><div><div class="pnl-title">Change log</div><div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:3px;letter-spacing:.02em">${esc(step?step.label:stepId)} · ${entries.length} event${entries.length!==1?'s':''}</div></div><button class="pnl-close" onclick="selectStep('${stepId}')">←</button></div><div class="pnl-body"><div class="changelog">${rows}</div></div>`;
+    document.getElementById('panel').classList.remove('closed');
+  },
+
+  showChangelog(stepId){
+    const step=ALL_STEPS.find(s=>s.id===stepId);
+    const entries=changelog.filter(e=>e.stepId===stepId);
+    const fmtTime=ts=>{const d=new Date(ts);return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});};
+    const aLabel={add:'Added',edit:'Edited',del:'Removed'};
+    const dotCls={add:'add',edit:'edit',del:'del'};
+    const rows=entries.length?entries.map(e=>`<div class="cl-entry"><div class="cl-dot ${dotCls[e.action]||''}"></div><div class="cl-body"><strong>${esc(e.initName)}</strong><span style="color:var(--text-3);font-size:9px;margin-left:5px">${aLabel[e.action]||e.action}</span>${e.detail?`<div style="color:var(--text-3);font-size:9.5px;margin-top:2px">${esc(e.detail)}</div>`:''}<div class="cl-time">${fmtTime(e.ts)}</div></div></div>`).join(''):'<p style="font-size:11px;color:var(--text-3);padding:12px 0;text-align:center">No changes recorded yet.</p>';
+    document.getElementById('panel-inner').innerHTML=`<div class="pnl-hdr" style="border-radius:0"><div><div class="pnl-title">Change log</div><div style="font-size:10px;color:rgba(255,255,255,.45);margin-top:3px">${esc(step?step.label:stepId)} · ${entries.length} event${entries.length!==1?'s':''}</div></div><button class="pnl-close" onclick="selectStep('${stepId}')">←</button></div><div class="pnl-body"><div class="changelog">${rows}</div></div>`;
+    document.getElementById('panel').classList.remove('closed');
+  },
+  toggleForm(){
+    const aform=document.getElementById('aform'); if(!aform) return;
+    const willOpen=!aform.classList.contains('open');
+    aform.classList.toggle('open');
+    if(willOpen){
+      const t=document.getElementById('aform-title'); if(t) t.textContent='Add initiative';
+      const ei=document.getElementById('f-edit-idx'); if(ei) ei.value='';
+    }
+  },
+
+  saveInit(id){
+    const name=document.getElementById('f-name').value.trim(); if(!name) return;
+    const eidxEl=document.getElementById('f-edit-idx');
+    const editIdx=eidxEl?eidxEl.value:''; const isEdit=editIdx!=='';
+    const obj={name,owner:document.getElementById('f-owner').value.trim(),status:document.getElementById('f-status').value,priority:document.getElementById('f-priority').value,horizon:document.getElementById('f-horizon').value,health:document.getElementById('f-health').value,itabStage:document.getElementById('f-itab-stage').value,itabTarget:document.getElementById('f-itab-target').value.trim(),lever:document.getElementById('f-lever').value,valueLow:document.getElementById('f-vlo').value?+document.getElementById('f-vlo').value:0,valueHigh:document.getElementById('f-vhi').value?+document.getElementById('f-vhi').value:0,desc:document.getElementById('f-desc').value.trim(),code:(document.getElementById('f-code').value.trim().toUpperCase()||'INI'),tags:document.getElementById('f-tags').value.split(',').map(t=>t.trim()).filter(Boolean),source:isEdit?(initiatives[id]&&initiatives[id][+editIdx]&&initiatives[id][+editIdx].source||'manual'):'manual'};
+    if(!initiatives[id]) initiatives[id]=[];
+    if(isEdit){
+      const old=initiatives[id][+editIdx]||{}; initiatives[id][+editIdx]=obj;
+      const diffs=[];
+      if(old.name!==obj.name) diffs.push(`name → "${obj.name}"`);
+      if(old.status!==obj.status) diffs.push(`status: ${old.status}→${obj.status}`);
+      if(old.priority!==obj.priority) diffs.push(`priority: ${old.priority||'—'}→${obj.priority||'—'}`);
+      if(old.horizon!==obj.horizon) diffs.push(`horizon: ${old.horizon||'—'}→${obj.horizon||'—'}`);
+      if(old.health!==obj.health) diffs.push(`health: ${old.health||'—'}→${obj.health||'—'}`);
+      if(old.itabStage!==obj.itabStage) diffs.push(`ITAB: ${old.itabStage||'—'}→${obj.itabStage||'—'}`);
+      if(old.lever!==obj.lever) diffs.push(`lever: ${old.lever||'—'}→${obj.lever||'—'}`);
+      logChange('edit',id,obj.name,diffs.length?diffs.join(' · '):'Fields updated');
+    } else {
+      initiatives[id].push(obj);
+      logChange('add',id,obj.name,`Added${obj.lever?' · '+obj.lever:''}${obj.priority?' · '+obj.priority:''}`);
+    }
+    persist(); renderFlow(); selectStep(id);
+  },
+
+  editInit(id,idx){
+    var ini=initiatives[id]&&initiatives[id][idx]; if(!ini) return;
+    const t=document.getElementById('aform-title'); if(t) t.textContent='Edit initiative';
+    const ei=document.getElementById('f-edit-idx'); if(ei) ei.value=idx;
+    document.getElementById('f-name').value=ini.name||'';
+    document.getElementById('f-owner').value=ini.owner||'';
+    document.getElementById('f-status').value=ini.status||'planned';
+    document.getElementById('f-priority').value=ini.priority||'';
+    document.getElementById('f-horizon').value=ini.horizon||'';
+    document.getElementById('f-health').value=ini.health||'';
+    document.getElementById('f-itab-stage').value=ini.itabStage||'';
+    document.getElementById('f-itab-target').value=ini.itabTarget||'';
+    document.getElementById('f-lever').value=ini.lever||'';
+    document.getElementById('f-vlo').value=ini.valueLow||'';
+    document.getElementById('f-vhi').value=ini.valueHigh||'';
+    document.getElementById('f-desc').value=ini.desc||'';
+    document.getElementById('f-code').value=ini.code||'';
+    document.getElementById('f-tags').value=(ini.tags||[]).join(', ');
+    const aform=document.getElementById('aform');
+    if(!aform.classList.contains('open')) aform.classList.add('open');
+    aform.scrollIntoView({behavior:'smooth',block:'nearest'});
+  },
+
+  delInit(id,idx){
+    var ini=initiatives[id]&&initiatives[id][idx];
+    if(ini) logChange('del',id,ini.name,'Removed from journey map');
+    initiatives[id].splice(idx,1);
+    if(!initiatives[id].length) delete initiatives[id];
+    persist(); renderFlow(); selectStep(id);
+  },
+
+  setFilter(f,btn){
+    if(activeFilter===f){activeFilter=null;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));}
+    else{activeFilter=f;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));btn.classList.add('on');}
+    renderFlow(); if(selectedStep) selectStep(selectedStep);
+  },
+
+  setSort(v){ sortMode=v; renderFlow(); if(selectedStep) selectStep(selectedStep); },
+  setPortfolioSort(v){ portfolioSort=v; renderPortfolio(); },
+
+  openModal(id){ document.getElementById(id).classList.add('open'); },
+  closeModal(id){ document.getElementById(id).classList.remove('open'); },
+
+  showExport(){ document.getElementById('export-code').textContent=JSON.stringify(initiatives,null,2); App.openModal('modal-export'); },
+  copyJson(){
+    navigator.clipboard.writeText(JSON.stringify(initiatives,null,2)).then(()=>{
+      const b=document.querySelector('#modal-export .mb.blue'); b.textContent='Copied!'; setTimeout(()=>b.textContent='Copy JSON',1500);
+    });
+  },
+  copyLink(){
+    const enc=btoa(JSON.stringify(initiatives));
+    const url=window.location.href.split('?')[0]+'?data='+enc;
+    navigator.clipboard.writeText(url).then(()=>{
+      const b=document.getElementById('share-btn'); b.textContent='Copied!'; setTimeout(()=>b.textContent='Copy share link',1800);
+    });
+  },
+
+  switchTab(e,modal,tab){
+    const c=document.getElementById(`modal-${modal}`);
+    c.querySelectorAll('.mtab').forEach(t=>t.classList.remove('on'));
+    c.querySelectorAll('.mpanel').forEach(p=>p.classList.remove('on'));
+    e.target.classList.add('on');
+    const p=document.getElementById(`${modal}-tab-${tab}`); if(p) p.classList.add('on');
+  },
+
+  populatePicker(id){
+    const sel=document.getElementById(id); if(!sel) return;
+    sel.innerHTML='<option value="">-- none --</option>'+STEPS.map(function(ph){return '<optgroup label="'+ph.phase+'">'+ph.rows.map(function(s){return '<option value="'+s.id+'">'+s.label+'</option>';}).join('')+'</optgroup>';}).join('');
+  },
+
+  /* PRODPAD */
+  openImport(type){
+    ppParsed=[]; pvParsed=[];
+    if(type==='prodpad'){
+      App.populatePicker('pp-fb');
+      document.getElementById('pp-prev-wrap').style.display='none';
+      document.getElementById('pp-commit').style.display='none';
+      document.getElementById('pp-log').textContent='';
+      App.openModal('modal-prodpad');
+    } else {
+      App.populatePicker('pv-fb');
+      document.getElementById('pv-prev-wrap').style.display='none';
+      document.getElementById('pv-commit').style.display='none';
+      document.getElementById('pv-log').textContent='';
+      App.openModal('modal-planview');
+    }
+  },
+
+  parsePP(){
+    ppParsed=[];
+    const tab=document.querySelector('#modal-prodpad .mtab.on').textContent.trim().toLowerCase();
+    let items=[];
+    try{
+      if(tab.includes('json')){const r=document.getElementById('pp-json').value.trim();if(!r){setLog('pp-log','Paste JSON first.',true);return;}items=JSON.parse(r);if(!Array.isArray(items))items=[items];}
+      else if(tab.includes('csv')){const r=document.getElementById('pp-csv').value.trim();if(!r){setLog('pp-log','Paste CSV first.',true);return;}items=parseCSV(r);}
+      else{setLog('pp-log','Select JSON or CSV tab.',false);return;}
+    }catch(e){setLog('pp-log','Parse error: '+e.message,true);return;}
+    ppParsed=items.map(item=>{
+      const name=item.name||item.Name||item.title||item.Title||''; if(!name.trim()) return null;
+      const rawTags=item.tags||item.Tags||item.labels||'';
+      const tags=Array.isArray(rawTags)?rawTags:(rawTags+'').split(/[|,;]/).map(t=>t.trim()).filter(Boolean);
+      return{name:name.trim(),status:normStatus(item.status||item.Status||''),priority:normPriority(item.priority||item.Priority||''),horizon:normHorizon(item.horizon||item.Horizon||item.quarter||item.Quarter||''),health:normHealth(item.health||item.Health||item.status_health||''),itabStage:normItabStage(item.itabStage||item.itab_stage||item.ITABStage||item.itab||''),itabTarget:(item.itabTarget||item.itab_target||item.ITABTarget||item.itab_cycle||'').trim(),lever:normLever(item.lever||item.Lever||item.financial_lever||''),valueLow:+item.valueLow||+item.value_low||0,valueHigh:+item.valueHigh||+item.value_high||0,owner:(item.owner||item.Owner||'').trim(),desc:(item.description||item.Description||item.notes||'').trim(),tags,code:((item.code||item.Code||'PP'+(Math.random()*999|0))+'').toUpperCase().slice(0,6),stepId:resolveTag(tags),source:'prodpad'};
+    }).filter(Boolean);
+    if(!ppParsed.length){setLog('pp-log','No valid items found.',true);return;}
+    document.getElementById('pp-prev').innerHTML=buildPrev(ppParsed,'prodpad');
+    document.getElementById('pp-prev-wrap').style.display='block';
+    document.getElementById('pp-commit').style.display='inline-block';
+    setLog('pp-log',`${ppParsed.length} item${ppParsed.length!==1?'s':''} ready.`,false);
+  },
+
+  commitPP(){
+    const fb=document.getElementById('pp-fb').value; let n=0;
+    ppParsed.forEach(item=>{const id=item.stepId||(fb||null);if(!id)return;if(!initiatives[id])initiatives[id]=[];initiatives[id].push({name:item.name,status:item.status,priority:item.priority,horizon:item.horizon,health:item.health,itabStage:item.itabStage,itabTarget:item.itabTarget,lever:item.lever,valueLow:item.valueLow,valueHigh:item.valueHigh,owner:item.owner,desc:item.desc,code:item.code,tags:item.tags,source:'prodpad'});logChange('add',id,item.name,'Imported from ProdPad');n++;});
+    persist();renderFlow();setLog('pp-log',`Imported ${n} initiative${n!==1?'s':''}.`,false);
+    document.getElementById('pp-commit').style.display='none';
+    if(selectedStep) selectStep(selectedStep);
+    setTimeout(()=>App.closeModal('modal-prodpad'),1200);
+  },
+
+  /* PLANVIEW */
+  parsePV(){
+    pvParsed=[];
+    const tab=document.querySelector('#modal-planview .mtab.on').textContent.trim().toLowerCase();
+    let items=[];
+    try{
+      if(tab.includes('json')){const r=document.getElementById('pv-json').value.trim();if(!r){setLog('pv-log','Paste JSON first.',true);return;}items=JSON.parse(r);if(!Array.isArray(items))items=[items];}
+      else{const r=document.getElementById('pv-csv').value.trim();if(!r){setLog('pv-log','Paste CSV first.',true);return;}items=parseCSV(r);}
+    }catch(e){setLog('pv-log','Parse error: '+e.message,true);return;}
+    if(!items.length){setLog('pv-log','No rows found.',true);return;}
+    const h=Object.keys(items[0]);
+    const nc=h.find(k=>/name|title|project/i.test(k))||h[0];
+    const sc=h.find(k=>/status|state/i.test(k))||null;
+    const oc=h.find(k=>/owner|manager|assign/i.test(k))||null;
+    const dc=h.find(k=>/desc|note|summary/i.test(k))||null;
+    const tc=h.find(k=>/tag|label|categ|phase/i.test(k))||null;
+    const cc=h.find(k=>/\bid\b|code|num/i.test(k))||null;
+    const pc=h.find(k=>/priority/i.test(k))||null;
+    const lc=h.find(k=>/lever|financial/i.test(k))||null;
+    const vlc=h.find(k=>/value.*low|low.*value/i.test(k))||null;
+    const vhc=h.find(k=>/value.*high|high.*value/i.test(k))||null;
+    const hoc=h.find(k=>/horizon|quarter|timing/i.test(k))||null;
+    const hlc=h.find(k=>/health|rag|signal/i.test(k))||null;
+    const itsc=h.find(k=>/itab.?stage|itab.?status|funding.?stage/i.test(k))||null;
+    const ittc=h.find(k=>/itab.?target|itab.?cycle|funding.?cycle/i.test(k))||null;
+    pvParsed=items.map(item=>{
+      const name=(item[nc]||'').trim(); if(!name) return null;
+      const rawTags=tc?item[tc]||'':'';
+      const tags=(rawTags+'').split(/[|,;]/).map(t=>t.trim().toLowerCase()).filter(Boolean);
+      return{name,status:normStatus(sc?item[sc]||'':''),priority:normPriority(pc?item[pc]||'':''),horizon:normHorizon(hoc?item[hoc]||'':''),health:normHealth(hlc?item[hlc]||'':''),itabStage:normItabStage(itsc?item[itsc]||'':''),itabTarget:(ittc?item[ittc]||'':'').trim(),lever:normLever(lc?item[lc]||'':''),valueLow:+(vlc?item[vlc]||0:0),valueHigh:+(vhc?item[vhc]||0:0),owner:(oc?item[oc]||'':'').trim(),desc:(dc?item[dc]||'':'').trim(),tags,code:((cc?item[cc]||'':'PV'+(Math.random()*999|0))+'').toUpperCase().slice(0,6),stepId:resolveTag(tags),source:'planview'};
+    }).filter(Boolean);
+    if(!pvParsed.length){setLog('pv-log','No valid items found.',true);return;}
+    document.getElementById('pv-prev').innerHTML=buildPrev(pvParsed,'planview');
+    document.getElementById('pv-prev-wrap').style.display='block';
+    document.getElementById('pv-commit').style.display='inline-block';
+    setLog('pv-log',`${pvParsed.length} item${pvParsed.length!==1?'s':''} ready.`,false);
+  },
+
+  commitPV(){
+    const fb=document.getElementById('pv-fb').value; let n=0;
+    pvParsed.forEach(item=>{const id=item.stepId||(fb||null);if(!id)return;if(!initiatives[id])initiatives[id]=[];initiatives[id].push({name:item.name,status:item.status,priority:item.priority,horizon:item.horizon,health:item.health,itabStage:item.itabStage,itabTarget:item.itabTarget,lever:item.lever,valueLow:item.valueLow,valueHigh:item.valueHigh,owner:item.owner,desc:item.desc,code:item.code,tags:item.tags,source:'planview'});logChange('add',id,item.name,'Imported from Planview');n++;});
+    persist();renderFlow();setLog('pv-log',`Imported ${n} initiative${n!==1?'s':''}.`,false);
+    document.getElementById('pv-commit').style.display='none';
+    if(selectedStep) selectStep(selectedStep);
+    setTimeout(()=>App.closeModal('modal-planview'),1200);
+  },
+
+  /* MERMAID */
+  openMermaid(){
+    // Load default preset and trigger render
+    App.loadMermaidPreset('pa-flow', document.getElementById('mm-pre-pa-flow'));
+    App.openModal('modal-mermaid');
+    setTimeout(()=>App.renderMermaid(), 120);
+  },
+
+  loadMermaidPreset(v, btn){
+    if(!v) return;
+    const code = v==='initiatives' ? buildInitiativesMermaid() : MERMAID_PRESETS[v]||'';
+    document.getElementById('mermaid-code').value = code;
+    // Update active preset button
+    document.querySelectorAll('.mm-preset-btn').forEach(b=>b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    // Update title
+    const titles = {
+      'pa-flow':'PA End-to-End Flow',
+      'autoauth':'Auth Automation Hub (AAH) Logic',
+      'cms-api':'CMS 0057-F API Sequence',
+      'clinical-routing':'Clinical Routing Tiers',
+      'initiatives':'Initiative Portfolio Map',
+    };
+    const el = document.getElementById('mm-diagram-title');
+    if(el) el.textContent = titles[v]||'Custom Diagram';
+    // Auto-render
+    App.renderMermaid();
+  },
+
+  _mmRenderTimer: null,
+  autoRenderMermaid(){
+    clearTimeout(App._mmRenderTimer);
+    App._mmRenderTimer = setTimeout(()=>App.renderMermaid(), 800);
+  },
+
+  async renderMermaid(){
+    const code = document.getElementById('mermaid-code').value.trim();
+    if(!code){ App._mmSetStatus('Enter Mermaid source first.','err'); return; }
+    const themeKey = (document.getElementById('mm-theme-sel')?document.getElementById('mm-theme-sel').value:null)||'highmark';
+    const themeCfg = (window.MM_THEMES&&window.MM_THEMES[themeKey])||(window.MM_THEMES&&window.MM_THEMES.highmark);
+    try{
+      // Re-initialize with selected theme
+      window.__mermaid.initialize({startOnLoad:false,...themeCfg});
+      const id = 'mm-'+Date.now();
+      const {svg} = await window.__mermaid.render(id, code);
+      // Inject polished SVG into the canvas div
+      const canvas = document.getElementById('mermaid-preview');
+      canvas.innerHTML = svg;
+      // Style the SVG for clean display
+      const svgEl = canvas.querySelector('svg');
+      if(svgEl){
+        svgEl.style.fontFamily = "'Nunito','Segoe UI',sans-serif";
+        svgEl.style.maxWidth = '100%';
+        svgEl.style.height = 'auto';
+        svgEl.removeAttribute('height'); // let it scale naturally
+        // Ensure all text nodes use the right font
+        svgEl.querySelectorAll('text,tspan').forEach(t=>{
+          t.style.fontFamily = "'Nunito','Segoe UI',sans-serif";
+        });
+      }
+      App._mmSetStatus('✓ Rendered · ' + (themeKey.charAt(0).toUpperCase()+themeKey.slice(1)) + ' theme · Use the export bar below to save', 'ok');
+    }catch(e){
+      App._mmSetStatus('Render error: '+e.message, 'err');
+    }
+  },
+
+  _mmSetStatus(msg, type){
+    const el = document.getElementById('mermaid-log');
+    if(!el) return;
+    el.textContent = msg;
+    el.className = 'mm-status '+(type||'');
+  },
+
+  copyMermaidCode(){
+    const code = document.getElementById('mermaid-code').value;
+    navigator.clipboard.writeText(code).then(()=>{
+      App._mmSetStatus('✓ Source code copied to clipboard','ok');
+    }).catch(()=>{
+      // Fallback
+      const ta = document.createElement('textarea');
+      ta.value = code; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      App._mmSetStatus('✓ Source code copied','ok');
+    });
+  },
+
+  _mmGetSvgString(){
+    const svgEl = document.querySelector('#mermaid-preview svg');
+    if(!svgEl) return null;
+    // Clone and embed fonts for standalone use
+    const clone = svgEl.cloneNode(true);
+    clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+    clone.setAttribute('xmlns:xlink','http://www.w3.org/1999/xlink');
+    // Embed Highmark palette as a style block
+    const style = document.createElementNS('http://www.w3.org/2000/svg','style');
+    style.textContent = `
+      text,tspan{font-family:'Nunito','Segoe UI',Arial,sans-serif}
+      .label{font-family:'Nunito','Segoe UI',Arial,sans-serif;font-size:13px}
+    `;
+    clone.insertBefore(style, clone.firstChild);
+    return new XMLSerializer().serializeToString(clone);
+  },
+
+  _mmSvgToCanvas(svgStr, scale){
+    return new Promise((resolve,reject)=>{
+      const sc = scale||2;
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(svgStr,'image/svg+xml');
+      const svgEl = doc.documentElement;
+      const w = parseFloat(svgEl.getAttribute('width')||(svgEl.viewBox&&svgEl.viewBox.baseVal&&svgEl.viewBox.baseVal.width)||800);
+      const h = parseFloat(svgEl.getAttribute('height')||(svgEl.viewBox&&svgEl.viewBox.baseVal&&svgEl.viewBox.baseVal.height)||600);
+      const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+      const img = new Image();
+      img.onload = ()=>{
+        const canvas = document.createElement('canvas');
+        canvas.width = w*sc; canvas.height = h*sc;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.scale(sc,sc);
+        ctx.drawImage(img,0,0,w,h);
+        resolve({canvas,w,h});
+      };
+      img.onerror = reject;
+      img.src = url;
+    });
+  },
+
+  async exportMermaid(format){
+    const svgEl = document.querySelector('#mermaid-preview svg');
+    if(!svgEl){ App._mmSetStatus('Render the diagram first, then export.','err'); return; }
+    const title = (document.getElementById('mm-diagram-title')?document.getElementById('mm-diagram-title').textContent:null)||'UM Transformation Diagram';
+    const svgStr = App._mmGetSvgString();
+    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+    if(format==='svg'){
+      App._mmSetStatus('Preparing SVG…','');
+      const blob = new Blob([svgStr],{type:'image/svg+xml;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href=url; a.download=slug+'.svg'; a.click();
+      URL.revokeObjectURL(url);
+      App._mmSetStatus('✓ SVG exported — '+slug+'.svg','ok');
+
+    }else if(format==='png'){
+      App._mmSetStatus('Rendering PNG @2×…','');
+      try{
+        const {canvas} = await App._mmSvgToCanvas(svgStr,2);
+        canvas.toBlob(blob=>{
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href=url; a.download=slug+'.png'; a.click();
+          URL.revokeObjectURL(url);
+          App._mmSetStatus('✓ PNG exported @2× — '+slug+'.png','ok');
+        },'image/png');
+      }catch(e){ App._mmSetStatus('PNG export error: '+e.message,'err'); }
+
+    }else if(format==='pdf'){
+      App._mmSetStatus('Building PDF…','');
+      try{
+        const {canvas,w,h} = await App._mmSvgToCanvas(svgStr,2);
+        const imgData = canvas.toDataURL('image/png');
+        // Build a self-contained HTML page for printing to PDF
+        const today = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+        const pdfHtml = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>${title} — Highmark Health UM</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:landscape;margin:16mm}
+body{font-family:'Nunito',sans-serif;background:#fff;color:#002A4A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cover{background:#003963;padding:18px 28px 14px;display:flex;align-items:center;justify-content:space-between;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cover-left{display:flex;align-items:center;gap:12px}
+.cover-mark{width:36px;height:36px;background:#008DD1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff}
+.cover-title{font-size:16px;font-weight:700;color:#fff;letter-spacing:.02em}
+.cover-sub{font-size:10px;color:rgba(255,255,255,.45);margin-top:3px;letter-spacing:.04em;text-transform:uppercase}
+.cover-date{font-size:10px;color:rgba(255,255,255,.4)}
+.diagram-wrap{padding:20px 28px;display:flex;align-items:center;justify-content:center;page-break-inside:avoid}
+.diagram-wrap img{max-width:100%;max-height:calc(100vh - 120px);height:auto;display:block}
+.footer{position:fixed;bottom:0;left:0;right:0;padding:8px 28px;border-top:1px solid rgba(0,57,99,.12);display:flex;justify-content:space-between;font-size:9px;color:#7A9BB5;background:#fff}
+
+/* == MOBILE RESPONSIVE == */
+@media(max-width:768px){
+  .main{flex-direction:column;height:auto;overflow:visible}
+  .canvas-wrap{height:55vh;min-height:260px;overflow:auto;-webkit-overflow-scrolling:touch}
+  .panel{width:100%;border-left:none;border-top:1px solid var(--border-m);height:45vh;min-height:200px}
+  .panel.closed{height:0;width:100%}
+  .lane-hdrs,.phase-row{grid-template-columns:100px 1fr 1fr 1fr}
+  .phase-lbl{padding-left:105px}
+  .phase-div{margin-left:calc(100px + 5px + 50%)}
+  .fbar{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+  .modal,.modal.wide,.modal.full{max-width:100%;margin:0;border-radius:0;max-height:100vh}
+  .overlay{padding:0}
+}
+@media(max-width:480px){
+  .main{flex-direction:column;height:auto;overflow:visible}
+  .canvas-wrap{height:50vh;min-height:220px;padding:8px;overflow:auto;-webkit-overflow-scrolling:touch}
+  .panel{width:100%;height:50vh;min-height:200px}
+  .panel.closed{height:0}
+  .lane-hdrs,.phase-row{grid-template-columns:64px 1fr 1fr 1fr;gap:3px}
+  .phase-lbl{padding-left:67px;font-size:7px}
+  .node{min-height:44px;padding:7px 8px}
+  .node-title{font-size:10px}
+  .node-sub{font-size:8px}
+  .hdr{padding:0 8px;flex-wrap:wrap;gap:6px;padding-bottom:6px}
+  .hdr-r{gap:2px;flex-wrap:wrap;padding:4px 0}
+  .btn{padding:5px 7px;font-size:10px}
+  .fbar{overflow-x:auto;flex-wrap:nowrap;padding:5px 8px;-webkit-overflow-scrolling:touch}
+  .fbar-label{display:none}
+  .fsep{display:none}
+  .chip{font-size:9px;padding:3px 7px;white-space:nowrap}
+  .sbar{padding:4px 8px;font-size:9px;gap:8px}
+  .pnl-body{padding:10px 12px}
+  .fr input,.fr textarea,.fr select{font-size:16px}
+  .fr-row,.fr-3{grid-template-columns:1fr}
+  .lane-hd{font-size:8px;padding:4px 5px}
+  .legend{display:none}
+  .modal,.modal.wide,.modal.full{max-width:100%;border-radius:0;max-height:100vh}
+  .overlay{padding:0}
+  .mm-shell{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+}
+@media(hover:none) and (pointer:coarse){
+  .node{min-height:44px}
+  .btn,.chip,.mb{min-height:36px}
+}
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="cover-left">
+    <div class="cover-mark">UM</div>
+    <div>
+      <div class="cover-title">${title}</div>
+      <div class="cover-sub">Highmark Health · Utilization Management · UM Transformation</div>
+    </div>
+  </div>
+  <div class="cover-date">${today}</div>
+</div>
+<div class="diagram-wrap">
+  <img src="${imgData}" alt="${title}">
+</div>
+<div class="footer">
+  <span>Highmark Health · Utilization Management</span>
+  <span>${title}</span>
+  <span>Confidential</span>
+</div>
+<script>window.onload=()=>{window.print();}<\/script>
+</body>
+</html>`;
+        const win = window.open('','_blank');
+        if(win){
+          win.document.write(pdfHtml);
+          win.document.close();
+          App._mmSetStatus('✓ PDF print window opened — use browser Print → Save as PDF','ok');
+        }else{
+          App._mmSetStatus('Pop-up blocked — allow pop-ups and try again','err');
+        }
+      }catch(e){ App._mmSetStatus('PDF error: '+e.message,'err'); }
+
+    }else if(format==='ppt'){
+      App._mmSetStatus('Building PPT slide…','');
+      try{
+        const {canvas,w,h} = await App._mmSvgToCanvas(svgStr,2);
+        const imgData = canvas.toDataURL('image/png').split(',')[1];
+        const pres = new PptxGenJS();
+        pres.layout = 'LAYOUT_16x9';
+        pres.title = title+' — Highmark Health UM';
+        const s = pres.addSlide();
+        // Navy header bar
+        s.background = {color:'F5F9FC'};
+        s.addShape(pres.shapes.RECTANGLE,{x:0,y:0,w:10,h:0.72,fill:{color:'003963'}});
+        s.addShape(pres.shapes.RECTANGLE,{x:0,y:0,w:0.06,h:5.625,fill:{color:'008DD1'}});
+        s.addText(title,{x:0.2,y:0,w:8.5,h:0.72,fontSize:17,color:'FFFFFF',bold:true,valign:'middle',fontFace:'Calibri'});
+        s.addText('Highmark Health · Utilization Management',{x:0.2,y:4.95,w:9.6,h:0.4,fontSize:9,color:'7A9BB5',fontFace:'Calibri',valign:'middle'});
+        // Date in header top right
+        const today2 = new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
+        s.addText(today2,{x:8.6,y:0,w:1.3,h:0.72,fontSize:8.5,color:'9CD5BA',fontFace:'Calibri',valign:'middle',align:'right'});
+        // Fit diagram image — letterbox into available space
+        const slideW=9.6, slideH=3.9;
+        const slideX=0.2, slideY=0.82;
+        const imgAspect = w/h;
+        const slideAspect = slideW/slideH;
+        let iw,ih,ix,iy;
+        if(imgAspect>slideAspect){ iw=slideW; ih=slideW/imgAspect; ix=slideX; iy=slideY+(slideH-ih)/2; }
+        else{ ih=slideH; iw=slideH*imgAspect; iy=slideY; ix=slideX+(slideW-iw)/2; }
+        s.addImage({data:'image/png;base64,'+imgData,x:ix,y:iy,w:iw,h:ih});
+        s.addText('© Highmark Health · Utilization Management · Confidential',{x:0.2,y:5.32,w:9.6,h:0.22,fontSize:7.5,color:'7A9BB5',fontFace:'Calibri'});
+        await pres.writeFile({fileName:slug+'.pptx'});
+        App._mmSetStatus('✓ PPT slide exported — '+slug+'.pptx','ok');
+      }catch(e){ App._mmSetStatus('PPT error: '+e.message,'err'); }
+    }
+  },
+
+  // Legacy alias kept for any external callers
+  downloadMermaidSVG(){ App.exportMermaid('svg'); },
+
+  /* PORTFOLIO */
+  openPortfolio(){ renderPortfolio(); App.openModal('modal-portfolio'); },
+
+  /* ITAB ROSTER */
+  openItabRoster(){
+    renderItabCycles();
+    renderItabPipelineList();
+    App.openModal('modal-itab');
+  },
+
+  addItabCycle(){
+    const name=prompt('ITAB cycle name (e.g. "July 2026 ITAB"):');
+    if(!name||!name.trim()) return;
+    const meeting=prompt('ITAB meeting date (YYYY-MM-DD):','2026-07-17');
+    const id='itab-'+Date.now();
+    const d=meeting||'';
+    // Auto-calculate milestone dates 5/3/2/1 weeks before meeting
+    function offsetDate(base,days){if(!base) return '';const dt=new Date(base);dt.setDate(dt.getDate()-days);return dt.toISOString().slice(0,10);}
+    itabCycles.push({id,name:name.trim(),meetingDate:d,milestones:[
+      {key:'bc-due',label:'Business case due',date:offsetDate(d,35),color:'#64748B'},
+      {key:'prelim',label:'Prelim review',date:offsetDate(d,21),color:'#B45309'},
+      {key:'exec',label:'Exec sponsor approval',date:offsetDate(d,13),color:'#5B21B6'},
+      {key:'submit',label:'Submission deadline',date:offsetDate(d,7),color:'#16A34A'},
+      {key:'meeting',label:'ITAB meeting',date:d,color:'#003963'},
+    ]});
+    persist(); renderItabCycles(); renderItabPipelineList();
+  },
+
+  deleteItabCycle(id){
+    if(!confirm('Delete this ITAB cycle?')) return;
+    itabCycles=itabCycles.filter(c=>c.id!==id);
+    persist(); renderItabCycles();
+  },
+
+  updateItabField(cycleId,field,val){
+    const c=itabCycles.find(x=>x.id===cycleId); if(!c) return;
+    c[field]=val; persist();
+  },
+
+  updateItabMilestone(cycleId,key,val){
+    const c=itabCycles.find(x=>x.id===cycleId); if(!c) return;
+    const m=c.milestones.find(x=>x.key===key); if(!m) return;
+    m.date=val; persist();
+  },
+
+  resetItabToDefaults(){
+    if(!confirm('Reset ITAB roster to built-in defaults? This will overwrite your current cycles.')) return;
+    itabCycles=JSON.parse(JSON.stringify(DEFAULT_ITAB_CYCLES));
+    persist(); renderItabCycles(); renderItabPipelineList();
+  },
+
+  /* PPTX */
+  async exportPPT(){
+    const btn=document.getElementById('ppt-download-btn')||null;
+    setLog('ppt-log','Building presentation…',false);
+    App.openModal('modal-ppt');
+    // Build slide previews
+    const all=allInits();
+    if(!all.length){document.getElementById('ppt-preview-slides').innerHTML='<p style="color:var(--text-3);font-size:12px;text-align:center;padding:20px">No initiatives to export. Add initiatives first.</p>';return;}
+    document.getElementById('ppt-preview-slides').innerHTML=`
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px">
+        <div class="ppt-slide-prev"><div class="slide-bg"></div><div class="slide-content"><div style="font-size:10px;opacity:.5;text-transform:uppercase;letter-spacing:.1em">UM TRANSFORMATION PM JOURNEY</div><div style="font-size:22px;font-weight:800;margin-top:8px">Initiative Portfolio</div><div style="font-size:11px;opacity:.6;margin-top:6px">Highmark Health UM</div></div></div>
+        <div class="ppt-slide-prev"><div class="slide-bg" style="background:linear-gradient(135deg,#EDF3F8 0%,#E4EDF5 100%)"></div><div class="slide-content" style="color:#002A4A"><div style="font-size:12px;font-weight:700">Portfolio by lever</div><div style="font-size:11px;opacity:.6;margin-top:4px">${all.length} initiatives · ${new Set(all.map(i=>i.lever).filter(Boolean)).size} levers</div></div></div>
+        <div style="display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-3);background:var(--surface2);border-radius:4px;border:1px solid var(--border)">+ ${Math.max(0,['c2v','admin','mbr','prv','aso'].filter(l=>all.some(i=>i.lever===l)).length)} lever slides + 1 coverage summary</div>
+      </div>`;
+    setLog('ppt-log','Ready to download.',false);
+  },
+
+  async downloadPPTX(){
+    const btn=document.getElementById('ppt-download-btn');
+    if(btn){btn.textContent='Building…';btn.disabled=true;}
+    try{
+      const pres=await generatePPTX();
+      if(!pres){setLog('ppt-log','No initiatives to export.',true);return;}
+      await pres.writeFile({fileName:'Predictal_PA_Journey_Portfolio.pptx'});
+      setLog('ppt-log','Download started.',false);
+    }catch(e){setLog('ppt-log','Export error: '+e.message,true);}
+    finally{if(btn){btn.textContent='Download .pptx';btn.disabled=false;}}
+  },
+};
+
+/* ── Utility ── */
+function setLog(id,msg,err){const el=document.getElementById(id);if(!el)return;el.textContent=msg;el.className='mlog'+(err?' err':'');}
+
+/* ── Init ── */
+document.querySelectorAll('.overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+window.App=App;
+load();
+renderFlow();
+</script>
+</body>
+</html>

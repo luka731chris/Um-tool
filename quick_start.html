@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Start v5 — UM Transformation Product Management Journey (v5)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#003963;--blue:#008DD1;--green:#0CB161;--shade:#006D41;--swoosh:#00A2E2;--mist:#9CD5BA;--text:#1A2F3F;--text-2:#3D5A72;--text-3:#7A9BB5;--border:rgba(0,57,99,.10);--bg:#F0F5FA;--surface:#fff;--s2:#E8F0F8;--font:'Nunito',system-ui,sans-serif}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:12px;line-height:1.55}
+.page{max-width:900px;margin:0 auto;padding:28px 24px 60px}
+.cover{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:24px;gap:12px;flex-wrap:wrap}
+.cover h1{font-size:20px;font-weight:700;margin-bottom:3px}
+.cover p{font-size:11px;color:var(--text-3)}
+.badge{background:var(--blue);color:#fff;font-size:10px;font-weight:700;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:640px){.grid,.grid-3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.card-num{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-3);margin-bottom:5px}
+.card h2{font-size:12px;font-weight:700;margin-bottom:7px;color:var(--navy)}
+.card p,.card li{font-size:11px;color:var(--text-2);line-height:1.55}
+.card ul{padding-left:14px}
+.card li{margin-bottom:3px}
+.si{display:flex;gap:9px;align-items:flex-start;margin-bottom:8px}
+.sn{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;margin-top:1px;color:#fff}
+.sn.b{background:var(--blue)}.sn.g{background:var(--green)}.sn.a{background:#B45309}.sn.t{background:var(--swoosh)}.sn.n{background:var(--navy)}
+.sb{font-size:11px;color:var(--text-2);line-height:1.5}
+.sb strong{color:var(--text)}
+code{font-family:monospace;font-size:10px;background:var(--s2);padding:1px 5px;border-radius:2px;border:.5px solid var(--border)}
+.lev-pill{display:inline-block;font-size:10px;font-weight:700;padding:1px 7px;border-radius:10px;margin:1px 2px}
+.lp-c{background:#DBEAFE;color:#1E3A8A}.lp-a{background:#D1FAE5;color:#064E3B}.lp-m{background:#FEF3C7;color:#78350F}.lp-p{background:#EDE9FE;color:#3B0764}.lp-s{background:#FCE7F3;color:#831843}
+.badge-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.info{background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:10px 12px;font-size:11px;color:var(--text-2);margin-top:8px;line-height:1.5}
+.info strong{color:var(--navy)}
+.tag-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-size:10px;color:var(--text-2);margin-top:6px}
+.tag-row{display:flex;gap:5px;padding:2px 0;border-bottom:.5px solid var(--border)}
+.tk{font-family:monospace;color:var(--blue);min-width:90px;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="cover">
+  <div>
+    <h1>Quick Start Guide</h1>
+    <p>UM Transformation Product Management Journey (v5) · Highmark Health UM · Value, Priority &amp; Financial Lever Edition</p>
+  </div>
+  <span class="badge">Quick Start</span>
+</div>
+
+<!-- ROW 1 -->
+<div class="grid">
+  <div class="card">
+    <div class="card-num">First time</div>
+    <h2>Open and orient</h2>
+    <div class="si"><div class="sn b">1</div><div class="sb">Open <code>predictal_pa_journey.html</code> in Chrome, Edge, or Firefox. No install needed. Works on desktop and mobile.</div></div>
+    <div class="si"><div class="sn b">2</div><div class="sb">The map shows the full PA journey in three swim lanes: <strong>Provider</strong>, <strong>Predictal</strong>, and <strong>Vendors/Clinical</strong>.</div></div>
+    <div class="si"><div class="sn b">3</div><div class="sb">Click any step tile to open the detail panel. Each step shows a vendor brand mark, UM context, and an initiative attachment form.</div></div>
+    <div class="si"><div class="sn b">4</div><div class="sb">The <strong>summary bar</strong> shows total initiative count, <strong>portfolio value range</strong>, and live counts of <strong>blocked</strong> and <strong>at-risk</strong> initiatives in red/amber whenever any exist.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">Add your first initiative (v5 form)</div>
+    <h2>All fields explained</h2>
+    <div class="si"><div class="sn g">1</div><div class="sb">Click the step, scroll to <strong>Initiatives</strong>, click <code>+ Add initiative</code>.</div></div>
+    <div class="si"><div class="sn g">2</div><div class="sb"><strong>Name, Owner, Status, Code</strong> — same as before.</div></div>
+    <div class="si"><div class="sn g">3</div><div class="sb"><strong>Priority</strong> — P1 (critical), P2 (high), P3 (medium), P4 (low).</div></div>
+    <div class="si"><div class="sn g">4</div><div class="sb"><strong>Horizon</strong> — <span style="color:#16A34A;font-weight:700">Now</span> (this quarter) · <span style="color:#CA8A04;font-weight:700">Next</span> (next quarter) · <span style="color:#64748B;font-weight:700">Later</span> (H2+) · <span style="color:#94A3B8;font-weight:700">Done</span>.</div></div>
+    <div class="si"><div class="sn g">5</div><div class="sb"><strong>Health</strong> — <span style="color:#16A34A;font-weight:700">● On track</span> · <span style="color:#D97706;font-weight:700">● At risk</span> · <span style="color:#DC2626;font-weight:700">● Blocked</span>. Update every sprint.</div></div>
+    <div class="si"><div class="sn g">6</div><div class="sb"><strong>ITAB stage</strong> — Not in pipeline / Business case / Prelim review / Exec approval / Submitted / Approved. Set when seeking ITAB funding.</div></div>
+    <div class="si"><div class="sn g">7</div><div class="sb"><strong>ITAB target cycle</strong> — Free text: the ITAB meeting you're targeting, e.g. <code>Apr 2026</code>. Drives the filter chips and PPT readiness slide.</div></div>
+    <div class="si"><div class="sn g">8</div><div class="sb"><strong>Financial lever</strong> — C2V (customer value), Admin savings, Member exp., Provider exp., ASO buyup.</div></div>
+    <div class="si"><div class="sn g">9</div><div class="sb"><strong>Value Low / High</strong> — dollar estimates (e.g. 50000 / 250000). Shows as <code>$50K–$250K</code>.</div></div>
+    <div class="si"><div class="sn g">10</div><div class="sb"><strong>Tags</strong> — comma-separated keywords for import mapping.</div></div>
+    <div class="info"><strong>Tip:</strong> Fill Priority, Horizon, Health, ITAB Stage, Lever, and Value for every initiative seeking funding. ITAB Stage and ITAB Target unlock the pipeline filter chips, the PPT readiness slide, and the summary bar pipeline count.</div>
+  </div>
+</div>
+
+<!-- ROW 2 -->
+<div class="grid">
+  <div class="card">
+    <div class="card-num">Financial levers — reference</div>
+    <h2>Classify every initiative</h2>
+    <div class="badge-row">
+      <span class="lev-pill lp-c">C2V — Customer Value</span>
+      <span class="lev-pill lp-a">Admin savings</span>
+      <span class="lev-pill lp-m">Member exp.</span>
+      <span class="lev-pill lp-p">Provider exp.</span>
+      <span class="lev-pill lp-s">ASO buyup</span>
+    </div>
+    <div style="margin-top:8px">
+      <div class="si"><div style="width:10px;height:10px;border-radius:50%;background:#1E40AF;margin-top:3px;flex-shrink:0"></div><div class="sb"><strong>C2V — Creating customer value</strong> — Medical cost savings that create value for Highmark's customers. Any initiative that reduces unnecessary utilization, lowers total cost of care, or accelerates appropriate access for members, employer clients, or providers.</div></div>
+      <div class="si"><div style="width:10px;height:10px;border-radius:50%;background:#065F46;margin-top:3px;flex-shrink:0"></div><div class="sb"><strong>Admin savings</strong> — Direct cost reduction. RFAI reduction, Availity PAL, DTR pre-fill, queue automation.</div></div>
+      <div class="si"><div style="width:10px;height:10px;border-radius:50%;background:#B45309;margin-top:3px;flex-shrink:0"></div><div class="sb"><strong>Member exp.</strong> — PAS real-time response, authorization turnaround, EOB clarity, appeal wait time.</div></div>
+      <div class="si"><div style="width:10px;height:10px;border-radius:50%;background:#5B21B6;margin-top:3px;flex-shrink:0"></div><div class="sb"><strong>Provider exp.</strong> — CRD at order entry, DTR pre-population, RFAI reduction, P2P scheduling.</div></div>
+      <div class="si"><div style="width:10px;height:10px;border-radius:50%;background:#9D174D;margin-top:3px;flex-shrink:0"></div><div class="sb"><strong>ASO buyup</strong> — Capabilities driving ASO contract upgrades: FHIR compliance, vendor orchestration, analytics.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">Sort &amp; filter</div>
+    <h2>Six ways to slice the map</h2>
+    <div class="si"><div class="sn a">1</div><div class="sb"><strong>Sort by Priority</strong> — P1 first. Best for sprint planning and resource allocation.</div></div>
+    <div class="si"><div class="sn a">2</div><div class="sb"><strong>Sort by Value $ (high→low)</strong> — highest dollar-impact work first. Best for executive and finance reviews.</div></div>
+    <div class="si"><div class="sn a">3</div><div class="sb"><strong>Sort by Horizon</strong> — Now → Next → Later → Done. Best for roadmap and delivery sequence conversations.</div></div>
+    <div class="si"><div class="sn a">4</div><div class="sb"><strong>Sort by Health</strong> — Blocked → At risk → On track (most urgent first). Best for risk triage and escalation reviews.</div></div>
+    <div class="si"><div class="sn a">5</div><div class="sb"><strong>Horizon filter chips</strong> — Now / Next / Later. Dims all steps with no initiatives in that delivery window.</div></div>
+    <div class="si"><div class="sn a">6</div><div class="sb"><strong>Health filter chips</strong> — On track / At risk / Blocked. Dims all steps where no initiatives have that health status.</div></div>
+    <div class="si"><div class="sn a">7</div><div class="sb"><strong>ITAB filter chips</strong> — In pipeline / Business case / Prelim review / Exec approval / Submitted / Approved. The fastest view for ITAB prep — see every step with funded or in-flight work in one click.</div></div>
+    <div class="si"><div class="sn a">8</div><div class="sb"><strong>Sort by ITAB target date</strong> — Business case → Prelim → Exec → Submitted → Approved, then by cycle name. Opens the portfolio in funding-readiness order.</div></div>
+    <div class="info">
+      <strong>Power combos:</strong><br>
+      Filter <code>In pipeline</code> + Sort <code>ITAB target date</code> = full funding pipeline in stage order — ITAB prep view.<br>
+      Filter <code>Business case</code> + Sort <code>Value $</code> = prioritize which business cases to write first.<br>
+      Filter <code>Now</code> + Sort <code>Health</code> = this quarter's work by urgency — blocked items surface first.<br>
+      Filter <code>Blocked</code> + Sort <code>Priority</code> = risk register for leadership — P1 blockers at the top.<br>
+      Filter <code>Admin savings</code> + Sort <code>Value $</code> = automation ROI ranking for finance partner.
+    </div>
+  </div>
+</div>
+
+<!-- ROW 3 -->
+<div class="grid-3">
+  <div class="card">
+    <div class="card-num">Portfolio view</div>
+    <h2>Full initiative grid</h2>
+    <ul>
+      <li>Click <code>Portfolio view</code> in header</li>
+      <li>Lever summary strip shows count + total value per lever</li>
+      <li>Portfolio total aggregates all value estimates</li>
+      <li>Sort independently of the main map</li>
+      <li>Click <code>Export PPT</code> from inside portfolio</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-num">Mermaid diagrams</div>
+    <h2>Generate flow diagrams</h2>
+    <ul>
+      <li>Click <code>Diagram</code> in header</li>
+      <li>Choose a preset or write custom Mermaid code</li>
+      <li>Presets: PA flow, AutoAuth logic, CMS API sequence, Clinical routing, Initiative map</li>
+      <li>Click <code>Render</code> to preview</li>
+      <li>Export as SVG or copy code for Confluence/GitHub</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-num">PowerPoint export</div>
+    <h2>One-click exec deck</h2>
+    <ul>
+      <li>Click <code>Export PPT</code> in header</li>
+      <li>Preview shows slide structure before download</li>
+      <li>Click <code>Download .pptx</code></li>
+      <li>Deck includes: title, lever breakdown, per-lever initiative slides, <strong>ITAB readiness slide</strong> (auto-generated when any initiative is in pipeline — shows stage counts, initiatives by cycle, upcoming milestone dates), <strong>health &amp; horizon dashboard</strong> (auto-generated when any initiative has those fields), journey coverage summary</li>
+      <li>Each initiative card shows a <strong>colored health dot</strong> (green/amber/red) and <strong>horizon bucket</strong> label</li>
+      <li>The health dashboard lists every blocked and at-risk initiative by name — ready for leadership review</li>
+      <li>Better output = more fields filled in</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-num">ITAB Roster</div>
+    <h2>Fund your portfolio</h2>
+    <div class="si"><div class="sn" style="background:#4338CA;color:#fff">1</div><div class="sb">Click <code>📅 ITAB roster</code> in the header</div></div>
+    <div class="si"><div class="sn" style="background:#4338CA;color:#fff">2</div><div class="sb">View upcoming ITAB cycles and milestone dates. Red = due within 7 days. Amber = 14 days.</div></div>
+    <div class="si"><div class="sn" style="background:#4338CA;color:#fff">3</div><div class="sb">Edit any date inline. Add new cycles with <code>+ Add ITAB cycle</code> — milestone dates auto-calculate.</div></div>
+    <div class="si"><div class="sn" style="background:#4338CA;color:#fff">4</div><div class="sb">The pipeline list at the bottom shows all in-pipeline initiatives sorted by stage and cycle.</div></div>
+    <div class="info">
+      <strong>ITAB stages:</strong> Business case → Prelim review → Exec approval → Submitted → Approved<br>
+      Set <strong>ITAB Stage</strong> and <strong>ITAB Target</strong> on each initiative when it enters the pipeline. Advance the stage as it progresses.
+    </div>
+  </div>
+</div>
+
+<!-- ROW 4 -->
+<div class="grid">
+  <div class="card">
+    <div class="card-num">ProdPad import (v5)</div>
+    <h2>Sync backlog with value data</h2>
+    <div class="si"><div class="sn t">1</div><div class="sb">In ProdPad: Settings → Export → JSON or CSV export of ideas/roadmap.</div></div>
+    <div class="si"><div class="sn t">2</div><div class="sb">Click <code>⬆ ProdPad</code> → paste → <code>Preview</code>.</div></div>
+    <div class="si"><div class="sn t">3</div><div class="sb">Preview now shows <strong>priority, horizon, health, lever, and value range</strong> for each item before commit.</div></div>
+    <div class="si"><div class="sn t">4</div><div class="sb">Set fallback for untagged → <code>Import all</code>.</div></div>
+    <div style="margin-top:8px">
+      <p style="font-size:10px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px">Tag your ProdPad items:</p>
+      <div class="tag-grid">
+        <div class="tag-row"><span class="tk">phone · fax · email</span><span>Phone/fax/email intake</span></div>
+        <div class="tag-row"><span class="tk">epic · payer-platform</span><span>Epic Payer Platform</span></div>
+        <div class="tag-row"><span class="tk">intake · channel</span><span>All intake steps</span></div>
+        <div class="tag-row"><span class="tk">deflection</span><span>Channel deflection initiatives</span></div>
+        <div class="tag-row"><span class="tk">intake · availity</span><span>Availity intake steps</span></div>
+        <div class="tag-row"><span class="tk">crd/dtr/pas</span><span>CMS 0057-F</span></div>
+        <div class="tag-row"><span class="tk">aah/AAH/mcg</span><span>Auth Automation Hub (AAH)</span></div>
+        <div class="tag-row"><span class="tk">nurse/md</span><span>Clinical review</span></div>
+        <div class="tag-row"><span class="tk">completeness</span><span>Completeness check</span></div>
+        <div class="tag-row"><span class="tk">claim/eob</span><span>Claim &amp; close</span></div>
+      </div>
+      <p style="font-size:10px;color:var(--text-3);margin-top:6px">Add to your ProdPad JSON export for full auto-population:</p>
+      <p style="font-family:var(--mono);font-size:9px;color:var(--navy);background:var(--s2);border-radius:3px;padding:6px 8px;margin-top:4px;line-height:1.7">"priority": "P1"<br>"horizon": "now"<br>"health": "ok"<br>"itabStage": "business-case"<br>"itabTarget": "Apr 2026"<br>"lever": "admin"<br>"valueLow": 50000<br>"valueHigh": 200000</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">Share &amp; save</div>
+    <h2>Three ways to distribute</h2>
+    <div class="si"><div class="sn n">1</div><div class="sb"><strong>Copy share link</strong> — encodes all initiatives including priority, horizon, health, lever, and value into the URL. Anyone opening the link sees the full map with all fields intact.</div></div>
+    <div class="si"><div class="sn n">2</div><div class="sb"><strong>Export JSON</strong> — saves all initiative data as a JSON file including every field. Your restore point. Save with today's date after every major import.</div></div>
+    <div class="si"><div class="sn n">3</div><div class="sb"><strong>Export PPT</strong> — generates a Highmark-branded deck with initiative cards organized by lever, colored health dots, horizon labels, and a health dashboard slide. Ready for PowerPoint or Google Slides.</div></div>
+    <div class="info"><strong>Connectivity Guide:</strong> Open <code>🔗 Connectivity</code> from the tool header to document EMR integrations, intake channels, and delegated vendor connections with go-live checklists and data flow references.<br><br><strong>Recommended:</strong> Host the HTML on SharePoint. After each ProdPad import: Export JSON (dated backup) → Copy share link → Post in Teams channel. 60 seconds. Team stays current.</div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

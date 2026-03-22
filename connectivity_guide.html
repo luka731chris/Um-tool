@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UM Connectivity Guide v1 — Highmark Health</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#003963;--blue:#008DD1;--green:#0CB161;--shade:#006D41;
+  --swoosh:#00A2E2;--mist:#9CD5BA;--warn:#B45309;
+  --bg:#EDF3F8;--surface:#fff;--s2:#E4EDF5;--s3:#F5F8FC;
+  --border:rgba(0,57,99,.11);--bm:rgba(0,57,99,.20);
+  --text:#002A4A;--t2:#2D5470;--t3:#7A9BB5;
+  --font:'Nunito',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+  /* Channel type colors */
+  --ch-phone:#7C3AED;--ch-fax:#B45309;--ch-email:#0369A1;
+  --ch-epic:#C8102E;--ch-availity:#00A89D;--ch-fhir:#B91C1C;
+  --ch-edi:#1D4ED8;--ch-api:#065F46;
+  /* Status */
+  --st-prod:#065F46;--st-pilot:#B45309;--st-planned:#1D4ED8;--st-future:#64748B;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:13px;line-height:1.6}
+
+/* ── HEADER ── */
+.hdr{background:var(--navy);padding:0 24px;display:flex;align-items:stretch;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:52px;border-bottom:3px solid var(--warn)}
+.hdr-l{display:flex;align-items:center;gap:10px}
+.hm{width:32px;height:32px;background:var(--warn);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex-shrink:0;letter-spacing:-.5px}
+.hdr-title{font-size:13px;font-weight:700;color:#fff}
+.hdr-sub{font-size:10px;color:rgba(255,255,255,.5);margin-top:1px}
+.hdr-r{display:flex;gap:6px;align-items:center;padding:8px 0}
+.hbtn{padding:5px 13px;font-size:11px;font-weight:600;border-radius:3px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);color:rgba(255,255,255,.8);cursor:pointer;font-family:var(--font);transition:all .15s;text-decoration:none;white-space:nowrap}
+.hbtn:hover{background:rgba(255,255,255,.18);color:#fff}
+.hbtn.blue{background:var(--blue);border-color:var(--swoosh);color:#fff;font-weight:700}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 64px}
+
+/* ── INTRO / FILTER BAR ── */
+.intro{background:var(--navy);border-radius:8px;padding:20px 24px;margin-bottom:20px;display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.intro-text h1{font-size:20px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:6px}
+.intro-text p{font-size:11px;color:rgba(255,255,255,.55);max-width:560px;line-height:1.6}
+.intro-stats{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto}
+.stat{background:rgba(255,255,255,.08);border-radius:6px;padding:8px 14px;text-align:center;border:1px solid rgba(255,255,255,.1)}
+.stat-n{font-size:22px;font-weight:800;color:#fff}
+.stat-l{font-size:9px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.07em;margin-top:1px}
+
+.fbar{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px 14px;margin-bottom:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);margin-right:2px}
+.chip{padding:3px 10px;font-size:10px;font-weight:600;border-radius:10px;border:1px solid var(--border);background:var(--s3);color:var(--t2);cursor:pointer;transition:all .15s;font-family:var(--font)}
+.chip:hover{border-color:var(--blue);color:var(--navy)}
+.chip.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.fsep{width:1px;height:18px;background:var(--border);margin:0 2px}
+
+/* ── CONNECTION CARDS ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin-bottom:32px}
+.conn-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:box-shadow .15s}
+.conn-card:hover{box-shadow:0 4px 18px rgba(0,57,99,.12)}
+.conn-card.hidden{display:none}
+.cc-hdr{padding:12px 14px 10px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:10px}
+.cc-icon{width:36px;height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.cc-title{font-size:13px;font-weight:700;color:var(--navy);line-height:1.2}
+.cc-sub{font-size:10px;color:var(--t3);margin-top:2px}
+.cc-badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.badge{display:inline-block;font-size:8px;font-weight:700;padding:1px 6px;border-radius:2px;border:1px solid;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.bd-phone{background:#F3E8FF;border-color:#7C3AED;color:#4C1D95}
+.bd-fax{background:#FEF3C7;border-color:#B45309;color:#78350F}
+.bd-email{background:#E0F2FE;border-color:#0369A1;color:#0C4A6E}
+.bd-epic{background:#FFE4E6;border-color:#C8102E;color:#7F1D1D}
+.bd-availity{background:#CCFBF1;border-color:#00A89D;color:#065F46}
+.bd-fhir{background:#FEE2E2;border-color:#B91C1C;color:#7F1D1D}
+.bd-edi{background:#DBEAFE;border-color:#1D4ED8;color:#1E3A8A}
+.bd-api{background:#D1FAE5;border-color:#065F46;color:#064E3B}
+.bd-prod{background:#D1FAE5;border-color:#065F46;color:#064E3B}
+.bd-pilot{background:#FEF3C7;border-color:#B45309;color:#78350F}
+.bd-planned{background:#DBEAFE;border-color:#1D4ED8;color:#1E3A8A}
+.bd-future{background:#F1F5F9;border-color:#64748B;color:#334155}
+.bd-emr{background:#EDE9FE;border-color:#5B21B6;color:#3B0764}
+.bd-vendor{background:#FCE7F3;border-color:#9D174D;color:#831843}
+
+.cc-body{padding:12px 14px}
+.cc-section{margin-bottom:10px}
+.cc-section-lbl{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);margin-bottom:4px}
+.cc-section p{font-size:11px;color:var(--t2);line-height:1.55}
+.flow-row{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--t2);margin-bottom:3px}
+.flow-dir{font-weight:700;font-size:9px;padding:1px 5px;border-radius:2px;flex-shrink:0}
+.flow-dir.in{background:#D1FAE5;color:#065F46;border:1px solid #065F46}
+.flow-dir.out{background:#DBEAFE;color:#1D4ED8;border:1px solid #1D4ED8}
+.flow-dir.bi{background:#EDE9FE;color:#5B21B6;border:1px solid #5B21B6}
+.checklist{list-style:none;padding:0}
+.checklist li{display:flex;align-items:flex-start;gap:6px;font-size:10px;color:var(--t2);margin-bottom:3px;line-height:1.4}
+.checklist li::before{content:"☐";font-size:11px;color:var(--t3);flex-shrink:0;margin-top:0}
+.checklist li.done::before{content:"✓";color:var(--green)}
+.steps-list{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.step-ref{font-size:9px;font-weight:600;background:var(--s2);border:1px solid var(--border);border-radius:3px;padding:1px 6px;color:var(--navy);cursor:pointer;text-decoration:none}
+.step-ref:hover{border-color:var(--blue)}
+.cc-footer{padding:8px 14px;background:var(--s3);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cc-owner{font-size:10px;color:var(--t3)}
+.cc-owner strong{color:var(--t2)}
+.cc-actions{display:flex;gap:6px}
+.cab{padding:3px 10px;font-size:10px;font-weight:600;border-radius:3px;border:1px solid var(--bm);background:var(--surface);color:var(--t2);cursor:pointer;font-family:var(--font)}
+.cab:hover{border-color:var(--blue);color:var(--navy)}
+.cab.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cab.primary:hover{background:var(--blue)}
+
+/* ── SECTION HEADINGS ── */
+.sec-head{display:flex;align-items:center;gap:10px;margin:28px 0 12px}
+.sec-head h2{font-size:15px;font-weight:800;color:var(--navy)}
+.sec-head-line{flex:1;height:1px;background:var(--border)}
+
+/* ── ADD CONNECTION MODAL ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,20,45,.55);z-index:200;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:8px;max-width:640px;width:100%;border:1px solid var(--bm);max-height:90vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,57,99,.25)}
+.mhdr{padding:16px 20px;border-bottom:1px solid var(--border)}
+.mhdr h3{font-size:15px;font-weight:700;color:var(--navy)}
+.mhdr p{font-size:11px;color:var(--t3);margin-top:3px}
+.mbody{padding:16px 20px}
+.fr{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.fr label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--t3)}
+.fr input,.fr textarea,.fr select{padding:6px 9px;font-size:12px;font-family:var(--font);border:1px solid var(--bm);border-radius:3px;background:var(--surface);color:var(--text)}
+.fr input:focus,.fr textarea:focus,.fr select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px rgba(0,141,209,.12)}
+.fr textarea{min-height:60px;resize:vertical;line-height:1.5}
+.fr-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.mb{padding:7px 16px;font-size:12px;font-weight:600;border-radius:3px;border:1px solid var(--bm);background:var(--surface);color:var(--t2);cursor:pointer;font-family:var(--font)}
+.mb:hover{background:var(--s2)}
+.mb.blue{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mb.blue:hover{background:var(--blue)}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:48px 24px;color:var(--t3)}
+.empty h3{font-size:15px;font-weight:700;color:var(--t2);margin-bottom:6px}
+
+code{background:var(--s2);border:.5px solid var(--border);border-radius:3px;padding:1px 5px;font-family:var(--mono);font-size:10px;color:var(--navy)}
+@media(max-width:600px){.fr-row{grid-template-columns:1fr}.intro{flex-direction:column}.intro-stats{margin-left:0}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-l">
+    <div class="hm">CXN</div>
+    <div>
+      <div class="hdr-title">UM Transformation — Connectivity Guide</div>
+      <div class="hdr-sub">EMR integrations · Delegated vendor connections · Intake channel configurations</div>
+    </div>
+  </div>
+  <div class="hdr-r">
+    <button class="hbtn" onclick="CxnApp.openAdd()">+ Add connection</button>
+    <button class="hbtn" onclick="CxnApp.exportJson()">Export JSON</button>
+    <a class="hbtn blue" href="predictal_pa_journey.html" title="Return to the PA Journey map">← Journey map</a>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="wrap">
+
+  <!-- INTRO -->
+  <div class="intro">
+    <div class="intro-text">
+      <h1>PA Connectivity Guide</h1>
+      <p>Reference for every intake channel, EMR integration, and delegated vendor connection in the Predictal PA ecosystem. Each card shows the connection method, data flows, go-live status, PM owner, and the journey map steps it affects. Click any step tag to open that step in the journey map.</p>
+    </div>
+    <div class="intro-stats" id="stats-bar">
+      <div class="stat"><div class="stat-n" id="stat-total">—</div><div class="stat-l">Total connections</div></div>
+      <div class="stat"><div class="stat-n" id="stat-prod">—</div><div class="stat-l">In production</div></div>
+      <div class="stat"><div class="stat-n" id="stat-planned">—</div><div class="stat-l">Planned/pilot</div></div>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="fbar">
+    <span class="fl">Type</span>
+    <button class="chip" onclick="CxnApp.filter('all',this)">All</button>
+    <button class="chip" onclick="CxnApp.filter('emr',this)">EMR</button>
+    <button class="chip" onclick="CxnApp.filter('intake-channel',this)">Intake channel</button>
+    <button class="chip" onclick="CxnApp.filter('delegated-vendor',this)">Delegated vendor</button>
+    <div class="fsep"></div>
+    <span class="fl">Protocol</span>
+    <button class="chip" onclick="CxnApp.filter('fhir',this)">FHIR R4</button>
+    <button class="chip" onclick="CxnApp.filter('edi',this)">EDI 278</button>
+    <button class="chip" onclick="CxnApp.filter('api',this)">API</button>
+    <button class="chip" onclick="CxnApp.filter('epic-network',this)">Epic Network</button>
+    <div class="fsep"></div>
+    <span class="fl">Status</span>
+    <button class="chip" onclick="CxnApp.filter('prod',this)">Production</button>
+    <button class="chip" onclick="CxnApp.filter('pilot',this)">Pilot</button>
+    <button class="chip" onclick="CxnApp.filter('planned',this)">Planned</button>
+    <button class="chip" onclick="CxnApp.filter('future',this)">Future</button>
+    <div class="fsep"></div>
+    <input type="text" id="search-box" placeholder="Search connections…"
+      style="padding:4px 10px;font-size:11px;border:1px solid var(--border);border-radius:10px;background:var(--s3);color:var(--text);font-family:var(--font);width:180px"
+      oninput="CxnApp.search(this.value)">
+  </div>
+
+  <!-- CARDS GRID -->
+  <div id="cards-grid" class="grid"></div>
+  <div id="empty-state" class="empty" style="display:none">
+    <h3>No connections match</h3>
+    <p>Try a different filter or <button onclick="CxnApp.filter('all')" style="background:none;border:none;color:var(--blue);cursor:pointer;font-family:var(--font);font-size:12px">clear filters</button>.</p>
+  </div>
+
+</div>
+
+<!-- ADD / EDIT CONNECTION MODAL -->
+<div class="overlay" id="modal-add">
+  <div class="modal">
+    <div class="mhdr">
+      <h3 id="modal-title">Add connection</h3>
+      <p>Document a new EMR, intake channel, or delegated vendor connection.</p>
+    </div>
+    <div class="mbody">
+      <div class="fr-row">
+        <div class="fr"><label>Connection name *</label><input id="f-name" type="text" placeholder="e.g. Epic Payer Platform — UPMC"></div>
+        <div class="fr"><label>Vendor / system</label><input id="f-vendor" type="text" placeholder="e.g. Epic Systems"></div>
+      </div>
+      <div class="fr-row">
+        <div class="fr"><label>Type</label>
+          <select id="f-type">
+            <option value="emr">EMR integration</option>
+            <option value="intake-channel">Intake channel</option>
+            <option value="delegated-vendor">Delegated vendor</option>
+          </select>
+        </div>
+        <div class="fr"><label>Status</label>
+          <select id="f-status">
+            <option value="planned">Planned</option>
+            <option value="pilot">Pilot</option>
+            <option value="prod">Production</option>
+            <option value="future">Future / evaluating</option>
+          </select>
+        </div>
+      </div>
+      <div class="fr"><label>Protocol(s)</label>
+        <select id="f-protocol" multiple style="min-height:90px">
+          <option value="fhir">FHIR R4 (HL7 Da Vinci)</option>
+          <option value="edi">EDI 278</option>
+          <option value="api">REST API</option>
+          <option value="epic-network">Epic Payer Network</option>
+          <option value="hl7v2">HL7 v2.x</option>
+          <option value="phone">Phone / voice</option>
+          <option value="fax">Fax / OCR</option>
+          <option value="email">Email / portal</option>
+          <option value="sftp">SFTP batch</option>
+        </select>
+        <span style="font-size:9px;color:var(--t3);margin-top:2px">Hold Ctrl/Cmd to select multiple</span>
+      </div>
+      <div class="fr"><label>What this connection does</label>
+        <textarea id="f-desc" placeholder="Brief description of what this connection enables — what data flows, what problem it solves."></textarea>
+      </div>
+      <div class="fr"><label>Inbound data flows (what Predictal/enGen receives)</label>
+        <textarea id="f-inbound" style="min-height:50px" placeholder="e.g. PA requests, eligibility, clinical documentation, auth status queries…"></textarea>
+      </div>
+      <div class="fr"><label>Outbound data flows (what Predictal/enGen sends back)</label>
+        <textarea id="f-outbound" style="min-height:50px" placeholder="e.g. Auth decisions, status updates, EOB data, FHIR ClaimResponse…"></textarea>
+      </div>
+      <div class="fr"><label>Go-live checklist (one item per line)</label>
+        <textarea id="f-checklist" style="min-height:80px" placeholder="Credentials and endpoint URLs configured&#10;Test environment validated&#10;Provider org onboarded&#10;Monitoring and alerting in place"></textarea>
+      </div>
+      <div class="fr-row">
+        <div class="fr"><label>PM owner</label><input id="f-owner" type="text" placeholder="PM name"></div>
+        <div class="fr"><label>Target go-live</label><input id="f-golive" type="text" placeholder="e.g. Q3 2026"></div>
+      </div>
+      <div class="fr"><label>Journey map steps affected (comma-separated step IDs)</label>
+        <input id="f-steps" type="text" placeholder="e.g. phone-intake, availity-submit, crd, case-create"></div>
+      <div class="fr"><label>Notes / integration constraints</label>
+        <textarea id="f-notes" style="min-height:50px" placeholder="Architecture notes, dependencies, known limitations…"></textarea>
+      </div>
+      <div class="mact">
+        <button class="mb" onclick="CxnApp.closeAdd()">Cancel</button>
+        <button class="mb blue" onclick="CxnApp.saveConnection()">Save connection</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   BUILT-IN CONNECTIONS — editable via Add/Edit
+═══════════════════════════════════════════════════════ */
+const BUILTIN_CONNECTIONS = [
+
+  /* ── INTAKE CHANNELS ── */
+  {id:'ch-phone',name:'Phone intake — provider services',vendor:'Highmark Provider Services / Call Center',
+   type:'intake-channel',status:'prod',protocols:['phone'],
+   desc:'Providers call the Highmark provider services line to verbally submit PA requests. Call center staff manually enter the request into Predictal via the web UI. Highest unit cost of all intake channels — each call consumes FTE time plus data entry. Primary deflection target for admin savings initiatives.',
+   inbound:'PA request details dictated by provider or read from fax; demographic and service information; provider NPI and rendering location',
+   outbound:'Acknowledgment of receipt; RFAI notification if information is incomplete; auth number or denial once adjudicated',
+   checklist:['Provider services staff trained on Predictal manual entry','RFAI reason code taxonomy documented','Call volume metrics in reporting','IVR routing configured to PA queue'],
+   owner:'PM — Intake optimization',goLive:'Production',
+   steps:['phone-intake','case-create','completeness'],
+   notes:'Track RFAI rate by intake channel in Predictal reporting. Phone typically has 2–3× the RFAI rate of Availity EDI submissions. Use RFAI reason codes to identify top training opportunities for call center staff.'},
+
+  {id:'ch-fax',name:'Fax intake — OCR and manual processing',vendor:'Kofax / Nuance / Predictal fax workflow',
+   type:'intake-channel',status:'prod',protocols:['fax'],
+   desc:'Providers submit PA requests and supporting clinical documentation by fax to a Highmark UM fax number. Received faxes are processed through OCR software to extract structured data, then routed to Predictal. Low OCR confidence documents are escalated for manual data entry. Clinical attachments are stored in the Predictal case.',
+   inbound:'PA request form; clinical documentation (office notes, imaging reports, lab results); provider attestation',
+   outbound:'Auth determination letter faxed back to provider; RFAI request for additional information sent to provider missing information',
+   checklist:['Fax intake number published in provider directory','OCR confidence threshold configured','Manual review queue staffed for low-confidence documents','Fax-to-Predictal data mapping validated','Clinical attachment storage configured'],
+   owner:'PM — Intake optimization',goLive:'Production',
+   steps:['fax-intake','case-create','completeness'],
+   notes:'OCR accuracy is the primary driver of fax-channel RFAI rate. Review OCR confidence logs monthly to identify document types with consistently low accuracy — those are candidates for manual entry templates or provider education.'},
+
+  {id:'ch-email',name:'Email / provider portal intake',vendor:'Highmark provider portal',
+   type:'intake-channel',status:'prod',protocols:['email'],
+   desc:'Providers submit PA requests via the Highmark provider portal or secure email. Submissions are reviewed by intake staff and manually routed into Predictal. Separate from Availity Essentials. Represents a middle tier between phone/fax and fully automated digital channels.',
+   inbound:'PA request form data; attached clinical documentation',
+   outbound:'Portal acknowledgment; auth determination communicated via portal secure message or email',
+   checklist:['Provider portal authentication configured','Intake staff workflow for portal queue established','SLA for portal intake documented','Provider education on portal submission complete'],
+   owner:'PM — Intake optimization',goLive:'Production',
+   steps:['email-portal-intake','case-create','completeness'],
+   notes:'Consolidating portal intake into Availity Essentials eliminates a parallel intake queue and reduces staffing. Measure portal submission volume by provider NPI to identify migration targets.'},
+
+  /* ── EMR INTEGRATIONS ── */
+  {id:'emr-epic-payer',name:'Epic Payer Platform',vendor:'Epic Systems',
+   type:'emr',status:'planned',protocols:['epic-network'],
+   desc:"Epic Payer Platform enables Highmark payer-side integration directly within Epic for all Epic-hosted provider organizations on Highmark's book of business. Supports real-time PA initiation from Epic Order Transmit, PA status lookups from Epic scheduling and MyChart, and automated determination responses returned to the provider EHR — all within Epic workflows. Distinct from CMS 0057-F FHIR (CRD/DTR/PAS): Epic Payer Platform uses Epic's proprietary payer network, not HL7 Da Vinci standards. The two can coexist on the same Predictal instance.",
+   inbound:'PA requests from Epic Order Transmit; auth status queries from Epic scheduling; patient demographic data',
+   outbound:'Real-time auth decisions (approve/pend/deny) returned to Epic; PA status updates; auth numbers for scheduling',
+   checklist:['Highmark Epic Payer Platform onboarding with Epic completed','Predictal Epic integration module configured','Test environment with Epic sandbox validated','Provider Epic instances enrolled in Highmark payer network','MyChart PA status display configured','Go-live monitoring and alerting in place','Provider education and go-live communication sent'],
+   owner:'PM — CMS 0057-F / EMR integrations',goLive:'Q4 2026',
+   steps:['epic-payer-platform','availity-automation','case-create','approved'],
+   notes:"Epic Payer Platform and CMS 0057-F FHIR are separate integration tracks with different onboarding paths. Epic Payer Platform requires Highmark to be enrolled in Epic's payer network — coordinate with enGen and Epic account team. Epic-hosted providers are a large share of Highmark's commercial and MA provider network; prioritize Epic Payer Platform for highest-volume provider systems first."},
+
+  {id:'emr-cerner',name:'Oracle Health (Cerner) — FHIR R4',vendor:'Oracle Health (Cerner)',
+   type:'emr',status:'planned',protocols:['fhir','api'],
+   desc:'FHIR R4 integration with Oracle Health (Cerner) EHR systems for CMS 0057-F CRD, DTR, and PAS. Enables coverage requirements discovery at order entry and real-time prior authorization submission within Cerner workflows. Implementation follows HL7 Da Vinci CRD/DTR/PAS implementation guides.',
+   inbound:'FHIR CRD hook payloads (patient context, service requested); PAS ClaimRequest bundles; DTR questionnaire responses',
+   outbound:'CRD coverage determination responses (PA required/not required); DTR questionnaire templates; PAS ClaimResponse (approved/pended/denied)',
+   checklist:['Cerner SMART on FHIR app registration complete','FHIR endpoint URLs configured in Predictal','CRD hook configuration validated in Cerner test environment','DTR questionnaire templates mapped to Cerner workflow','PAS ClaimRequest/Response format validation complete','Provider org FHIR sandbox testing complete'],
+   owner:'PM — CMS 0057-F / EMR integrations',goLive:'2027 roadmap',
+   steps:['crd','dtr','pas','case-create'],
+   notes:'Oracle Health FHIR implementation follows the same HL7 Da Vinci IGs as Epic FHIR, but configuration and testing is done separately. Prioritize by provider volume on Cerner within the Highmark network.'},
+
+  {id:'emr-meditech',name:'MEDITECH — EDI 278 / Expanse',vendor:'MEDITECH',
+   type:'emr',status:'future',protocols:['edi','fhir'],
+   desc:'MEDITECH Expanse supports FHIR R4 and EDI 278 for prior authorization. EDI 278 submissions route through Availity. FHIR-based CRD/DTR/PAS is available in MEDITECH Expanse for participating payers. MEDITECH represents a smaller but meaningful share of Highmark network providers, particularly community and critical access hospitals.',
+   inbound:'EDI 278 PA transactions via Availity; FHIR CRD/PAS requests from MEDITECH Expanse',
+   outbound:'EDI 278 PA response (278 acknowledgment + 278 response); FHIR ClaimResponse',
+   checklist:['MEDITECH Expanse FHIR capability confirmed with provider','Availity EDI 278 connection validated','FHIR endpoint configuration documented','Test environment access arranged'],
+   owner:'PM — EMR integrations',goLive:'Evaluating',
+   steps:['availity-submit','crd','pas','case-create'],
+   notes:'MEDITECH EDI 278 through Availity is likely already functioning for many MEDITECH providers. The incremental work is the FHIR-based CRD/DTR/PAS layer on top. Confirm MEDITECH Expanse version at each provider before committing to FHIR scope.'},
+
+  /* ── DELEGATED VENDORS ── */
+  {id:'del-bh',name:'Behavioral health delegated UM',vendor:'TBD / LOB-specific',
+   type:'delegated-vendor',status:'prod',protocols:['api','sftp'],
+   desc:'Behavioral health PA requests meeting delegation criteria route from Predictal to the contracted behavioral health UM vendor. Predictal retains the case shell for audit and SLA tracking. The delegated vendor makes the clinical determination and returns the decision to Predictal for authorization issuance.',
+   inbound:'PA case data from Predictal (demographics, service requested, clinical codes); clinical documentation',
+   outbound:'Clinical determination (approve/deny/pend); auth number; denial reason code; peer-to-peer availability',
+   checklist:['Delegation agreement executed','API or SFTP data exchange configured and tested','Case routing rules in Predictal configured','SLA and turnaround time metrics agreed','Audit log passback from vendor configured','Credentialing and URAC compliance verified'],
+   owner:'PM — Delegated UM',goLive:'Production',
+   steps:['delegate','nurse-queue','md-queue','approved'],
+   notes:'Predictal always creates a case shell for delegated requests regardless of which entity makes the clinical decision. This is the audit record for URAC/NCQA accreditation. Verify that denial reasons and peer-to-peer data return from the vendor in a structured format Predictal can store.'},
+
+  {id:'del-rad',name:'Radiology management — delegated UM',vendor:'AIM Specialty Health / NIA / TBD',
+   type:'delegated-vendor',status:'prod',protocols:['api'],
+   desc:'High-cost radiology services (MRI, CT, PET, nuclear medicine) meeting delegation criteria route to the radiology benefit manager. Predictal maintains the case record. The radiology manager applies evidence-based criteria (typically Magellan/AIM ACR appropriateness criteria) and returns the determination.',
+   inbound:'PA request with CPT codes, diagnosis, ordering provider, clinical indication; clinical notes if attached',
+   outbound:'Auth decision; alternative service suggestions (if applicable); peer-to-peer scheduling data',
+   checklist:['Radiology UM vendor contract current','CPT code routing rules configured in Predictal','Clinical criteria version documented','API connection tested with sample transactions','Auth number format compatible with Predictal schema'],
+   owner:'PM — Delegated UM',goLive:'Production',
+   steps:['delegate','aah','approved'],
+   notes:'Radiology delegation is high-volume and high-dollar. Monitor auth-to-claim match rate for radiology delegated cases — mismatches signal routing or determination format issues.'},
+
+  {id:'del-specialty-rx',name:'Specialty pharmacy — delegated UM',vendor:'Specialty Rx UM vendor',
+   type:'delegated-vendor',status:'prod',protocols:['api','sftp'],
+   desc:'Specialty pharmacy PA requests (oncology, biologics, high-cost injectable) route to the specialty pharmacy UM vendor for clinical determination. Predictal maintains the case and SLA. Step therapy verification and clinical criteria application are performed by the specialty Rx UM team.',
+   inbound:'PA request with NDC/HCPCS codes; diagnosis; step therapy documentation; prescriber information',
+   outbound:'Auth decision; step therapy exception approval/denial; prior authorization number',
+   checklist:['Specialty pharmacy vendor agreement current','Drug code routing rules (NDC/HCPCS) configured','Step therapy requirements documented per LOB','Clinical criteria version documented and versioned','Audit passback configured'],
+   owner:'PM — Delegated UM',goLive:'Production',
+   steps:['delegate','aah','approved'],
+   notes:'Step therapy documentation requirements vary by LOB. Ensure the delegation API can pass through the full step therapy documentation so the specialty vendor has what they need without an RFAI.'},
+
+  {id:'del-transplant',name:'Transplant management — delegated UM',vendor:'Transplant UM vendor / Center of Excellence network',
+   type:'delegated-vendor',status:'prod',protocols:['api'],
+   desc:'Transplant PA requests route to the transplant UM team or Center of Excellence network for highly specialized clinical review. Predictal tracks the case and SLA. Concurrent review and case management services are coordinated through this channel post-authorization.',
+   inbound:'Transplant PA request; full clinical workup; center of excellence designation; transplant type',
+   outbound:'Auth determination; COE designation confirmation; concurrent review schedule',
+   checklist:['COE network contracts current','Transplant case routing logic configured','Concurrent review scheduling integration tested','Clinical criteria documented (transplant-specific)'],
+   owner:'PM — Delegated UM',goLive:'Production',
+   steps:['delegate','approved','scheduling'],
+   notes:'Transplant cases have the highest clinical and financial stakes. Ensure the Predictal case record captures all COE and eligibility determination data for audit purposes.'},
+
+  /* ── FHIR / CMS 0057-F ── */
+  {id:'fhir-crd',name:'CRD — enGen CDS Service (Axway · Smile CDR · MCG Path · GMM)',vendor:'enGen / Axway / Smile CDR / MCG Health',
+   type:'emr',status:'prod',protocols:['fhir','api'],
+   desc:'Coverage Requirements Discovery is an enGen-built proprietary CDS (Clinical Decision Support) service — not a generic FHIR server. Architecture: EHR fires CDS Hooks at order entry → Axway API gateway (authentication, routing, rate limiting) → Smile CDR FHIR server (CDS Hooks endpoint, FHIR R4 / Da Vinci CRD IG conformance) → enGen CRD service (PA requirement logic) → MCG Path (runtime criteria API) → MCG Guidelines Modification Module (GMM, policy repository). Returns a CDS card: PA required / not required / alternative suggested.',
+   inbound:'CDS Hooks request with patient context, ordering provider, CPT/HCPCS code, encounter data — routed through Axway to Smile CDR',
+   outbound:'CDS Hooks card with PA status, documentation requirements, and DTR link — returned through Axway to EHR',
+   checklist:['Axway API endpoint published and EHR client credentials configured','Smile CDR CDS Hooks endpoint active and validated','enGen CRD service deployed and LOB coverage validated','MCG Path API connectivity confirmed','MCG GMM policies current for all in-scope service types','CRD response latency monitored (<200ms P99)','EHR-specific CDS Hooks integration tested (Epic, Cerner, etc.)','Da Vinci CRD IG conformance validated in Smile CDR'],
+   owner:'PM — CMS 0057-F compliance',goLive:'Production (Epic FHIR-connected orgs)',
+   steps:['crd','availity-automation','case-create'],
+   notes:'CRD response latency is critical — the EHR fires CRD hooks synchronously at order entry. Target <200ms. Axway and Smile CDR add minimal overhead (<5ms) when healthy — monitor end-to-end latency from EHR to CDS card return. MCG Path policy lookup is typically the highest-latency internal call. Epic and Cerner CDS Hooks configurations differ; test each EHR separately.'},
+
+  {id:'infra-axway',name:'Axway API Gateway — enGen API repository',vendor:'Axway',
+   type:'emr',status:'prod',protocols:['api'],
+   desc:'Enterprise API management platform serving as the Highmark/enGen API repository for all external FHIR and PA-related APIs. All CRD and PAS traffic from EHRs enters through Axway. Enforces OAuth2 authentication, rate limiting, request routing, audit logging, and API versioning. API definitions for CRD and PAS are published and governed in Axway.',
+   inbound:'CDS Hooks requests and FHIR ClaimRequests from EHR systems',
+   outbound:'Routed requests to Smile CDR; responses returned to EHRs',
+   checklist:['CRD and PAS API definitions published in Axway catalog','EHR client credentials (OAuth2 client ID/secret) provisioned','Rate limits configured per EHR org','API audit logging active and routed to 310 database reporting','Certificate management current','Axway health monitoring configured'],
+   owner:'PM — CMS 0057-F / Platform engineering',goLive:'Production',
+   steps:['crd','pas'],
+   notes:'Every new EHR connection to CRD or PAS requires Axway credential provisioning. Coordinate with the platform team on API versioning strategy — CMS 0057-F IG updates will require API version management in Axway. Monitor Axway error rates as a leading indicator of EHR connectivity issues.'},
+
+  {id:'infra-smilecdr',name:'Smile CDR — FHIR R4 Platform',vendor:'Smile Digital Health',
+   type:'emr',status:'prod',protocols:['fhir','api'],
+   desc:'Smile CDR (Smile Digital Health) is the FHIR R4 server and conformance engine backing the enGen CRD and PAS services. Hosts the CDS Hooks endpoint (CRD), validates incoming FHIR resources against Da Vinci IGs, stores FHIR resources (questionnaire templates, ClaimRequest history), and routes validated payloads to the enGen CRD and PAS services. Ensures HL7 Da Vinci CRD and PAS IG conformance.',
+   inbound:'CDS Hooks payloads from Axway; FHIR ClaimRequest bundles from Axway',
+   outbound:'Validated payloads to enGen CRD/PAS services; FHIR ClaimResponse to EHRs; FHIR conformance validation errors',
+   checklist:['Smile CDR deployment current with supported FHIR R4 version','Da Vinci CRD and PAS IGs loaded and conformance rules active','CDS Hooks endpoint active and health-checked','FHIR resource validation errors monitored and alerted','DTR questionnaire templates stored and versioned in Smile CDR','Smile CDR ↔ enGen CRD/PAS service connectivity confirmed'],
+   owner:'PM — CMS 0057-F / Platform engineering',goLive:'Production',
+   steps:['crd','dtr','pas'],
+   notes:'Smile CDR FHIR conformance validation is the layer that catches malformed payloads before they reach the enGen business logic. Monitor Smile CDR validation error rates by EHR — high error rates from a specific EHR indicate an integration configuration issue on that EHR side.'},
+
+  {id:'infra-mcgpath',name:'MCG Path — Criteria Runtime API',vendor:'MCG Health (Hearst)',
+   type:'emr',status:'prod',protocols:['api'],
+   desc:'MCG Path is the runtime API connectivity layer between the enGen CRD service / Auth Automation Hub (AAH) and the MCG Guidelines Modification Module (GMM). At decision time, enGen systems call MCG Path with the relevant clinical context; MCG Path retrieves the applicable active policy version from GMM and returns the criteria evaluation result. MCG Path is called by both CRD (at order entry) and AAH (at PA adjudication).',
+   inbound:'Criteria evaluation requests from enGen CRD service and AAH — includes service code (CPT/HCPCS), diagnosis, patient demographics, LOB',
+   outbound:'Active policy version from GMM; criteria evaluation result (met / not met / additional info required); applicable policy citation',
+   checklist:['MCG Path API credentials and endpoint configured in enGen CRD and AAH','Policy version sync between MCG Path and GMM confirmed','MCG Path latency SLA (<50ms typical) monitored','Fallback behavior defined if MCG Path is unavailable','Policy update deployment process documented and tested'],
+   owner:'PM — Clinical criteria / AAH',goLive:'Production',
+   steps:['autoauth','crd','mcg-applied'],
+   notes:'MCG Path is a shared dependency between CRD and AAH. Policy changes published in GMM propagate to MCG Path and affect both CRD responses and AAH auto-approval rates simultaneously. Coordinate GMM policy release timing with both the CRD and AAH PM tracks. MCG Path availability is a critical dependency — monitor uptime and have a degraded-mode strategy defined.'},
+
+  {id:'fhir-dtr',name:'CMS 0057-F: Documentation Templates & Rules (DTR)',vendor:'HL7 Da Vinci / enGen / SMART on FHIR',
+   type:'emr',status:'prod',protocols:['fhir'],
+   desc:'DTR launches a SMART on FHIR app from the EHR when CRD determines PA is required. The app pre-populates documentation fields from existing EHR data (structured data extraction) using MCG-aligned questionnaire templates. Reduces documentation burden on providers and decreases RFAI rates.',
+   inbound:'SMART launch context (patient, encounter, service); EHR data responses to FHIR queries (conditions, observations, medications)',
+   outbound:'Completed FHIR Questionnaire Response with pre-populated clinical data; link back to PAS submission',
+   checklist:['SMART on FHIR app registration complete in target EHRs','Questionnaire templates validated against MCG criteria','FHIR data extraction queries tested (conditions, obs, meds)','DTR-to-PAS handoff tested end-to-end','Provider staff walkthrough complete'],
+   owner:'PM — CMS 0057-F compliance',goLive:'Production (Epic FHIR-connected orgs)',
+   steps:['dtr','completeness','case-create'],
+   notes:'DTR quality is determined by the completeness of structured EHR data. Providers with incomplete structured data see lower pre-population rates and higher manual documentation burden. Track DTR completion rates by provider org to identify where structured data quality is limiting DTR value.'},
+
+  {id:'fhir-pas',name:'PAS — enGen FHIR PA Service (Axway · Smile CDR · AAH · MCG Path)',vendor:'enGen / Axway / Smile CDR / MCG Health',
+   type:'emr',status:'prod',protocols:['fhir','api'],
+   desc:'Prior Authorization Support API built on Smile CDR and routed through Axway. Architecture: EHR submits FHIR ClaimRequest → Axway (API gateway) → Smile CDR (FHIR R4 / Da Vinci PAS IG conformance) → enGen PAS service → Auth Automation Hub (AAH) → MCG Path → MCG GMM (criteria evaluation) → FHIR ClaimResponse returned synchronously (approved / pended / denied). Required for Medicare Advantage and Medicaid from January 2026 per CMS 0057-F.',
+   inbound:'FHIR Bundle containing ClaimRequest with patient data, service details, prior auth documentation, DTR questionnaire response',
+   outbound:'FHIR ClaimResponse with determination (approved/pended/denied), auth number, pend reason, or denial reason with appeal rights',
+   checklist:['Axway API endpoint published and EHR client credentials configured','Smile CDR FHIR endpoint active and Da Vinci PAS IG conformance validated','ClaimRequest/Response schema validated','MCG Path connectivity confirmed for PAS-triggered AAH evaluation','MCG GMM policies current for all in-scope service types','Real-time AAH decisioning configured for PAS-eligible services','Pend workflow for non-auto cases configured','CMS compliance attestation timeline documented','MA/Medicaid mandate scope confirmed by LOB'],
+   owner:'PM — CMS 0057-F compliance',goLive:'Production (MA/Medicaid mandate 2026)',
+   steps:['pas','aah','approved','case-create'],
+   notes:'PAS is the centerpiece of CMS 0057-F compliance. The 2026 mandate requires real-time response for all MA and Medicaid PA requests submitted via FHIR. Monitor ClaimRequest volume growth vs. manual channel volume — increasing PAS volume indicates provider adoption and is a leading indicator of phone/fax deflection.'},
+
+];
+
+/* ═══════════════════════════════════════════════════
+   STATE & PERSISTENCE
+═══════════════════════════════════════════════════ */
+let connections = [];
+let activeFilter = 'all';
+let searchTerm = '';
+let editingId = null;
+
+const JOURNEY_MAP_URL = 'predictal_pa_journey.html';
+
+const STATUS_LABELS = {prod:'Production',pilot:'Pilot',planned:'Planned',future:'Evaluating'};
+const STATUS_CLASSES = {prod:'bd-prod',pilot:'bd-pilot',planned:'bd-planned',future:'bd-future'};
+const TYPE_LABELS = {emr:'EMR integration','intake-channel':'Intake channel','delegated-vendor':'Delegated vendor'};
+const PROTOCOL_LABELS = {fhir:'FHIR R4',edi:'EDI 278',api:'REST API','epic-network':'Epic Network',hl7v2:'HL7 v2.x',phone:'Phone',fax:'Fax/OCR',email:'Email/Portal',sftp:'SFTP'};
+const PROTOCOL_CLASSES = {fhir:'bd-fhir',edi:'bd-edi',api:'bd-api','epic-network':'bd-epic',hl7v2:'bd-edi',phone:'bd-phone',fax:'bd-fax',email:'bd-email',sftp:'bd-edi'};
+
+function persist() {
+  const custom = connections.filter(c=>!BUILTIN_CONNECTIONS.find(b=>b.id===c.id));
+  try{ localStorage.setItem('cxn_guide_v1', JSON.stringify(custom)); }catch(e){}
+}
+function load() {
+  connections = JSON.parse(JSON.stringify(BUILTIN_CONNECTIONS));
+  try{
+    const s = localStorage.getItem('cxn_guide_v1');
+    if(s) connections = connections.concat(JSON.parse(s));
+  }catch(e){}
+}
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ═══════════════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════════════ */
+function renderCards() {
+  const grid = document.getElementById('cards-grid');
+  const empty = document.getElementById('empty-state');
+  const visible = connections.filter(matchesFilters);
+
+  // Stats
+  document.getElementById('stat-total').textContent = connections.length;
+  document.getElementById('stat-prod').textContent = connections.filter(c=>c.status==='prod').length;
+  document.getElementById('stat-planned').textContent = connections.filter(c=>c.status==='planned'||c.status==='pilot'||c.status==='future').length;
+
+  if(!visible.length){ grid.innerHTML=''; empty.style.display=''; return; }
+  empty.style.display='none';
+
+  grid.innerHTML = visible.map(c => renderCard(c)).join('');
+}
+
+function renderCard(c) {
+  const protocolBadges = (c.protocols||[]).map(p=>`<span class="badge ${PROTOCOL_CLASSES[p]||'bd-api'}">${PROTOCOL_LABELS[p]||p}</span>`).join('');
+  const typeLabel = TYPE_LABELS[c.type]||c.type;
+  const typeClass = c.type==='emr'?'bd-emr':c.type==='delegated-vendor'?'bd-vendor':'bd-email';
+  const statusBadge = `<span class="badge ${STATUS_CLASSES[c.status]||'bd-planned'}">${STATUS_LABELS[c.status]||c.status}</span>`;
+
+  const flowsHtml = [
+    c.inbound ? `<div class="flow-row"><span class="flow-dir in">IN</span><span>${esc(c.inbound.slice(0,120)+(c.inbound.length>120?'…':''))}</span></div>` : '',
+    c.outbound ? `<div class="flow-row"><span class="flow-dir out">OUT</span><span>${esc(c.outbound.slice(0,120)+(c.outbound.length>120?'…':''))}</span></div>` : '',
+  ].filter(Boolean).join('');
+
+  const checkItems = (c.checklist||[]).slice(0,5).map(item=>`<li>${esc(item)}</li>`).join('');
+  const moreChecks = (c.checklist||[]).length > 5 ? `<li style="color:var(--t3)">+ ${(c.checklist||[]).length-5} more items…</li>` : '';
+
+  const stepTags = (c.steps||[]).map(s=>
+    `<a class="step-ref" href="${JOURNEY_MAP_URL}" title="Open ${s} in journey map" onclick="sessionStorage.setItem('cxn-highlight','${s}')">${s}</a>`
+  ).join('');
+
+  const icon = c.type==='emr'?'🏥':c.type==='intake-channel'?'📥':'🔗';
+  const isBuiltin = !!BUILTIN_CONNECTIONS.find(b=>b.id===c.id);
+
+  return `<div class="conn-card" id="card-${esc(c.id)}" data-type="${esc(c.type)}" data-status="${esc(c.status)}" data-protocols="${(c.protocols||[]).join(' ')}">
+    <div class="cc-hdr">
+      <div class="cc-icon" style="background:${c.type==='emr'?'#EDE9FE':c.type==='intake-channel'?'#E0F2FE':'#FCE7F3'}">${icon}</div>
+      <div style="flex:1;min-width:0">
+        <div class="cc-title">${esc(c.name)}</div>
+        <div class="cc-sub">${esc(c.vendor||'')}</div>
+        <div class="cc-badges">
+          <span class="badge ${typeClass}">${typeLabel}</span>
+          ${statusBadge}
+          ${protocolBadges}
+        </div>
+      </div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-section">
+        <div class="cc-section-lbl">What this connection does</div>
+        <p>${esc(c.desc||'').slice(0,220)+(c.desc&&c.desc.length>220?'…':'')}</p>
+      </div>
+      ${flowsHtml ? `<div class="cc-section"><div class="cc-section-lbl">Data flows</div>${flowsHtml}</div>` : ''}
+      ${checkItems ? `<div class="cc-section">
+        <div class="cc-section-lbl">Go-live checklist</div>
+        <ul class="checklist">${checkItems}${moreChecks}</ul>
+      </div>` : ''}
+      ${stepTags ? `<div class="cc-section">
+        <div class="cc-section-lbl">Journey map steps affected</div>
+        <div class="steps-list">${stepTags}</div>
+      </div>` : ''}
+      ${c.notes ? `<div class="cc-section">
+        <div class="cc-section-lbl">PM notes</div>
+        <p style="font-style:italic;color:var(--t3)">${esc(c.notes.slice(0,180)+(c.notes.length>180?'…':''))}</p>
+      </div>` : ''}
+    </div>
+    <div class="cc-footer">
+      <div class="cc-owner">
+        ${c.owner?`<strong>${esc(c.owner)}</strong>`:''} ${c.goLive?`· Target: ${esc(c.goLive)}`:''}
+      </div>
+      <div class="cc-actions">
+        <button class="cab" onclick="CxnApp.editConnection('${esc(c.id)}')">Edit</button>
+        ${!isBuiltin?`<button class="cab" onclick="CxnApp.deleteConnection('${esc(c.id)}')">Delete</button>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════════
+   FILTERING
+═══════════════════════════════════════════════════ */
+function matchesFilters(c) {
+  const s = searchTerm.toLowerCase();
+  if(s && !JSON.stringify(c).toLowerCase().includes(s)) return false;
+  if(activeFilter === 'all') return true;
+  if(['emr','intake-channel','delegated-vendor'].includes(activeFilter)) return c.type===activeFilter;
+  if(['prod','pilot','planned','future'].includes(activeFilter)) return c.status===activeFilter;
+  if(activeFilter==='fhir') return (c.protocols||[]).includes('fhir');
+  if(activeFilter==='edi') return (c.protocols||[]).includes('edi');
+  if(activeFilter==='api') return (c.protocols||[]).includes('api');
+  if(activeFilter==='epic-network') return (c.protocols||[]).includes('epic-network');
+  return true;
+}
+
+/* ═══════════════════════════════════════════════════
+   APP PUBLIC API
+═══════════════════════════════════════════════════ */
+const CxnApp = {
+  filter(val, btn) {
+    activeFilter = val;
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+    if(btn) btn.classList.add('on');
+    else { const all=document.querySelector('.chip'); if(all) all.classList.add('on'); }
+    renderCards();
+  },
+  search(val) { searchTerm=val; renderCards(); },
+
+  openAdd() {
+    editingId = null;
+    document.getElementById('modal-title').textContent = 'Add connection';
+    ['f-name','f-vendor','f-desc','f-inbound','f-outbound','f-checklist','f-owner','f-golive','f-steps','f-notes'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+    document.getElementById('f-type').value='emr';
+    document.getElementById('f-status').value='planned';
+    Array.from(document.getElementById('f-protocol').options).forEach(o=>o.selected=false);
+    document.getElementById('modal-add').classList.add('open');
+  },
+
+  editConnection(id) {
+    const c = connections.find(x=>x.id===id); if(!c) return;
+    editingId = id;
+    document.getElementById('modal-title').textContent = 'Edit connection';
+    document.getElementById('f-name').value = c.name||'';
+    document.getElementById('f-vendor').value = c.vendor||'';
+    document.getElementById('f-type').value = c.type||'emr';
+    document.getElementById('f-status').value = c.status||'planned';
+    document.getElementById('f-desc').value = c.desc||'';
+    document.getElementById('f-inbound').value = c.inbound||'';
+    document.getElementById('f-outbound').value = c.outbound||'';
+    document.getElementById('f-checklist').value = (c.checklist||[]).join('\n');
+    document.getElementById('f-owner').value = c.owner||'';
+    document.getElementById('f-golive').value = c.goLive||'';
+    document.getElementById('f-steps').value = (c.steps||[]).join(', ');
+    document.getElementById('f-notes').value = c.notes||'';
+    const sel = document.getElementById('f-protocol');
+    Array.from(sel.options).forEach(o=>{ o.selected=(c.protocols||[]).includes(o.value); });
+    document.getElementById('modal-add').classList.add('open');
+  },
+
+  saveConnection() {
+    const name = document.getElementById('f-name').value.trim(); if(!name){ alert('Name is required.'); return; }
+    const protocols = Array.from(document.getElementById('f-protocol').selectedOptions).map(o=>o.value);
+    const checklist = document.getElementById('f-checklist').value.split('\n').map(l=>l.trim()).filter(Boolean);
+    const steps = document.getElementById('f-steps').value.split(',').map(s=>s.trim()).filter(Boolean);
+    const conn = {
+      id: editingId || 'cxn-'+Date.now(),
+      name, vendor:document.getElementById('f-vendor').value.trim(),
+      type:document.getElementById('f-type').value,
+      status:document.getElementById('f-status').value,
+      protocols, desc:document.getElementById('f-desc').value.trim(),
+      inbound:document.getElementById('f-inbound').value.trim(),
+      outbound:document.getElementById('f-outbound').value.trim(),
+      checklist, owner:document.getElementById('f-owner').value.trim(),
+      goLive:document.getElementById('f-golive').value.trim(),
+      steps, notes:document.getElementById('f-notes').value.trim(),
+    };
+    if(editingId) {
+      const idx = connections.findIndex(c=>c.id===editingId);
+      if(idx>=0) connections[idx]=conn; else connections.push(conn);
+    } else { connections.push(conn); }
+    persist(); renderCards(); this.closeAdd();
+  },
+
+  deleteConnection(id) {
+    if(!confirm('Delete this connection?')) return;
+    connections = connections.filter(c=>c.id!==id);
+    persist(); renderCards();
+  },
+
+  closeAdd() { document.getElementById('modal-add').classList.remove('open'); editingId=null; },
+
+  exportJson() {
+    const blob = new Blob([JSON.stringify(connections,null,2)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='connectivity_guide.json'; a.click();
+  },
+};
+
+// Close modal on overlay click
+document.getElementById('modal-add').addEventListener('click', e => {
+  if(e.target===e.currentTarget) CxnApp.closeAdd();
+});
+
+// Init
+load();
+renderCards();
+// Set "All" chip as active
+document.querySelector('.chip').classList.add('on');
+</script>
+</body>
+</html>

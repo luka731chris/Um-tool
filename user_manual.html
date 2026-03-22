@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Manual v5 — UM Transformation Product Management Journey (v5)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#003963;--blue:#008DD1;--green:#0CB161;--shade:#006D41;--swoosh:#00A2E2;--mist:#9CD5BA;--coral:#F7987D;--text:#1A2F3F;--text-2:#3D5A72;--text-3:#7A9BB5;--border:rgba(0,57,99,0.10);--bg:#F0F5FA;--surface:#fff;--surface2:#E8F0F8;--font:'Nunito',system-ui,sans-serif;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:14px}
+.page{max-width:820px;margin:0 auto;padding:0}
+.cover{background:var(--navy);padding:52px 44px 44px;color:#fff;border-radius:0 0 10px 10px;margin-bottom:44px}
+.cover-eye{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.45);margin-bottom:10px}
+.cover h1{font-size:30px;font-weight:700;line-height:1.2;margin-bottom:6px}
+.cover-sub{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:24px}
+.cover-meta{display:flex;gap:20px;flex-wrap:wrap}
+.cm{font-size:10px;color:rgba(255,255,255,.4);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.cm span{display:block;font-size:12px;color:rgba(255,255,255,.75);font-weight:400;text-transform:none;letter-spacing:0;margin-top:1px}
+.content{padding:0 44px 72px}
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:20px 24px;margin-bottom:40px}
+.toc-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);margin-bottom:10px}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
+.toc a{font-size:11px;color:var(--blue);text-decoration:none;display:flex;align-items:center;gap:5px;padding:2px 0;border-bottom:.5px solid transparent}
+.toc a:hover{border-bottom-color:var(--blue)}
+.tn{font-size:10px;color:var(--text-3);font-weight:700;min-width:16px}
+.sec{margin-bottom:40px}
+.sec-hdr{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--navy)}
+.sec-n{width:26px;height:26px;border-radius:4px;background:var(--navy);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-hdr h2{font-size:17px;font-weight:700;color:var(--navy)}
+h3{font-size:13px;font-weight:700;color:var(--navy);margin:18px 0 7px}
+h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin:14px 0 5px}
+p{font-size:12px;color:var(--text-2);line-height:1.7;margin-bottom:9px}
+ul,ol{font-size:12px;color:var(--text-2);line-height:1.7;padding-left:18px;margin-bottom:9px}
+li{margin-bottom:3px}
+strong{color:var(--text);font-weight:700}
+.callout{border-radius:5px;padding:12px 14px;margin:12px 0;font-size:12px;border:1px solid}
+.callout.blue{background:#E6F1FB;border-color:var(--blue);color:#003963}
+.callout.green{background:#EAF3DE;border-color:var(--shade);color:#173404}
+.callout.amber{background:#FFF8E1;border-color:#B89600;color:#4A3C00}
+.cl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;opacity:.65}
+.step-list{margin:12px 0}
+.si{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.sn{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px;color:#fff}
+.sn.b{background:var(--blue)}.sn.g{background:var(--green)}.sn.n{background:var(--navy)}.sn.r{background:#C04A38}
+.sb{font-size:12px;color:var(--text-2);line-height:1.55}
+.sb strong{color:var(--text)}
+code{background:var(--surface2);border:.5px solid var(--border);border-radius:3px;padding:1px 5px;font-family:monospace;font-size:10px;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:11px}
+th{background:var(--navy);color:#fff;text-align:left;padding:7px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+td{padding:7px 10px;border-bottom:1px solid var(--border);color:var(--text-2);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface2)}
+.uc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.uc{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:14px;border-top:3px solid var(--blue)}
+.uc.g{border-top-color:var(--green)}.uc.c{border-top-color:#C04A38}.uc.n{border-top-color:var(--navy)}.uc.s{border-top-color:var(--swoosh)}.uc.sh{border-top-color:var(--shade)}
+.uc-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px}
+.uc-role{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin-bottom:6px}
+.uc-body{font-size:11px;color:var(--text-2);line-height:1.5}
+.uc-out{font-size:11px;color:var(--shade);font-weight:700;margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+.evo-row{background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:12px 14px;margin-bottom:7px;display:flex;gap:14px;align-items:flex-start}
+.evo-t{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);background:var(--surface2);border-radius:3px;padding:2px 8px;white-space:nowrap;flex-shrink:0;margin-top:1px}
+.evo-a{font-size:12px;color:var(--text-2);line-height:1.5}
+.lev-pill{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin:0 2px}
+.lp-c{background:#DBEAFE;color:#1E3A8A}.lp-a{background:#D1FAE5;color:#064E3B}.lp-m{background:#FEF3C7;color:#78350F}.lp-p{background:#EDE9FE;color:#3B0764}.lp-s{background:#FCE7F3;color:#831843}
+@media(max-width:600px){.toc-grid,.uc-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="cover">
+  <div class="cover-eye">Highmark Health · Utilization Management</div>
+  <h1>UM Transformation Product Management Journey<br>User Manual &amp; PM Guide</h1>
+  <p class="cover-sub">Complete operating guide, value tagging, strategy evolution playbook, PM use cases, and administrator guide. v5.0</p>
+  <div class="cover-meta">
+    <div class="cm">Version<span>5.0 — March 2026</span></div>
+    <div class="cm">Audience<span>UM Product Management team · Administrators</span></div>
+    <div class="cm">Tool<span>predictal_pa_journey.html</span></div>
+    <div class="cm">New in v5<span>Value $, priority, horizon, health, financial levers, sort, Mermaid, PPT export, Admin panel</span></div>
+  </div>
+</div>
+
+<div class="content">
+<div class="toc">
+  <div class="toc-lbl">Contents</div>
+  <div class="toc-grid">
+    <a href="#s1"><span class="tn">01</span>What this tool is</a>
+    <a href="#s2"><span class="tn">02</span>Interface orientation</a>
+    <a href="#s3"><span class="tn">03</span>Operating the tool</a>
+    <a href="#s4"><span class="tn">04</span>New: value, priority, horizon &amp; health</a>
+    <a href="#s5"><span class="tn">05</span>New: financial levers</a>
+    <a href="#s6"><span class="tn">06</span>Sorting, filtering &amp; ITAB pipeline</a>
+    <a href="#s7"><span class="tn">07</span>Importing from ProdPad</a>
+    <a href="#s8"><span class="tn">08</span>Importing from Planview</a>
+    <a href="#s9"><span class="tn">09</span>Portfolio view</a>
+    <a href="#s10"><span class="tn">10</span>Mermaid diagram generator</a>
+    <a href="#s11"><span class="tn">11</span>PowerPoint export</a>
+    <a href="#s12"><span class="tn">12</span>Sharing &amp; export</a>
+    <a href="#s13"><span class="tn">13</span>Updating the journey as strategy evolves</a>
+    <a href="#s14"><span class="tn">14</span>PM use cases — elevating to #1</a>
+    <a href="#s15"><span class="tn">15</span>Operating rhythm</a>
+    <a href="#s16"><span class="tn">16</span>Administrator guide — admin panel</a>
+    <a href="#s17"><span class="tn">17</span>ITAB pipeline &amp; funding governance</a>
+    <a href="#s18"><span class="tn">18</span>Intake channels &amp; connectivity guide</a>
+  </div>
+</div>
+
+<!-- S1 -->
+<div class="sec" id="s1">
+  <div class="sec-hdr"><div class="sec-n">01</div><h2>What this tool is</h2></div>
+  <p>The UM Transformation Product Management Journey is a single-file, browser-based product management tool that maps the end-to-end prior authorization workflow — from all intake channels (phone, fax, email, Epic Payer Platform, Availity, and FHIR) through the Auth Automation Hub (AAH), Interaction Portal clinical workqueues, and the 310 database to claim close — and lets your PM team attach, track, and share initiatives at the specific point in the journey where they create value. A companion <strong>Connectivity Guide</strong> (<code>connectivity_guide.html</code>) documents every EMR integration, intake channel, and delegated vendor connection with go-live checklists and data flow diagrams.</p>
+  <p>Version 5 adds <strong>initiative value range tagging</strong> (dollar low–high), <strong>priority scoring</strong> (P1–P4), <strong>horizon</strong> (Now / Next / Later / Done delivery timing), <strong>health</strong> (On track / At risk / Blocked), <strong>financial lever classification</strong> (C2V, admin savings, member experience, provider experience, ASO buyup revenue), <strong>sortability</strong> across all dimensions, a <strong>Mermaid diagram generator</strong> for flow diagrams, and a <strong>PowerPoint export</strong> for executive presentations — all inline in one self-contained HTML file.</p>
+  <div class="callout blue"><div class="cl">Design principle</div>The map shows only what exists today. Future-state capabilities live in ProdPad and become visible on the journey when imported with their value and lever metadata attached.</div>
+</div>
+
+<!-- S2 -->
+<div class="sec" id="s2">
+  <div class="sec-hdr"><div class="sec-n">02</div><h2>Interface orientation</h2></div>
+  <h3>Six zones (updated)</h3>
+  <div class="step-list">
+    <div class="si"><div class="sn n">1</div><div class="sb"><strong>Header bar</strong> — Import buttons (ProdPad, Planview), Portfolio view, Diagram (Mermaid), Export JSON, Export PPT, Copy share link.</div></div>
+    <div class="si"><div class="sn n">2</div><div class="sb"><strong>Filter / sort bar</strong> — Step type chips, financial lever filter chips (C2V, Admin, Member, Provider, ASO), ITAB pipeline chips, and a sort dropdown. Reflects the Interaction Portal architecture: intake channels feed through AAH, RN and MD clinical backline workqueues route by LOB and auth service type, and all transactions feed the 310 database. All on one bar.</div></div>
+    <div class="si"><div class="sn n">3</div><div class="sb"><strong>Summary bar</strong> — Live counts plus <strong>total portfolio value range</strong> derived from all attached initiatives with value fields populated.</div></div>
+    <div class="si"><div class="sn n">4</div><div class="sb"><strong>Journey canvas</strong> — Three swim lanes, ten phases. Each step tile shows vendor marks and initiative badges. Badges now also carry the source icon (ProdPad indigo, Planview orange).</div></div>
+    <div class="si"><div class="sn n">5</div><div class="sb"><strong>Detail panel</strong> — Opens on step click. Shows description, routing rule, vendor cards, UM context, and all initiatives with priority badge, status pill, financial lever tag, and value range.</div></div>
+    <div class="si"><div class="sn n">6</div><div class="sb"><strong>Modals</strong> — Portfolio view, Mermaid diagram, PPT export, ProdPad import, Planview import, Export JSON.</div></div>
+  </div>
+</div>
+
+<!-- S3 -->
+<div class="sec" id="s3">
+  <div class="sec-hdr"><div class="sec-n">03</div><h2>Operating the tool</h2></div>
+  <h3>Opening</h3>
+  <p>Open <code>predictal_pa_journey.html</code> in Chrome, Edge, or Firefox — no install, login, or internet required. Works on desktop and mobile. All data persists in browser local storage. For team use, host on SharePoint at a stable URL.</p>
+  <h3>Adding a manual initiative (updated form)</h3>
+  <div class="step-list">
+    <div class="si"><div class="sn g">1</div><div class="sb">Click the journey step where your initiative has its primary impact.</div></div>
+    <div class="si"><div class="sn g">2</div><div class="sb">In the detail panel, click <code>+ Add initiative</code>.</div></div>
+    <div class="si"><div class="sn g">3</div><div class="sb">Fill in the expanded form: Name (required), Description, Owner, Short code, Status, <strong>Priority</strong>, <strong>Financial lever</strong>, <strong>Value range low</strong>, <strong>Value range high</strong>, Tags.</div></div>
+    <div class="si"><div class="sn g">4</div><div class="sb">Click <code>Save initiative</code>. The badge appears on the tile and the summary bar portfolio value updates.</div></div>
+  </div>
+  <div class="callout green"><div class="cl">Good practice</div>Always fill in Priority, Lever, Horizon, Health, ITAB Stage, and at least a Value Low estimate. These fields unlock sorting, all filter chips, portfolio view totals, PPT slides (including the ITAB readiness slide), and the summary bar counts for health and ITAB pipeline.</div>
+</div>
+
+<!-- S4 -->
+<div class="sec" id="s4">
+  <div class="sec-hdr"><div class="sec-n">04</div><h2>New: value, priority, horizon &amp; health fields</h2></div>
+  <h3>Value range ($)</h3>
+  <p>Every initiative has two optional dollar fields: <strong>Value Low</strong> and <strong>Value High</strong>. These represent the estimated annual dollar impact of the initiative — conservative to optimistic range. They aggregate to the summary bar as a portfolio total.</p>
+  <table>
+    <tr><th>Field</th><th>What to enter</th><th>Example</th></tr>
+    <tr><td><code>valueLow</code></td><td>Conservative annual $ impact estimate</td><td>50000</td></tr>
+    <tr><td><code>valueHigh</code></td><td>Optimistic annual $ impact estimate</td><td>250000</td></tr>
+  </table>
+  <p>Values are displayed as <code>$50K–$250K</code> on the initiative card and in the PPT export. In ProdPad/Planview imports, these map from columns named <code>valueLow</code>, <code>value_low</code>, <code>ValueLow</code>, <code>valueHigh</code>, etc.</p>
+  <h3>Priority</h3>
+  <table>
+    <tr><th>Value</th><th>Meaning</th><th>When to use</th></tr>
+    <tr><td><code>P1</code></td><td>Critical</td><td>Regulatory, member safety, or major revenue risk. Must deliver this quarter.</td></tr>
+    <tr><td><code>P2</code></td><td>High</td><td>Significant impact. Committed to roadmap. Major upcoming release.</td></tr>
+    <tr><td><code>P3</code></td><td>Medium</td><td>Important but deferrable. Planned for H2 or next fiscal year.</td></tr>
+    <tr><td><code>P4</code></td><td>Low</td><td>Nice to have. In backlog pending resources or dependency resolution.</td></tr>
+  </table>
+  <p>In ProdPad/Planview imports, priority values are normalized: "Critical" / "1" → P1, "High" / "2" → P2, "Medium" / "3" → P3, "Low" / "4" → P4.</p>
+
+  <h3>Horizon — when is this delivering?</h3>
+  <p>Horizon is a coarse time-bucket that answers the question executives always ask — "when?" — without requiring date tracking or sprint assignment. One field, set once, tells the portfolio story in time.</p>
+  <table>
+    <tr><th>Value</th><th>Meaning</th><th>When to use</th></tr>
+    <tr><td><code style="background:#DCFCE7;color:#14532D;border-color:#16A34A">now</code></td><td>Now — this quarter</td><td>Active work committed to the current quarter. In sprint or actively being built.</td></tr>
+    <tr><td><code style="background:#FEF9C3;color:#713F12;border-color:#CA8A04">next</code></td><td>Next quarter</td><td>Scheduled for the next planning period. Requirements done or in progress.</td></tr>
+    <tr><td><code style="background:#F1F5F9;color:#1E293B;border-color:#64748B">later</code></td><td>Later — H2 or beyond</td><td>In the roadmap but not yet planned. Could slip without consequence.</td></tr>
+    <tr><td><code style="background:#F8FAFC;color:#475569;border-color:#94A3B8">done</code></td><td>Done — delivered</td><td>In production. Keep on map for one quarter for visibility, then remove or archive.</td></tr>
+  </table>
+  <p>Horizon tags appear as color-coded chips on initiative cards in the detail panel, in the portfolio view, and on PPT slides. The filter bar has three horizon chips (<code>Now</code>, <code>Next</code>, <code>Later</code>) to show only the map's current-quarter or upcoming work.</p>
+  <p>In ProdPad/Planview imports, horizon normalizes from: <code>now</code>, "this quarter", "current", Q1–Q4 → <strong>now</strong>; <code>next</code>, "next quarter", "upcoming" → <strong>next</strong>; <code>later</code>, "H2", "backlog", "future" → <strong>later</strong>; <code>done</code>, "complete", "delivered" → <strong>done</strong>.</p>
+
+  <h3>Health — how is this initiative going?</h3>
+  <p>Health is distinct from status. Status is a lifecycle stage (planned/active/review/complete). Health is a signal about execution quality right now. It answers: "should leadership be worried about this?"</p>
+  <table>
+    <tr><th>Value</th><th>Meaning</th><th>When to use</th></tr>
+    <tr><td><code style="background:#DCFCE7;color:#14532D;border-color:#16A34A">ok</code></td><td><span style="color:#16A34A">●</span> On track</td><td>Proceeding as planned. No issues requiring escalation.</td></tr>
+    <tr><td><code style="background:#FEF3C7;color:#78350F;border-color:#D97706">risk</code></td><td><span style="color:#D97706">●</span> At risk</td><td>A dependency, resource, or scope issue that may affect delivery. Needs monitoring.</td></tr>
+    <tr><td><code style="background:#FEE2E2;color:#7F1D1D;border-color:#DC2626">blocked</code></td><td><span style="color:#DC2626">●</span> Blocked</td><td>Cannot progress until a specific issue is resolved. Escalation may be needed.</td></tr>
+  </table>
+  <p>Health dots appear in the top-right corner of each initiative card in the detail panel, as color-coded pills in the portfolio view grid, and as colored dots on PPT slide cards. The summary bar shows a live count of blocked and at-risk initiatives whenever any exist — making portfolio health immediately visible without opening the portfolio view.</p>
+  <p>The PPT export includes a dedicated <strong>Health &amp; horizon dashboard slide</strong> whenever any initiative has health or horizon data. This slide shows: counts of on-track / at-risk / blocked initiatives, horizon bucket distribution, and a named list of blocked and at-risk initiatives for leadership attention.</p>
+  <p>In ProdPad/Planview imports, health normalizes from: <code>ok</code>, "on track", "green", "good" → <strong>ok</strong>; <code>risk</code>, "at risk", "amber", "yellow", "caution" → <strong>risk</strong>; <code>blocked</code>, "red", "stop" → <strong>blocked</strong>. Planview RAG status columns (<code>health</code>, <code>rag</code>, <code>signal</code>) are also detected automatically.</p>
+
+  <div class="callout green">
+    <div class="cl">The right update cadence for horizon and health</div>
+    Horizon is set once when you add or import an initiative and updated quarterly during the review cycle. Health is updated sprint-by-sprint — the PM owning each initiative updates their health flag when something changes. This takes 30 seconds per initiative and gives leadership a live portfolio health signal without any meetings.
+  </div>
+</div>
+
+<!-- S5 -->
+<div class="sec" id="s5">
+  <div class="sec-hdr"><div class="sec-n">05</div><h2>New: financial levers</h2></div>
+  <p>Financial levers classify each initiative by the type of financial or experience value it drives. This enables the portfolio view and PPT export to organize initiatives by business impact type — the way executives and finance partners think about the portfolio.</p>
+  <table>
+    <tr><th>Lever</th><th>Code</th><th>Definition</th><th>Examples at Highmark UM</th></tr>
+    <tr><td><span class="lev-pill lp-c">C2V — Customer Value</span></td><td><code>c2v</code></td><td>Creating customer value — any initiative that produces medical cost savings or measurably improves outcomes for Highmark's customers: members, clients (employers and plan sponsors), and providers. Not limited to clinical criteria or policy tools; applies to any PA workflow improvement that reduces unnecessary utilization, accelerates appropriate access to care, lowers total cost of care, or improves care quality in ways that benefit the customer</td><td>Reducing avoidable inpatient days through improved concurrent review, automating appropriate authorization for high-volume low-risk procedures, real-time FHIR-based authorization reducing care delays, prior auth deflection for clinically appropriate services, appeals overturn rate reduction indicating better first-pass decisions</td></tr>
+    <tr><td><span class="lev-pill lp-a">Admin savings</span></td><td><code>admin</code></td><td>Direct administrative cost reduction through automation, deflection, or process elimination</td><td>RFAI reduction, Availity PAL expansion, DTR pre-fill reducing manual documentation, Interaction Portal workqueue efficiency</td></tr>
+    <tr><td><span class="lev-pill lp-m">Member exp.</span></td><td><code>mbr</code></td><td>Member experience improvements — reducing wait time, friction, and denial-related harm</td><td>PAS real-time response, appeal turnaround reduction, EOB clarity, authorization-to-service interval</td></tr>
+    <tr><td><span class="lev-pill lp-p">Provider exp.</span></td><td><code>prv</code></td><td>Provider experience improvements — reducing administrative burden on submitting practices</td><td>CRD at order entry, DTR pre-population, P2P scheduling, RFAI reduction, EDI 278 normalization</td></tr>
+    <tr><td><span class="lev-pill lp-s">ASO buyup</span></td><td><code>aso</code></td><td>Administrative Services Only employer revenue — capabilities that drive ASO contract upgrades or new logos</td><td>Delegated UM vendor orchestration, FHIR API compliance for large employer groups, reporting and analytics</td></tr>
+  </table>
+  <div class="callout blue"><div class="cl">C2V vs other levers — how to choose</div>Use C2V when the primary value created flows to a Highmark customer (member, employer client, or provider) through reduced medical spend, better access, or improved care outcomes — regardless of which part of the PA workflow drives it. Use Admin savings when the primary value is operational efficiency internal to Highmark or enGen (cost to administer). If an initiative does both — for example, faster authorization that both reduces admin burden AND improves member access — tag the lever that makes the strongest business case in the current conversation.</div>
+  <h3>Lever filter chips</h3>
+  <p>The filter bar has five lever chips: <code>C2V — Customer Value</code>, <code>Admin savings</code>, <code>Member exp.</code>, <code>Provider exp.</code>, <code>ASO buyup</code>. Clicking any chip dims all journey steps that have no initiatives with that lever, making it easy to see the map from a specific financial perspective.</p>
+</div>
+
+<!-- S6 -->
+<div class="sec" id="s6">
+  <div class="sec-hdr"><div class="sec-n">06</div><h2>Sorting &amp; filtering</h2></div>
+  <h3>Sort dropdown</h3>
+  <p>The sort dropdown in the filter bar controls the order of initiative badges on step tiles and the order in the detail panel. Available modes:</p>
+  <table>
+    <tr><th>Sort mode</th><th>Ordering</th><th>Best for</th></tr>
+    <tr><td>Journey order</td><td>Default — initiatives appear in entry order</td><td>Standard day-to-day use</td></tr>
+    <tr><td>Priority</td><td>P1 → P2 → P3 → P4</td><td>Sprint planning, resource allocation</td></tr>
+    <tr><td>Value $ (high→low)</td><td>Highest value high estimate first</td><td>Executive reviews, ROI conversations</td></tr>
+    <tr><td>Value $ (low→high)</td><td>Lowest value first</td><td>Identifying quick wins and low-lift opportunities</td></tr>
+    <tr><td>Status</td><td>Active → Review → Planned → Complete</td><td>Sprint reviews, status updates</td></tr>
+    <tr><td>Financial lever</td><td>Alphabetical by lever code</td><td>Lever-grouped portfolio reviews</td></tr>
+    <tr><td>Horizon</td><td>Now → Next → Later → Done</td><td>Time-sequenced delivery view, roadmap conversations</td></tr>
+    <tr><td>Health</td><td>Blocked → At risk → On track (most urgent first)</td><td>Risk triage, leadership escalation reviews</td></tr>
+    <tr><td>ITAB target date</td><td>Business case → Prelim → Exec → Submitted → Approved, then by target cycle name</td><td>ITAB readiness reviews, funding governance conversations</td></tr>
+  </table>
+  <h3>Filter chips</h3>
+  <p>The filter bar has three groups of chips. Each group is independent — click one chip to filter; click again to reset.</p>
+  <table>
+    <tr><th>Chip group</th><th>Options</th><th>What it does</th></tr>
+    <tr><td>Step type</td><td>Provider, Predictal, CMS 0057-F, Vendor, Nurse, MD, Has initiatives, ProdPad, Planview</td><td>Dims all steps that don't match the selected type or source</td></tr>
+    <tr><td>Financial lever</td><td>C2V — Customer Value, Admin savings, Member exp., Provider exp., ASO buyup</td><td>Dims all steps with no initiatives tagged with that lever</td></tr>
+    <tr><td>Horizon</td><td>Now, Next, Later</td><td>Dims all steps with no initiatives in that delivery window</td></tr>
+    <tr><td>Health</td><td>On track, At risk, Blocked</td><td>Dims all steps with no initiatives at that health status</td></tr>
+    <tr><td>ITAB pipeline</td><td>In pipeline, Business case, Prelim review, Exec approval, Submitted, Approved</td><td>Dims all steps with no initiatives at that ITAB stage — the fastest view for funding governance meetings</td></tr>
+  </table>
+  <h3>Powerful filter + sort combinations</h3>
+  <table>
+    <tr><th>Filter</th><th>Sort</th><th>The view you get</th></tr>
+    <tr><td>Admin savings</td><td>Value $ (high→low)</td><td>Automation ROI ranking — highest-dollar cost reduction work first</td></tr>
+    <tr><td>Now (horizon)</td><td>Health</td><td>This quarter's work sorted by urgency — blocked items surface immediately</td></tr>
+    <tr><td>Blocked (health)</td><td>Priority</td><td>Risk register — everything blocked, P1s first. Leadership escalation view.</td></tr>
+    <tr><td>Has initiatives</td><td>Horizon</td><td>Active journey map sorted by delivery sequence — Now through Later</td></tr>
+    <tr><td>CMS 0057-F</td><td>Priority</td><td>Regulatory compliance view — P1 compliance items at the top</td></tr>
+    <tr><td>In pipeline (ITAB)</td><td>ITAB target date</td><td>Full funding pipeline sorted by stage and cycle — the view for ITAB prep meetings</td></tr>
+    <tr><td>Business case (ITAB)</td><td>Value $ (high→low)</td><td>Business cases in progress ranked by dollar impact — prioritize where to spend writing effort</td></tr>
+    <tr><td>Submitted (ITAB)</td><td>Priority</td><td>All submitted requests by priority — track what's pending approval at the board</td></tr>
+  </table>
+</div>
+
+<!-- S7 -->
+<div class="sec" id="s7">
+  <div class="sec-hdr"><div class="sec-n">07</div><h2>Importing from ProdPad</h2></div>
+  <h3>Recognized JSON/CSV fields</h3>
+  <p>ProdPad imports recognize these fields automatically. All are optional — items without them import with those fields blank.</p>
+  <table>
+    <tr><th>Field name</th><th>Type</th><th>Notes</th></tr>
+    <tr><td><code>priority</code></td><td>String</td><td>P1/P2/P3/P4 or Critical/High/Medium/Low</td></tr>
+    <tr><td><code>lever</code></td><td>String</td><td>c2v / admin / mbr / prv / aso</td></tr>
+    <tr><td><code>valueLow</code></td><td>Number</td><td>Conservative dollar estimate (no $ or commas)</td></tr>
+    <tr><td><code>valueHigh</code></td><td>Number</td><td>Optimistic dollar estimate</td></tr>
+    <tr><td><code>horizon</code></td><td>String</td><td>now / next / later / done — or plain text ("this quarter", "H2", "backlog")</td></tr>
+    <tr><td><code>health</code></td><td>String</td><td>ok / risk / blocked — or plain text ("on track", "at risk", "green", "amber", "red")</td></tr>
+    <tr><td><code>itabStage</code></td><td>String</td><td>business-case / prelim-review / exec-approval / itab-submitted / approved / not-pursuing</td></tr>
+    <tr><td><code>itabTarget</code></td><td>String</td><td>Target ITAB cycle — free text, e.g. "Apr 2026" or "May 2026 ITAB"</td></tr>
+    <tr><td><code>tags</code></td><td>String or Array</td><td>Pipe-separated for CSV; array for JSON — drives step auto-mapping</td></tr>
+  </table>
+  <p>The import preview shows priority, lever, horizon, health, and value range for each item before you commit. The fallback step picker is still available for untagged items.</p>
+  <h3>Recommended ProdPad export JSON shape</h3>
+  <code style="display:block;background:var(--navy);color:var(--mist);padding:10px;border-radius:4px;font-size:10px;margin:8px 0;white-space:pre">[{
+  "name": "Availity PAL expansion",
+  "status": "planned",
+  "priority": "P1",
+  "horizon": "now",
+  "health": "ok",
+  "itabStage": "business-case",
+  "itabTarget": "Apr 2026",
+  "lever": "admin",
+  "valueLow": 150000,
+  "valueHigh": 600000,
+  "tags": ["availity", "intake"],
+  "description": "Expand PAL coverage to reduce AAH volume",
+  "owner": "Sarah K.",
+  "code": "AV1"
+}]</code>
+  <div class="callout blue"><div class="cl">Recommended practice</div>Add <code>horizon</code> and <code>health</code> as standard fields on every ProdPad idea record. Teams that tag horizon on creation and update health each sprint get a live portfolio health signal in the map with no extra effort beyond their normal ProdPad hygiene.</div>
+</div>
+
+<!-- S8 -->
+<div class="sec" id="s8">
+  <div class="sec-hdr"><div class="sec-n">08</div><h2>Importing from Planview</h2></div>
+  <p>Planview imports use auto-detected column headers. Column names are matched by pattern — exact names are not required.</p>
+  <table>
+    <tr><th>Detected column pattern</th><th>Maps to</th><th>Normalization</th></tr>
+    <tr><td><code>priority</code>, <code>Priority</code></td><td>Initiative priority</td><td>P1–P4; also Critical/High/Medium/Low and 1–4</td></tr>
+    <tr><td><code>lever</code>, <code>financial_lever</code>, <code>Lever</code></td><td>Financial lever</td><td>c2v / admin / mbr / prv / aso; also plain text like "Admin savings"</td></tr>
+    <tr><td><code>valueLow</code>, <code>value_low</code>, <code>ValueLow</code></td><td>Conservative dollar estimate</td><td>Plain number, no $ or commas</td></tr>
+    <tr><td><code>valueHigh</code>, <code>value_high</code>, <code>ValueHigh</code></td><td>Optimistic dollar estimate</td><td>Plain number, no $ or commas</td></tr>
+    <tr><td><code>horizon</code>, <code>quarter</code>, <code>timing</code></td><td>Delivery horizon</td><td>now / next / later / done; also "this quarter", "H2", "backlog", Q1–Q4</td></tr>
+    <tr><td><code>health</code>, <code>rag</code>, <code>signal</code></td><td>Initiative health</td><td>ok / risk / blocked; also "on track", "at risk", "green", "amber", "red"</td></tr>
+    <tr><td><code>itab_stage</code>, <code>itab_status</code>, <code>funding_stage</code></td><td>ITAB pipeline stage</td><td>business-case / prelim-review / exec-approval / itab-submitted / approved; also "Business case", "Prelim", "Exec approval" etc.</td></tr>
+    <tr><td><code>itab_target</code>, <code>itab_cycle</code>, <code>funding_cycle</code></td><td>Target ITAB cycle</td><td>Free text — e.g. "Apr 2026", "May 2026 ITAB"</td></tr>
+    <tr><td><code>tags</code>, <code>labels</code>, <code>category</code>, <code>phase</code></td><td>Step auto-mapping tags</td><td>Pipe-separated or comma-separated</td></tr>
+  </table>
+  <div class="callout blue"><div class="cl">RAG status columns</div>If your Planview export already has a RAG (Red/Amber/Green) status column named <code>rag</code>, <code>health</code>, or <code>signal</code>, health values will map automatically. Red → blocked, Amber → risk, Green → ok.</div>
+</div>
+
+<!-- S9 -->
+<div class="sec" id="s9">
+  <div class="sec-hdr"><div class="sec-n">09</div><h2>Portfolio view</h2></div>
+  <p>Click <code>Portfolio view</code> in the header to open the full portfolio modal. This shows all initiatives across all steps in a sortable card grid, grouped by financial lever with aggregate value totals.</p>
+  <h3>What the portfolio view shows</h3>
+  <ul>
+    <li><strong>Lever summary strip</strong> — count of initiatives and aggregate value range for each lever at a glance.</li>
+    <li><strong>Portfolio total</strong> — total low–high value range across all initiatives with value fields populated.</li>
+    <li><strong>Initiative cards</strong> — each card shows step name, initiative name, description, priority badge, health dot, status pill, lever tag, horizon tag, ITAB stage badge, ITAB target cycle, value range, source, and owner.</li>
+    <li><strong>ITAB pipeline strip</strong> — when any initiatives are in the ITAB pipeline, a highlighted bar above the card grid shows counts by stage and the next upcoming milestone date with urgency coloring.</li>
+  </ul>
+  <h3>Sorting the portfolio view</h3>
+  <p>The sort dropdown in the portfolio modal header is independent from the main map sort. Set it to Value $ (high→low) for executive reviews, Priority for sprint planning, or Financial lever for a lever-by-lever portfolio walk.</p>
+</div>
+
+<!-- S10 -->
+<div class="sec" id="s10">
+  <div class="sec-hdr"><div class="sec-n">10</div><h2>Mermaid diagram generator</h2></div>
+  <p>Click <code>Diagram</code> in the header to open the Mermaid diagram generator. This renders interactive flow diagrams, sequence diagrams, and dependency maps directly in the browser.</p>
+  <h3>Built-in presets</h3>
+  <table>
+    <tr><th>Preset</th><th>What it shows</th><th>Best for</th></tr>
+    <tr><td>PA end-to-end flow</td><td>Full prior authorization lifecycle flowchart</td><td>Onboarding, stakeholder education</td></tr>
+    <tr><td>AutoAuth decision logic</td><td>MCG + custom policy rules engine decision tree</td><td>Technical team conversations, vendor QBRs</td></tr>
+    <tr><td>CMS 0057-F API sequence</td><td>Full CRD → DTR → PAS sequence showing EHR → Axway → Smile CDR → enGen CRD/PAS service → MCG Path → MCG GMM architecture</td><td>Architecture reviews, compliance deep-dives, vendor onboarding</td></tr>
+    <tr><td>Clinical routing tiers</td><td>Nurse → MD → Medical Director escalation flowchart</td><td>Clinical operations reviews</td></tr>
+    <tr><td>Initiative portfolio map</td><td>Auto-generated diagram from your loaded initiatives</td><td>Dynamic portfolio visualization</td></tr>
+  </table>
+  <h3>Editing and exporting</h3>
+  <p>The Mermaid source editor is fully editable. Modify any preset or write your own diagram code. Click <code>Render</code> to preview. Click <code>Copy code</code> to paste into Confluence, GitHub, or any Markdown tool that supports Mermaid. Click <code>Download SVG</code> to save a vector image for PowerPoint or documentation.</p>
+  <div class="callout blue"><div class="cl">Mermaid tip</div>The "Initiative portfolio map" preset auto-generates a flowchart from all currently loaded initiatives. Run it after a ProdPad import for an instant visual of your backlog anchored to the PA journey.</div>
+</div>
+
+<!-- S11 -->
+<div class="sec" id="s11">
+  <div class="sec-hdr"><div class="sec-n">11</div><h2>PowerPoint export</h2></div>
+  <p>Click <code>Export PPT</code> in the header or the Portfolio view modal to generate a Highmark-branded PowerPoint deck from your loaded initiatives.</p>
+  <h3>What the deck contains</h3>
+  <div class="step-list">
+    <div class="si"><div class="sn n">1</div><div class="sb"><strong>Title slide</strong> — navy/blue Highmark brand, initiative count, portfolio value range, date.</div></div>
+    <div class="si"><div class="sn n">2</div><div class="sb"><strong>Portfolio by lever slide</strong> — five lever cards with initiative counts and aggregate values, plus priority breakdown (P1–P4 counts).</div></div>
+    <div class="si"><div class="sn n">3+</div><div class="sb"><strong>One slide per active lever</strong> — up to 6 initiative cards per slide, sorted by priority. Each card shows a colored health dot in the top-right corner, the horizon bucket, value range, status, and description.</div></div>
+    <div class="si"><div class="sn n">*</div><div class="sb"><strong>ITAB readiness slide</strong> — generated automatically whenever any initiative is in the ITAB pipeline. Shows counts by stage (Business case / Prelim review / Exec approval / Submitted / Approved), initiatives grouped by target cycle, and upcoming milestone dates from the ITAB roster with urgency coloring (red = within 7 days, amber = within 14).</div></div>
+    <div class="si"><div class="sn n">*</div><div class="sb"><strong>Health &amp; horizon dashboard</strong> — generated automatically whenever any initiative has health or horizon data. Shows on-track / at-risk / blocked counts, horizon bucket distribution (Now / Next / Later / Done), and a named list of every blocked and at-risk initiative for leadership attention.</div></div>
+    <div class="si"><div class="sn n">Last</div><div class="sb"><strong>Journey coverage summary</strong> — lists every step with attached initiatives, initiative count, and top lever color dot.</div></div>
+  </div>
+  <div class="callout amber"><div class="cl">PPT tip</div>The health and horizon dashboard slide only appears when at least one initiative has those fields populated. The more fields you fill in across all initiatives, the richer every slide in the deck becomes. Priority + Lever + Horizon + Health + Value + Description = executive-grade output.</div>
+  <h3>Customizing after download</h3>
+  <p>The .pptx file uses system fonts (Calibri) for universal compatibility. Open in PowerPoint or Google Slides and apply your corporate template over it, or swap the navy <code>#003963</code>/<code>#008DD1</code> colors to your current presentation palette.</p>
+</div>
+
+<!-- S12 -->
+<div class="sec" id="s12">
+  <div class="sec-hdr"><div class="sec-n">12</div><h2>Sharing &amp; export</h2></div>
+  <p>Click <code>Copy share link</code>. All initiative data including priority, lever, horizon, health, value range, and tags is encoded in the URL. Anyone who opens the link sees the identical map. Links are point-in-time — copy a new one after updates.</p>
+  <div class="callout amber"><div class="cl">Important</div>Share links encode the current state. Copy a fresh link after each update session. For a living reference, host the file on SharePoint and post the share link in Teams after each import refresh.</div>
+  <h3>Export JSON</h3>
+  <p>Click <code>Export JSON</code>. The file contains all initiative data including every field: priority, lever, horizon, health, itabStage, itabTarget, valueLow, valueHigh, and tags. The ITAB cycle roster (milestone dates) is stored separately in browser local storage and is not included in the initiative JSON export — update the roster via the ITAB Roster modal when redeploying to a new browser. Save with a date suffix as your backup. Restore by pasting into either import dialog.</p>
+</div>
+
+<!-- S13 -->
+<div class="sec" id="s13">
+  <div class="sec-hdr"><div class="sec-n">13</div><h2>Updating the journey as strategy evolves</h2></div>
+
+  <div class="evo-row">
+    <span class="evo-t">New regulation</span>
+    <div class="evo-a"><strong>CMS 0057-F compliance confirmed or scope expands:</strong> The three CMS step tiles already exist. Update the <code>desc</code> and <code>context</code> fields in the <code>STEPS</code> array. Add a "compliance milestone" initiative badge with <code>lever: 'mbr'</code> (member experience) or <code>lever: 'prv'</code> (provider experience) depending on primary beneficiary.</div>
+  </div>
+  <div class="evo-row">
+    <span class="evo-t">New capability</span>
+    <div class="evo-a"><strong>AI quality check, OCR triage, or other future-state capability launches:</strong> When a capability moves from ProdPad to production, add it as a new step node in the <code>STEPS</code> array. Add the step ID to <code>STEP_VENDORS</code> and <code>TAG_MAP</code>. Re-run your ProdPad import — backlog items tagged with matching tags auto-map to the new step.</div>
+  </div>
+  <div class="evo-row">
+    <span class="evo-t">New vendor</span>
+    <div class="evo-a"><strong>New integration or delegated vendor partner:</strong> Add a brand mark function to <code>VendorMarks</code> using the vendor's brand colors. Add the vendor's step assignment to <code>STEP_VENDORS</code>. Add metadata to <code>VENDOR_META</code> for the detail panel card.</div>
+  </div>
+  <div class="evo-row">
+    <span class="evo-t">Lever update</span>
+    <div class="evo-a"><strong>Finance partners request a new lever classification:</strong> Add the new lever key to the <code>LEVER_LABELS</code> and <code>LEVER_COLORS</code> objects. Add a CSS variable pair for fill/stroke. Add a filter chip in the filter bar HTML. Update the import normalization in <code>normLever()</code>.</div>
+  </div>
+  <div class="evo-row">
+    <span class="evo-t">Value methodology</span>
+    <div class="evo-a"><strong>Finance team updates the value estimation methodology:</strong> No code change needed. Update the value fields on existing initiatives via the detail panel (delete and re-add with updated figures), or re-import from ProdPad with corrected valueHigh/valueLow fields.</div>
+  </div>
+  <div class="evo-row">
+    <span class="evo-t">Routing change</span>
+    <div class="evo-a"><strong>Clinical routing criteria change (e.g. new RN scope policy):</strong> Find the <code>nurse-queue</code> or <code>md-queue</code> step in <code>STEPS</code>. Update the <code>routing.criteria</code> string. This text renders in the blue "Clinical routing rule" box in the detail panel.</div>
+  </div>
+</div>
+
+<!-- S14 -->
+<div class="sec" id="s14">
+  <div class="sec-hdr"><div class="sec-n">14</div><h2>PM use cases — elevating to #1</h2></div>
+  <p>The goal is the <strong>leading prior authorization automation and orchestration platform in the country</strong>. These use cases show how the v5 features accelerate that mission for a team of five PMs and three analysts.</p>
+  <div class="uc-grid">
+    <div class="uc">
+      <div class="uc-title">ROI-ranked sprint planning</div>
+      <div class="uc-role">All PMs · every sprint</div>
+      <div class="uc-body">Sort by <code>Value $ (high→low)</code> and filter by <code>Has initiatives</code>. Every sprint begins with the highest-dollar-impact work visible across all steps. PMs can see instantly whether the sprint is weighted toward high-ROI work or low-value maintenance. The sort + filter combination replaces a standalone prioritization spreadsheet.</div>
+      <div class="uc-out">Outcome: Sprint commitment tied directly to portfolio ROI, visible in 30 seconds.</div>
+    </div>
+    <div class="uc g">
+      <div class="uc-title">Finance partner lever report</div>
+      <div class="uc-role">PM lead + finance partner</div>
+      <div class="uc-body">Open Portfolio view, sort by Financial lever. The lever summary strip shows total estimated value for each category. Export PPT. The deck organizes every initiative by admin savings, C2V (customer value), member experience, provider experience, and ASO buyup — exactly the framework finance uses to evaluate UM program investment. No reformatting required.</div>
+      <div class="uc-out">Outcome: Finance partner receives a portfolio view in their language, generated in two clicks.</div>
+    </div>
+    <div class="uc" style="border-top-color:#1E40AF">
+      <div class="uc-title">Medical cost savings portfolio — C2V</div>
+      <div class="uc-role">PM lead + CMO / Medical Director</div>
+      <div class="uc-body">Filter by <code>C2V — Customer Value</code>. This surfaces every initiative in the portfolio that reduces unnecessary utilization, lowers total cost of care, or accelerates appropriate access for members, employer clients, or providers — regardless of which step in the journey drives it. Sort by <code>Value $ (high→low)</code> to rank medical cost savings opportunities by estimated dollar impact. The map shows which journey steps carry the highest C2V density: concurrent review, AAH decisioning quality, appeals outcomes, and PAS real-time authorization are typical concentration points. Attach dollar estimates representing projected medical cost savings (e.g., avoidable inpatient days at average daily cost, inappropriate authorization rate reduction × average claim cost). Export PPT — the C2V slide becomes your medical cost management roadmap for the next CMO or Joint Medical Policies Committee conversation.</div>
+      <div class="uc-out">Outcome: Medical cost savings roadmap anchored to specific PA workflow steps, with dollar estimates, ready for clinical and executive audiences.</div>
+    </div>
+    <div class="uc c">
+      <div class="uc-title">Admin savings deflection roadmap</div>
+      <div class="uc-role">PM owning AAH + intake</div>
+      <div class="uc-body">Filter by <code>Admin savings</code> lever, sort by <code>Priority</code>. The filtered map shows only steps where admin cost reduction initiatives are attached — Availity auth automation, completeness validation, Auth Automation Hub (AAH), and DTR. The P1/P2 items tell the story of the near-term deflection roadmap. Attach a value estimate to each, export PPT, and you have the ROI case for the next budget cycle.</div>
+      <div class="uc-out">Outcome: Deflection roadmap with dollar estimates, organized by timeline — in one view.</div>
+    </div>
+    <div class="uc n">
+      <div class="uc-title">CMS 0057-F compliance dashboard</div>
+      <div class="uc-role">PM owning regulatory compliance</div>
+      <div class="uc-body">Filter by <code>CMS 0057-F</code>. Three steps: CRD (enGen CDS service, Axway + Smile CDR + MCG Path), DTR, and PAS. Add initiatives with lever = <code>mbr</code> (member experience — burden reduction) and lever = <code>prv</code> (provider experience — EHR-native PA). Tag CRD/PAS initiatives with <code>axway</code>, <code>smilecdr</code>, or <code>mcgpath</code> for granular filtering by architecture component. Sort by Priority. Copy the share link for weekly leadership updates. The map is the compliance status artifact — no additional reporting needed.</div>
+      <div class="uc-out">Outcome: Regulatory posture visible in one URL with no separate tracking tool.</div>
+    </div>
+    <div class="uc s">
+      <div class="uc-title">Mermaid flow for architecture reviews</div>
+      <div class="uc-role">PM + engineering + IT architecture</div>
+      <div class="uc-body">Open the Mermaid generator, select the CMS 0057-F API sequence preset. Edit the sequence to reflect your current EHR integration architecture. Export SVG, paste into Confluence. For sprint reviews, select the Initiative portfolio map preset after a ProdPad import — it auto-generates a flowchart showing every active backlog item anchored to its PA journey step.</div>
+      <div class="uc-out">Outcome: Architecture diagrams generated from live data, not maintained separately.</div>
+    </div>
+    <div class="uc sh">
+      <div class="uc-title">ASO buyup revenue pipeline</div>
+      <div class="uc-role">PM owning commercial/ASO product</div>
+      <div class="uc-body">Filter by <code>ASO buyup</code> lever. These are the Predictal capabilities that differentiate Highmark's ASO offering for large self-funded employers: FHIR API compliance, delegated vendor orchestration, advanced reporting. Attach value estimates representing potential contract upgrades or new logos. Export PPT. Hand the deck to the commercial team as a product capability brief with dollar impact estimates per feature.</div>
+      <div class="uc-out">Outcome: Commercial team has a PM-sourced product capability brief with revenue estimates attached.</div>
+    </div>
+    <div class="uc">
+      <div class="uc-title">P1 risk register</div>
+      <div class="uc-role">PM lead · risk management</div>
+      <div class="uc-body">Sort by Priority. All P1 initiatives surface at the top of the detail panel and in the portfolio card grid. P1s represent regulatory, member safety, or major revenue risk items. Using the summary bar to see total P1 count and aggregate value provides a real-time risk register without maintaining a separate spreadsheet. Filter by <code>Has initiatives</code> to see which steps have no P1 coverage — those are your gaps.</div>
+      <div class="uc-out">Outcome: Risk register maintained as a byproduct of normal initiative tagging — zero extra work.</div>
+    </div>
+    <div class="uc g">
+      <div class="uc-title">New PM onboarding — value-anchored</div>
+      <div class="uc-role">New PM teammates · analysts</div>
+      <div class="uc-body">Share the journey map with every new PM on day one. Click every step, read the description, UM context, and vendor card. Then open the Portfolio view sorted by Value $ to understand where the team believes the highest-impact work lives. This 20-minute session gives a new PM the current-state journey, the active initiative portfolio, and the team's financial prioritization framework — simultaneously.</div>
+      <div class="uc-out">Outcome: New team members oriented to platform, portfolio, and value framework in one session.</div>
+    </div>
+  </div>
+
+  <h3>The #1 platform — what the v5 features reveal</h3>
+  <p>The value tagging and financial lever features surface four patterns that define the distance between a strong UM platform and the national leader:</p>
+  <ol>
+    <li><strong>Medical cost savings breadth (C2V).</strong> Filter by <code>C2V — Customer Value</code> and sort by value. A leading platform has C2V initiatives distributed across the entire journey — not just at clinical criteria steps. If C2V work is concentrated only at AAH (Auth Automation Hub) and MCG-adjacent steps, the team is thinking about criteria compliance, not customer value. The broadest medical cost savings portfolios touch concurrent review quality, appeals overturn rates, appropriate access velocity, and PA-to-service interval alongside AAH accuracy.</li>
+    <li><strong>Admin savings concentration.</strong> When you filter by admin lever and sort by value, you see whether the team's highest-dollar work is concentrated at intake and AAH (where automation has the most leverage) or dispersed across low-impact steps. A leading platform concentrates its admin savings roadmap at the deflection tiers.</li>
+    <li><strong>Member and provider experience parity.</strong> Filter by <code>Member exp.</code> and <code>Provider exp.</code> separately. A platform genuinely committed to experience leadership has comparable initiative density on both sides. Gaps — steps with no member or provider experience initiatives — are improvement opportunities that are invisible without this view.</li>
+    <li><strong>ASO as a strategic signal.</strong> The ASO buyup lever tells you where Predictal's platform capabilities create competitive differentiation for commercial buyers. If the ASO lever is empty, the team is building for compliance, not competitive advantage. The platforms that will lead the market have FHIR API compliance, real-time authorization, and provider-facing automation positioned as premium capabilities — and the PM team is actively building and tagging initiatives at those steps.</li>
+  </ol>
+</div>
+
+<!-- S15 -->
+<div class="sec" id="s15">
+  <div class="sec-hdr"><div class="sec-n">15</div><h2>Operating rhythm</h2></div>
+  <table>
+    <tr><th>Cadence</th><th>Activity</th><th>Who</th></tr>
+    <tr><td>Weekly</td><td>Update initiative statuses for work that moved during the sprint. Update <strong>health flags</strong> for any initiative where something changed — blocked, at risk, or resolved. This takes 30 seconds per initiative and keeps the summary bar health counts accurate.</td><td>Each PM</td></tr>
+    <tr><td>Every sprint</td><td>Import latest ProdPad export. Verify value/lever/horizon/health/ITAB fields populated. Sort by Health to surface blocked items. Sort by Priority to review P1s. Copy share link to Teams.</td><td>PM lead</td></tr>
+    <tr><td>Monthly</td><td>Import Planview extract. Export JSON backup (dated). Open Portfolio view — review lever distribution and total value estimate. Identify gaps (steps with no initiatives). Verify horizon tags still accurate.</td><td>Portfolio PM</td></tr>
+    <tr><td>Quarterly</td><td>Review map for accuracy. Update step descriptions if workflow has changed. Audit value estimates against actuals. Advance horizon tags for completed work (set to "done"). Re-import, re-share.</td><td>PM lead + analyst</td></tr>
+    <tr><td>Before ITAB</td><td>Open ITAB Roster (📅 button in header). Verify milestone dates are current. Filter by <code>In pipeline</code>. Sort by <code>ITAB target date</code>. Review stage for every in-pipeline initiative — advance any that have moved forward. Export PPT — the deck will include the ITAB readiness slide showing all pipeline initiatives by cycle with next milestone dates.</td><td>PM lead + each PM</td></tr>
+    <tr><td>Before exec review</td><td>Set sort to <code>Value $ (high→low)</code>. Export PPT. Share filtered view for relevant audience. Use Mermaid for any architecture diagrams needed.</td><td>PM presenting</td></tr>
+    <tr><td>Before finance review</td><td>Open Portfolio view sorted by Financial lever. Export PPT. Review aggregate value per lever against finance estimates. Use the PPT deck as the primary artifact.</td><td>PM lead + finance partner</td></tr>
+    <tr><td>Before vendor QBR</td><td>Filter by vendor (Availity, Predictal/enGen, CMS). Open relevant steps. Review vendor cards and attached initiatives. Prepare share link for vendor team.</td><td>PM owning relationship</td></tr>
+  </table>
+</div>
+
+<!-- S16 -->
+<div class="sec" id="s16">
+  <div class="sec-hdr"><div class="sec-n" style="background:#B45309">16</div><h2>Administrator guide — admin panel</h2></div>
+
+  <p>The <strong>Admin Panel</strong> (<code>admin_panel.html</code>) is a companion tool that lets a designated administrator update any content in the PA Journey map through a visual, form-based interface — no code required. Changes are compiled back into a new version of the tool file and exported as a ready-to-deploy <code>predictal_pa_journey.html</code>.</p>
+
+  <div class="callout amber">
+    <div class="cl">Who should use the admin panel</div>
+    The admin panel is intended for the <strong>PM lead or a designated tool administrator</strong> — typically one person per team. It is not a day-to-day tool for all PMs. PMs add and manage their own initiatives through the journey map itself. The admin panel is for structural changes: updating step content, adding phases, changing lever definitions, adjusting vendor assignments.
+  </div>
+
+  <h3>How the admin panel works</h3>
+  <p>The admin panel reads your existing <code>predictal_pa_journey.html</code>, extracts all the editable data sections (steps, levers, vendors, Mermaid presets), and presents them as forms. When you export, it compiles your changes back into a complete, self-contained HTML file that replaces the previous version on SharePoint.</p>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:16px 20px;margin:14px 0">
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);margin-bottom:10px">The three-step workflow</div>
+    <div class="step-list" style="margin:0">
+      <div class="si"><div class="sn n">1</div><div class="sb"><strong>Load</strong> — Open <code>admin_panel.html</code>. Click <strong>Load tool file</strong> and select your current <code>predictal_pa_journey.html</code>. The panel reads it and populates all editors.</div></div>
+      <div class="si"><div class="sn n">2</div><div class="sb"><strong>Edit</strong> — Make changes through the tabbed interface. All edits are held in memory. An <strong>Unsaved changes</strong> badge appears in the status bar whenever there are pending edits.</div></div>
+      <div class="si"><div class="sn n">3</div><div class="sb"><strong>Export</strong> — Click <strong>Export updated tool</strong>. Download the new <code>predictal_pa_journey.html</code>. Replace the file on SharePoint. Done.</div></div>
+    </div>
+  </div>
+
+  <h3>What each tab controls</h3>
+
+  <table>
+    <tr><th>Tab</th><th>What you can edit</th><th>When to use it</th></tr>
+    <tr>
+      <td><strong>Journey steps</strong></td>
+      <td>Step label, subtitle, description, UM context, lane (1/2/3), step type (color), routing rule type and criteria text, import tags, vendor mark assignments. Add/delete/reorder steps. Add/delete phases. Rename phases.</td>
+      <td>When a workflow changes, a new step launches, an existing step's scope changes, or vendor relationships shift.</td>
+    </tr>
+    <tr>
+      <td><strong>Financial levers</strong></td>
+      <td>Lever short label, full label, description, fill color (hex), stroke color (hex), text color (hex). Add new levers. Delete retired levers.</td>
+      <td>When finance partners request a new classification category, or an existing lever is renamed to align with updated internal terminology.</td>
+    </tr>
+    <tr>
+      <td><strong>Vendor metadata</strong></td>
+      <td>Vendor display name and description shown in the detail panel card. Add new vendor entries. Delete vendors.</td>
+      <td>When a vendor rebrands, a new vendor integration is added, or a vendor's description in the tool needs updating.</td>
+    </tr>
+    <tr>
+      <td><strong>Mermaid presets</strong></td>
+      <td>Edit the code for all five built-in diagram presets. Add custom presets with new keys.</td>
+      <td>When PA flow logic changes, a new architecture diagram is needed for a recurring audience, or a preset is outdated.</td>
+    </tr>
+    <tr>
+      <td><strong>Preview &amp; export</strong></td>
+      <td>Summary counts of all edited data. Download button for the updated tool file.</td>
+      <td>Before every export — verify counts look correct before downloading.</td>
+    </tr>
+  </table>
+
+  <h3>Editing journey steps in detail</h3>
+
+  <p>The Steps tab is the most frequently used section. Each phase is collapsible — click the phase header to expand or collapse it. Inside each phase, step cards are displayed with all editable fields.</p>
+
+  <div class="step-list">
+    <div class="si"><div class="sn b">→</div><div class="sb"><strong>Editing text fields</strong> — Click into any label, subtitle, description, or UM context field and type. Changes take effect immediately in memory.</div></div>
+    <div class="si"><div class="sn b">→</div><div class="sb"><strong>Step type and lane</strong> — Use the two dropdowns at the top of each step card to change the visual type (color category) and lane assignment (Provider / Predictal / Vendor-Clinical). These control where the step appears in the grid and what color it renders.</div></div>
+    <div class="si"><div class="sn b">→</div><div class="sb"><strong>Routing rule</strong> — Steps with a routing rule show two extra fields: routing type (Nurse or MD) and routing criteria (the text shown in the blue routing box in the detail panel).</div></div>
+    <div class="si"><div class="sn b">→</div><div class="sb"><strong>Tags</strong> — Type a tag and press Enter or comma to add it. Click × to remove. Tags are used by the ProdPad and Planview importers to auto-route initiatives to this step.</div></div>
+    <div class="si"><div class="sn b">→</div><div class="sb"><strong>Vendor marks</strong> — Check or uncheck any vendor to add or remove their brand mark chip from this step's tile. Only vendors defined in the Vendor metadata tab are available here.</div></div>
+    <div class="si"><div class="sn b">→</div><div class="sb"><strong>Reordering steps</strong> — Drag the ⠿ handle to reorder steps within the same phase. Cross-phase reordering is not supported — delete from one phase and add to another if needed.</div></div>
+    <div class="si"><div class="sn b">→</div><div class="sb"><strong>Adding a step</strong> — Click <strong>+ Add step to this phase</strong> at the bottom of any phase. A new blank step card appears. Fill in all fields before exporting.</div></div>
+    <div class="si"><div class="sn b">→</div><div class="sb"><strong>Deleting a step</strong> — Click the × button in the top-right of a step card. You will be prompted to confirm. Note: any initiatives currently attached to this step in team members' browsers will lose their home — they will still exist in local storage but won't appear on the map until reattached.</div></div>
+  </div>
+
+  <h3>Adding a new financial lever</h3>
+  <div class="step-list">
+    <div class="si"><div class="sn b">1</div><div class="sb">Click the <strong>Levers</strong> tab, then <strong>+ Add lever</strong>.</div></div>
+    <div class="si"><div class="sn b">2</div><div class="sb">Enter a short internal key — lowercase letters and numbers only, no spaces (e.g. <code>efficiency</code>). This key is how the lever is referenced in imports and filter chips.</div></div>
+    <div class="si"><div class="sn b">3</div><div class="sb">Fill in the short label (shown in filter chips and badges), full label (used in the user manual and PPT export), and description.</div></div>
+    <div class="si"><div class="sn b">4</div><div class="sb">Set the three color values as 6-character hex codes without the # sign. <strong>Fill</strong> is the light background, <strong>stroke</strong> is the border, <strong>text</strong> is the label color. Keep fill light for readability.</div></div>
+    <div class="si"><div class="sn b">5</div><div class="sb">Export the updated tool. The new lever will appear as a filter chip in the tool's filter bar, as a classification option in the initiative form, and as a section in the PPT export.</div></div>
+  </div>
+
+  <div class="callout blue">
+    <div class="cl">Color guidance</div>
+    A good lever color set: choose a medium-saturation hue for stroke (e.g. <code>1E40AF</code>), lighten it significantly for fill (e.g. <code>DBEAFE</code>), and darken it for text (e.g. <code>1E3A8A</code>). The fill should pass WCAG AA contrast against the text color. Test at <a href="https://webaim.org/resources/contrastchecker/" style="color:var(--blue)">webaim.org/resources/contrastchecker</a>.
+  </div>
+
+  <h3>What the admin panel cannot change</h3>
+  <p>Two things require a direct code edit and cannot be managed through the admin panel:</p>
+  <table>
+    <tr><th>Item</th><th>Why it's code-only</th><th>Where to edit</th></tr>
+    <tr>
+      <td>Vendor brand mark SVG graphics</td>
+      <td>The mark shapes, paths, and internal geometry are SVG math — not safely editable through a form without risking a broken graphic</td>
+      <td><code>const VendorMarks</code> in <code>predictal_pa_journey.html</code> — search for the vendor key (e.g. <code>engen(</code>) and update the <code>fill</code> hex values</td>
+    </tr>
+    <tr>
+      <td>Adding a brand new vendor mark graphic</td>
+      <td>Requires writing an SVG path function for the new vendor's brand identity</td>
+      <td>Add a new function to <code>const VendorMarks</code> following the existing pattern, then use the admin panel to assign it to steps</td>
+    </tr>
+  </table>
+
+  <h3>Safe admin workflow — before every edit session</h3>
+  <div class="callout amber">
+    <div class="cl">Always do this first</div>
+    Before making any admin edits, export a JSON backup from the live tool (<strong>Export JSON</strong> button in the tool header). This preserves all current initiative data. Admin edits affect tool structure, not initiative data — but good hygiene means always having a restore point before changing the file.
+  </div>
+  <div class="step-list">
+    <div class="si"><div class="sn r">1</div><div class="sb"><strong>Export JSON from the live tool</strong> — saves all current initiative data with a date stamp.</div></div>
+    <div class="si"><div class="sn r">2</div><div class="sb"><strong>Open admin panel, load tool file</strong> — make your structural edits.</div></div>
+    <div class="si"><div class="sn r">3</div><div class="sb"><strong>Export updated tool</strong> — download the new <code>predictal_pa_journey.html</code>.</div></div>
+    <div class="si"><div class="sn r">4</div><div class="sb"><strong>Test locally</strong> — open the downloaded file in your browser. Verify the changes look correct. Check the step count in the summary bar. Click a few affected steps and confirm the detail panel content is right.</div></div>
+    <div class="si"><div class="sn r">5</div><div class="sb"><strong>Replace on SharePoint</strong> — upload the new file, replacing the previous version. Team members who already have the old file open will need to reload their browser tab.</div></div>
+    <div class="si"><div class="sn r">6</div><div class="sb"><strong>Post in Teams</strong> — notify the team that the tool was updated and share the new share link so everyone is on the current version.</div></div>
+  </div>
+
+  <h3>Admin panel URL and access</h3>
+  <p>The admin panel is a standalone HTML file — it has no login or password by default. Access is controlled simply by where you store it. Recommended practice:</p>
+  <ul>
+    <li>Store <code>admin_panel.html</code> in a <strong>restricted SharePoint folder</strong> accessible only to the PM lead and designated admins. Do not link to it from the main tool's index page.</li>
+    <li>Store <code>predictal_pa_journey.html</code> (the tool) in a <strong>shared SharePoint folder</strong> accessible to the full team.</li>
+    <li>The admin panel does not write to SharePoint directly — it downloads a file to your local machine, which you then upload manually. This gives you a natural review step before changes go live.</li>
+  </ul>
+
+</div>
+
+<!-- S17 -->
+<div class="sec" id="s17">
+  <div class="sec-hdr"><div class="sec-n" style="background:#4338CA">17</div><h2>ITAB pipeline &amp; funding governance</h2></div>
+
+  <p>The <strong>Investment Technology Advisory Board (ITAB)</strong> is Highmark Health's monthly executive funding forum. Product initiatives requiring capital investment must be presented to ITAB with a completed business case, passing through a series of milestone gates before the meeting. The journey map now tracks each initiative's position in this pipeline, surfacing ITAB readiness across the entire portfolio without a separate tracking system.</p>
+
+  <div class="callout blue">
+    <div class="cl">Why this matters for PMs</div>
+    Before this feature, tracking which initiatives were heading to ITAB — and where they were in the pipeline — required a separate spreadsheet, a Monday.com board, or a standing agenda item just to answer "where are we on funding?" Now that information lives in the same place as the initiative itself: on the journey map, at the exact step where the work will happen. One view answers both "what are we building?" and "how are we funding it?"
+  </div>
+
+  <h3>The ITAB pipeline stages</h3>
+  <table>
+    <tr><th>Stage</th><th>Code</th><th>Meaning</th><th>What the PM should be doing</th></tr>
+    <tr><td><span style="display:inline-block;background:#FEF3C7;border:1px solid #B45309;color:#78350F;font-size:10px;font-weight:700;padding:1px 6px;border-radius:2px">Business case</span></td><td><code>business-case</code></td><td>Business case document is being written or reviewed</td><td>Building the financial model, gathering clinical evidence, confirming exec sponsor</td></tr>
+    <tr><td><span style="display:inline-block;background:#FEE2E2;border:1px solid #DC2626;color:#7F1D1D;font-size:10px;font-weight:700;padding:1px 6px;border-radius:2px">Prelim review</span></td><td><code>prelim-review</code></td><td>Business case submitted for preliminary review before exec sign-off</td><td>Addressing feedback from finance/strategy teams, refining value estimates</td></tr>
+    <tr><td><span style="display:inline-block;background:#EDE9FE;border:1px solid #5B21B6;color:#3B0764;font-size:10px;font-weight:700;padding:1px 6px;border-radius:2px">Exec approval</span></td><td><code>exec-approval</code></td><td>Awaiting exec sponsor sign-off before ITAB submission</td><td>Scheduling exec review, preparing summary materials</td></tr>
+    <tr><td><span style="display:inline-block;background:#DCFCE7;border:1px solid #16A34A;color:#14532D;font-size:10px;font-weight:700;padding:1px 6px;border-radius:2px">Submitted</span></td><td><code>itab-submitted</code></td><td>Formally submitted to the ITAB roster for the target meeting</td><td>Preparing presentation materials, anticipating board questions</td></tr>
+    <tr><td><span style="display:inline-block;background:#003963;border:1px solid #008DD1;color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:2px">Approved</span></td><td><code>approved</code></td><td>ITAB has approved funding for this initiative</td><td>Moving to execution — update horizon to "Now" or "Next" and health to "On track"</td></tr>
+    <tr><td><span style="display:inline-block;background:#F8FAFC;border:1px solid #94A3B8;color:#64748B;font-size:10px;font-weight:700;padding:1px 6px;border-radius:2px;opacity:.7">Not pursuing</span></td><td><code>not-pursuing</code></td><td>Decided not to seek ITAB funding for this cycle</td><td>Document the reason in the initiative description; may revisit next cycle</td></tr>
+  </table>
+
+  <h3>ITAB target cycle</h3>
+  <p>Set the <strong>ITAB target cycle</strong> field to the plain-text name of the ITAB meeting you're targeting — e.g. <code>Apr 2026</code> or <code>May 2026 ITAB</code>. This field is free text deliberately: it matches how your team refers to the meeting, not a calendar date. The portfolio view and PPT export group initiatives by this field, making it easy to see everything heading to a specific cycle at once.</p>
+
+  <h3>The ITAB Roster modal</h3>
+  <p>Click <strong>📅 ITAB roster</strong> in the tool header to open the roster. This is where you manage the ITAB calendar — the actual meeting dates and the milestone dates that precede each meeting.</p>
+  <div class="step-list">
+    <div class="si"><div class="sn b">→</div><div class="sb"><strong>Cycle list</strong> — each cycle shows its name (editable inline) and five milestones: Business case due, Prelim review, Exec sponsor approval, Submission deadline, and ITAB meeting date.</div></div>
+    <div class="si"><div class="sn b">→</div><div class="sb"><strong>Date editing</strong> — click any milestone date field and use the date picker. Dates within 7 days show in red; within 14 days in amber. Past dates show struck-through. This is your at-a-glance urgency signal.</div></div>
+    <div class="si"><div class="sn b">→</div><div class="sb"><strong>Adding cycles</strong> — click <code>+ Add ITAB cycle</code>. Enter the cycle name and meeting date; milestone dates are auto-calculated at standard intervals (5 weeks, 3 weeks, 2 weeks, 1 week before the meeting).</div></div>
+    <div class="si"><div class="sn b">→</div><div class="sb"><strong>Pipeline list</strong> — the bottom of the roster shows all in-pipeline initiatives from across the map, sorted by stage then target cycle. This is your live ITAB readiness view without leaving the tool.</div></div>
+    <div class="si"><div class="sn b">→</div><div class="sb"><strong>Persistence</strong> — roster dates save automatically to this browser's local storage. They are not encoded in share links. If your team shares the tool via SharePoint, each person maintains their own roster view. For a shared roster, use the admin panel to bake default cycles into the tool file.</div></div>
+  </div>
+
+  <div class="callout amber">
+    <div class="cl">Relationship to Monday.com</div>
+    The ITAB Roster in this tool is intentionally lightweight — it holds milestone dates for up to 6 upcoming cycles, not the full ITAB project management workflow. Your Monday.com board remains the system of record for ITAB logistics. This tool complements it by making ITAB stage visible on the journey map and in the portfolio view, so the PM team can answer "what's heading to ITAB?" from the same artifact they use for everything else.
+  </div>
+
+  <h3>PM workflow: preparing for ITAB</h3>
+  <div class="step-list">
+    <div class="si"><div class="sn n">1</div><div class="sb"><strong>Tag initiatives early.</strong> When you decide an initiative will seek ITAB funding, immediately set <code>itabStage = business-case</code> and <code>itabTarget = [cycle name]</code>. The summary bar will immediately show it in the ITAB pipeline count.</div></div>
+    <div class="si"><div class="sn n">2</div><div class="sb"><strong>Advance stages as milestones pass.</strong> Each week in the lead-up to ITAB, update the stage for initiatives that have progressed. This keeps the pipeline list current and ensures the PPT readiness slide reflects reality.</div></div>
+    <div class="si"><div class="sn n">3</div><div class="sb"><strong>Use the filter to focus.</strong> Filter by <code>In pipeline</code> and sort by <code>ITAB target date</code>. Every step with ITAB-bound work highlights. Click each step to review the initiative detail — verify the value estimate, health, and owner are accurate before submitting.</div></div>
+    <div class="si"><div class="sn n">4</div><div class="sb"><strong>Export PPT for ITAB prep.</strong> The deck automatically includes an ITAB Readiness slide showing all pipeline initiatives grouped by cycle, stage distribution, and the next upcoming milestone dates. This is your prep artifact — no separate deck required.</div></div>
+    <div class="si"><div class="sn n">5</div><div class="sb"><strong>After ITAB.</strong> Update approved initiatives to <code>itabStage = approved</code>. Update their health to <code>On track</code> and horizon to <code>Now</code> or <code>Next</code>. For initiatives not approved, set to <code>not-pursuing</code> and note the reason in the description.</div></div>
+  </div>
+
+  <h3>ITAB use cases for PMs</h3>
+  <div class="uc-grid">
+    <div class="uc" style="border-top-color:#4338CA">
+      <div class="uc-title">ITAB cycle prep — PM lead</div>
+      <div class="uc-role">PM lead · 2 weeks before ITAB</div>
+      <div class="uc-body">Open ITAB Roster. Verify milestone dates. Filter map by <code>In pipeline</code>, sort by <code>ITAB target date</code>. Assign each PM to advance their initiative's stage. Export PPT — the ITAB Readiness slide becomes the pre-meeting review artifact. Share link with exec sponsor showing only in-pipeline initiatives.</div>
+      <div class="uc-out">Outcome: PM team aligned on pipeline status. Exec sponsor has a single URL showing what's heading to ITAB and where each item stands.</div>
+    </div>
+    <div class="uc" style="border-top-color:#4338CA">
+      <div class="uc-title">Business case prioritization</div>
+      <div class="uc-role">PM owning initiative · business case phase</div>
+      <div class="uc-body">Filter by <code>Business case</code> stage, sort by <code>Value $ (high→low)</code>. The filtered map shows every initiative currently being written up for ITAB, ranked by estimated dollar impact. If multiple business cases are competing for the same PM writing time, this view immediately identifies which one to prioritize. Value estimates at this stage are ranges — even rough ones help.</div>
+      <div class="uc-out">Outcome: Business case writing effort concentrated on highest-value initiatives first.</div>
+    </div>
+    <div class="uc" style="border-top-color:#4338CA">
+      <div class="uc-title">Post-ITAB portfolio update</div>
+      <div class="uc-role">PM lead · day after ITAB</div>
+      <div class="uc-body">Filter by <code>Submitted</code>. For each approved initiative: set stage to <code>Approved</code>, health to <code>On track</code>, horizon to <code>Now</code> or <code>Next</code>. For declined items: set to <code>Not pursuing</code>, add a note to the description. Export JSON as the post-ITAB backup. Copy share link and post in Teams as the updated portfolio snapshot.</div>
+      <div class="uc-out">Outcome: Portfolio reflects post-ITAB reality within 15 minutes. Team sees what's funded without a separate communication.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- S18 -->
+<div class="sec" id="s18">
+  <div class="sec-hdr"><div class="sec-n" style="background:#0CB161">18</div><h2>Intake channels &amp; connectivity guide</h2></div>
+
+  <p>The <strong>Intake &amp; triage phase</strong> now maps all seven PA submission channels used by Highmark providers. Understanding these channels — and the relative cost, quality, and deflection opportunity each represents — is foundational to identifying where product investment creates the most value.</p>
+
+  <h3>The seven intake channels</h3>
+  <table>
+    <tr><th>Channel</th><th>Step ID</th><th>Lane</th><th>Unit cost</th><th>RFAI rate</th><th>PM opportunity</th></tr>
+    <tr><td><strong>Phone</strong></td><td><code>phone-intake</code></td><td>Provider / Patient</td><td>Highest</td><td>High</td><td>Channel deflection — move providers to Availity or FHIR. Track by provider NPI to prioritize outreach.</td></tr>
+    <tr><td><strong>Fax</strong></td><td><code>fax-intake</code></td><td>Provider / Patient</td><td>High</td><td>High</td><td>OCR accuracy improvement; portal adoption incentives; fax volume reduction targets by service type.</td></tr>
+    <tr><td><strong>Email / portal</strong></td><td><code>email-portal-intake</code></td><td>Provider / Patient</td><td>Medium</td><td>Medium</td><td>Consolidate into Availity; eliminate parallel intake queue; reduce staffing requirement.</td></tr>
+    <tr><td><strong>Availity Essentials</strong></td><td><code>availity-submit</code></td><td>Provider / Patient</td><td>Low</td><td>Low</td><td>Expand PAL coverage; increase EDI 278 automation rate; grow Availity-submitting provider count.</td></tr>
+    <tr><td><strong>Epic Payer Platform</strong></td><td><code>epic-payer-platform</code></td><td>CMS / FHIR</td><td>Very low</td><td>Very low</td><td>Epic provider org onboarding; MyChart PA visibility; Order Transmit integration for high-volume specialties.</td></tr>
+    <tr><td><strong>CMS FHIR (CRD/DTR/PAS)</strong></td><td><code>crd</code>, <code>dtr</code>, <code>pas</code></td><td>CMS / FHIR</td><td>Very low</td><td>Lowest</td><td>CMS 0057-F compliance; provider EHR coverage; DTR structured data quality; PAS real-time response rate.</td></tr>
+    <tr><td><strong>Availity auth automation</strong></td><td><code>availity-automation</code></td><td>Predictal</td><td>Near zero</td><td>N/A</td><td>PAL expansion; AAH rule tuning; deflection rate improvement.</td></tr>
+  </table>
+
+  <div class="callout blue">
+    <div class="cl">The channel deflection story</div>
+    Every initiative that moves a provider from phone or fax to Availity, Epic Payer Platform, or FHIR creates compounding value: lower unit cost per PA, lower RFAI rate, faster turnaround, and better member experience. Tag channel deflection initiatives with lever = <code>admin</code> (admin cost savings) and use the <code>deflection</code> tag for import auto-routing to the phone, fax, and email intake steps.
+  </div>
+
+  <h3>Epic Payer Platform vs. CMS 0057-F FHIR — understanding the distinction</h3>
+  <p>These are two separate integration tracks that PMs and architects frequently conflate. Both are visible on the journey map but represent fundamentally different technical implementations:</p>
+  <table>
+    <tr><th>Dimension</th><th>Epic Payer Platform</th><th>CMS 0057-F FHIR (CRD/DTR/PAS)</th></tr>
+    <tr><td><strong>Standard</strong></td><td>Epic proprietary payer network APIs</td><td>HL7 Da Vinci CRD/DTR/PAS IGs (FHIR R4) — enGen-built CDS service on Smile CDR FHIR platform, routed through Axway, backed by MCG Path / GMM for criteria evaluation</td></tr>
+    <tr><td><strong>Who it works with</strong></td><td>Epic-hosted provider organizations enrolled in the Epic network</td><td>Any EHR that implements the Da Vinci IGs (Epic, Cerner, MEDITECH, etc.)</td></tr>
+    <tr><td><strong>CMS mandate</strong></td><td>Not mandated by CMS 0057-F</td><td>Required for MA and Medicaid by January 2026 (CMS 0057-F Final Rule)</td></tr>
+    <tr><td><strong>Configuration</strong></td><td>Highmark enrolls as payer in Epic's network; provider Epic instances subscribe</td><td>Axway API gateway endpoint published to EHRs; Smile CDR hosts the CDS Hooks endpoint; enGen CRD service connects to MCG Path for policy evaluation; providers configure CDS Hooks subscription in their EHR</td></tr>
+    <tr><td><strong>Can they coexist?</strong><td>Yes — same Predictal instance can serve both simultaneously</td><td colspan="1"></td></tr>
+  </table>
+
+  <h3>The enGen CRD/PAS architecture stack</h3>
+  <p>The CRD and PAS services are built and operated by enGen, not procured as off-the-shelf products. Understanding the stack is important for PMs owning initiatives at these steps:</p>
+  <table>
+    <tr><th>Layer</th><th>Component</th><th>Role</th><th>PM relevance</th></tr>
+    <tr><td><strong>API gateway</strong></td><td>Axway</td><td>Enterprise API management — routes, secures, and governs all external FHIR traffic. Highmark/enGen API repository. Enforces authentication, rate limiting, and audit logging.</td><td>All CRD and PAS initiatives touch Axway. API onboarding for new EHR connections, rate limit configuration, and API versioning are PM-scoped work items.</td></tr>
+    <tr><td><strong>FHIR server</strong></td><td>Smile CDR (Smile Digital Health)</td><td>FHIR R4 clinical data repository — hosts the CDS Hooks endpoint, validates FHIR resources, ensures Da Vinci IG conformance for CRD and PAS.</td><td>FHIR conformance validation, CDS Hooks configuration, and questionnaire template storage are Smile CDR concerns. Conformance failures surface here.</td></tr>
+    <tr><td><strong>CDS service</strong></td><td>enGen CRD service (proprietary)</td><td>The PA requirement determination logic — built by enGen, called by Smile CDR after initial validation. Calls MCG Path to evaluate criteria.</td><td>PA requirement logic changes, new service type coverage, and CRD response accuracy initiatives are in this layer.</td></tr>
+    <tr><td><strong>Criteria runtime</strong></td><td>MCG Path</td><td>Runtime API connectivity layer to MCG medical policies. Called by both the CRD service and Auth Automation Hub at decision time. Returns applicable active policy version from GMM.</td><td>MCG Path availability and latency directly affect CRD and AAH response times. API contract changes between MCG and enGen are PM-tracked dependencies.</td></tr>
+    <tr><td><strong>Policy repository</strong></td><td>MCG Guidelines Modification Module (GMM)</td><td>Authoritative repository for all Highmark prior authorization medical policies. The clinical team authors, versions, and publishes policies here. MCG Path surfaces the active version at runtime.</td><td>Policy update cycles, new service type additions, and criteria versioning for compliance are GMM work items. PMs should track GMM release cadence as a dependency for AAH and CRD accuracy initiatives.</td></tr>
+  </table>
+  <div class="callout blue">
+    <div class="cl">MCG Path vs MCG criteria — the distinction</div>
+    <strong>MCG Path</strong> is the runtime API that the enGen systems call to retrieve and evaluate criteria. <strong>MCG GMM</strong> is the policy database where the content lives. <strong>MCG Health</strong> (the clinical guidelines product) provides the evidence-based content that the Highmark clinical team then adapts and maintains in GMM. PMs should understand all three — initiatives that improve AAH accuracy, CRD completeness, or criteria currency may touch any or all of these layers.
+  </div>
+
+  <h3>The Connectivity Guide</h3>
+  <p>The <strong>Connectivity Guide</strong> (<code>connectivity_guide.html</code>) is a companion tool that documents every integration in the Predictal PA ecosystem — EMR connections, intake channels, and delegated vendor feeds. Open it from the <code>🔗 Connectivity</code> button in the journey map header.</p>
+
+  <h3>What the connectivity guide contains</h3>
+  <ul>
+    <li><strong>11 built-in connection cards</strong> covering all intake channels (phone, fax, email, Availity, Epic Payer Platform), FHIR integrations (CRD, DTR, PAS), and delegated vendor feeds (behavioral health, radiology, specialty Rx, transplant)</li>
+    <li><strong>For each connection:</strong> type, status, protocols, inbound/outbound data flows, go-live checklist, PM owner, target go-live, and links to affected journey map steps</li>
+    <li><strong>Filter by:</strong> type (EMR / intake channel / delegated vendor), protocol (FHIR R4 / EDI 278 / API / Epic Network), and status (production / pilot / planned / evaluating)</li>
+    <li><strong>Add and edit connections:</strong> any new EMR or vendor integration can be documented using the Add Connection form — no code required</li>
+    <li><strong>Journey map step links:</strong> each card links back to the affected steps in the journey map</li>
+  </ul>
+
+  <h3>How to document a new EMR integration</h3>
+  <div class="step-list">
+    <div class="si"><div class="sn n">1</div><div class="sb">Open the Connectivity Guide. Click <strong>+ Add connection</strong>.</div></div>
+    <div class="si"><div class="sn n">2</div><div class="sb">Set the connection name (e.g. "Epic Payer Platform — Jefferson Health"), vendor, type (EMR integration), status (Planned), and protocols (Epic Network).</div></div>
+    <div class="si"><div class="sn n">3</div><div class="sb">Fill in the inbound and outbound data flows. Be specific — "PA requests from Epic Order Transmit" is more useful than "PA requests".</div></div>
+    <div class="si"><div class="sn n">4</div><div class="sb">Add the go-live checklist items specific to this integration — credentials, test environment validation, provider org onboarding, monitoring.</div></div>
+    <div class="si"><div class="sn n">5</div><div class="sb">Set the Journey map steps affected — e.g. <code>epic-payer-platform, case-create, approved</code>. This creates clickable links back to those steps in the journey map.</div></div>
+    <div class="si"><div class="sn n">6</div><div class="sb">Export JSON to save a backup, or share the URL of the connectivity guide page with the integration team.</div></div>
+  </div>
+
+  <div class="callout amber">
+    <div class="cl">Built-in vs. custom connections</div>
+    The 11 built-in connections represent Highmark's baseline integration landscape. They can be edited but not deleted. Custom connections you add via the form are stored in your browser's local storage and are not visible to other team members unless you export the JSON and they import it. To share connectivity documentation across the team, deploy the <code>connectivity_guide.html</code> on SharePoint — each team member will see the built-in connections, and each person can add their own custom entries.
+  </div>
+
+</div>
+
+</div>
+</div>
+</body>
+</html>
